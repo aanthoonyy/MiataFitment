@@ -54,7 +54,6 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
   // Whose garage is showing; null is the signed-out, this-browser-only garage.
   userId: null,
 
-  setConfigs: (configs) => set({ configs }),
   setSaveName: (name) => set({ saveName: name }),
   setSaveDialogOpen: (open) => set({ saveDialogOpen: open }),
   setMaxSaves: (max) => set({ maxSaves: max }),

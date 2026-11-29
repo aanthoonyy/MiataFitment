@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { AuthLayout, AuthMessage, AUTH_INPUT, AUTH_LABEL, AUTH_PRIMARY_BUTTON } from "@/components/AuthLayout";
 import { STRINGS, t } from "@/i18n/strings";
 
 import { supabase } from "@/lib/supabase";
@@ -8,7 +9,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 
@@ -161,46 +161,9 @@ export default function ResetPasswordPage() {
     }, REDIRECT_DELAY_MS);
   };
 
-  const panel = "rounded-xl bg-zinc-50 p-6 shadow-sm shadow-black/10";
-  const label = "text-xs text-muted-foreground";
-  const input = "h-9";
-  const primaryBtn =
-    "aero-gloss rounded-full font-bold";
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
-      <header className="w-full border-b border-white/60 aero-gloss">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <Link to="/" className="inline-flex items-center gap-2">
-            <img
-              src="/faviconNoBG.png"
-              alt={STRINGS.brand.logoAlt}
-              className="h-10 w-auto"
-            />
-          </Link>
-        </div>
-      </header>
-
-      <main className="flex-1 mx-auto w-full max-w-md px-4 pt-16 md:pt-24">
-        <div className={panel}>
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-1">
-              <h1 className="text-xl font-semibold tracking-tight">
-                {STRINGS.resetPassword.title}
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                {STRINGS.resetPassword.blurb}
-              </p>
-            </div>
-
-            <img
-              src="/faviconNoBG.png"
-              alt={STRINGS.brand.name}
-              className="h-8 w-auto opacity-95"
-            />
-          </div>
-
-          <Separator className="my-4" />
+    <AuthLayout heading={STRINGS.resetPassword.title} subheading={STRINGS.resetPassword.blurb}>
 
           {checkingSession ? (
             <div className="text-center py-8 text-muted-foreground">
@@ -217,7 +180,7 @@ export default function ResetPasswordPage() {
               </Alert>
 
               <Button
-                className={`w-full ${primaryBtn}`}
+                className={`w-full ${AUTH_PRIMARY_BUTTON}`}
                 onClick={() => navigate("/login")}
               >
                 Back to Login
@@ -226,12 +189,12 @@ export default function ResetPasswordPage() {
           ) : (
             <form onSubmit={handleUpdatePassword} className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="password" className={label}>
+                <Label htmlFor="password" className={AUTH_LABEL}>
                   New Password
                 </Label>
                 <Input
                   id="password"
-                  className={input}
+                  className={AUTH_INPUT}
                   type="password"
                   autoComplete="new-password"
                   autoFocus
@@ -245,12 +208,12 @@ export default function ResetPasswordPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="confirmPassword" className={label}>
+                <Label htmlFor="confirmPassword" className={AUTH_LABEL}>
                   Confirm New Password
                 </Label>
                 <Input
                   id="confirmPassword"
-                  className={input}
+                  className={AUTH_INPUT}
                   type="password"
                   autoComplete="new-password"
                   required
@@ -267,27 +230,15 @@ export default function ResetPasswordPage() {
 
               <Button
                 type="submit"
-                className={`w-full ${primaryBtn}`}
+                className={`w-full ${AUTH_PRIMARY_BUTTON}`}
                 disabled={loading || !canSubmit}
               >
                 {loading ? STRINGS.resetPassword.updating : STRINGS.resetPassword.update}
               </Button>
 
-              {message && (
-                <Alert
-                  variant={messageType === "error" ? "destructive" : "default"}
-                >
-                  <AlertTitle>
-                    {messageType === "error" ? STRINGS.common.error : STRINGS.common.success}
-                  </AlertTitle>
-                  <AlertDescription>{message}</AlertDescription>
-                </Alert>
-              )}
+              <AuthMessage message={message} type={messageType} />
             </form>
           )}
-        </div>
-      </main>
-
-    </div>
+    </AuthLayout>
   );
 }

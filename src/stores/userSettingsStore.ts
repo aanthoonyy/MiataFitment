@@ -7,7 +7,6 @@ import type { UserSettingsStore } from "@/types/stores";
 export const useUserSettingsStore = create<UserSettingsStore>()(
   persist(
     (set, get) => ({
-      darkMode: false,
       metric: false,
       loading: false,
       saving: false,
@@ -21,35 +20,13 @@ export const useUserSettingsStore = create<UserSettingsStore>()(
         try {
           const row = await getUserSettings(userId);
           if (row) {
-            set({ darkMode: row.darkMode, metric: row.metric });
+            set({ metric: row.metric });
           }
         } catch (e) {
           set({ error: e });
           console.error("Failed to load user settings", e);
         } finally {
           set({ loading: false });
-        }
-      },
-
-      setDarkMode: async (value, userId) => {
-        const prev = get().darkMode;
-        set({ darkMode: value });
-
-        if (!userId) return;
-
-        set({ saving: true, error: null });
-
-        try {
-          await saveUserSettings({
-            userId,
-            darkMode: value,
-            metric: get().metric,
-          });
-        } catch (e) {
-          set({ darkMode: prev, error: e });
-          console.error("Failed to save user settings", e);
-        } finally {
-          set({ saving: false });
         }
       },
 
@@ -62,22 +39,13 @@ export const useUserSettingsStore = create<UserSettingsStore>()(
         set({ saving: true, error: null });
 
         try {
-          await saveUserSettings({
-            userId,
-            darkMode: get().darkMode,
-            metric: value,
-          });
+          await saveUserSettings({ userId, metric: value });
         } catch (e) {
           set({ metric: prev, error: e });
           console.error("Failed to save user settings", e);
         } finally {
           set({ saving: false });
         }
-      },
-
-      toggleDarkMode: async (userId) => {
-        const { darkMode, setDarkMode } = get();
-        return setDarkMode(!darkMode, userId);
       },
 
       toggleMetric: async (userId) => {
@@ -88,7 +56,6 @@ export const useUserSettingsStore = create<UserSettingsStore>()(
     {
       name: "user-settings-storage",
       partialize: (state) => ({
-        darkMode: state.darkMode,
         metric: state.metric,
       }),
     }

@@ -54,7 +54,6 @@ export interface GarageStore {
     userId: string | null;
 
     // Actions
-    setConfigs: (configs: SavedConfig[]) => void;
     setSaveName: (name: string) => void;
     setSaveDialogOpen: (open: boolean) => void;
     setMaxSaves: (max: number) => void;
@@ -109,16 +108,13 @@ export interface UIStore {
 
 export interface UserSettingsStore {
     // State
-    darkMode: boolean;
     metric: boolean;
     loading: boolean;
     saving: boolean;
     error: unknown;
 
     // Actions
-    setDarkMode: (dark: boolean, userId?: string | null) => Promise<void>;
     setMetric: (metric: boolean, userId?: string | null) => Promise<void>;
-    toggleDarkMode: (userId?: string | null) => Promise<void>;
     toggleMetric: (userId?: string | null) => Promise<void>;
     fetchSettings: (userId: string) => Promise<void>;
 }
