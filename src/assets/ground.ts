@@ -5,9 +5,9 @@ import type { Rake } from "@/types/rake";
 import { feetToInches, radiansToDegrees } from "@/utils/unitConversions";
 
 // A white one-foot grid the tires stand on. Ride height moves the wheels, not
-// the body, and the axles can sit at different heights, so the grid is laid
-// through the contact patches each time the corners move: level across each
-// axle, pitched fore and aft to meet both.
+// the body, so the axles can sit at different heights. Rather than tilting the
+// road to meet them, the car is pitched about the middle of its contact patches
+// until both axles touch a level grid, the way rake looks on a real car.
 
 const GRID_RADIUS_FT = 24;
 const GRID_SPACING_FT = 1;
@@ -15,33 +15,44 @@ const GRID_COLOR = "#ffffff";
 const GRID_OPACITY = 0.75;
 
 export interface Ground {
-  setVisible(visible: boolean): void;
-  /** Lays the grid under the tires and reports the rake it ends up at. */
-  standOn(tires: THREE.Object3D[]): Rake;
+  /** Pitches the car until its tires rest on the grid; reports the rake that took. */
+  standOn(car: THREE.Object3D, tires: THREE.Object3D[]): Rake;
   dispose(): void;
 }
 
 export function createGround(scene: THREE.Scene): Ground {
   const grid = new THREE.LineSegments(makeGridGeometry(), makeFadingLineMaterial());
-  grid.visible = false;
   scene.add(grid);
 
   return {
-    setVisible(visible) {
-      grid.visible = visible;
-    },
-    standOn(tires) {
-      const { front, rear } = contactPatches(tires);
-      grid.position.set((front.x + rear.x) / 2, (front.y + rear.y) / 2, 0);
-      grid.rotation.z = Math.atan2(rear.y - front.y, rear.x - front.x);
+    standOn(car, tires) {
+      const { front, rear } = measureUnpitched(car, tires);
+      const pivot = new THREE.Vector2().addVectors(front, rear).multiplyScalar(0.5);
+      pitchAbout(car, pivot, -Math.atan2(rear.y - front.y, rear.x - front.x));
+      grid.position.set(pivot.x, pivot.y, 0);
       return rakeBetween(front, rear);
     },
     dispose() {
       scene.remove(grid);
       grid.geometry.dispose();
-      (grid.material as THREE.Material).dispose();
+      grid.material.dispose();
     },
   };
+}
+
+// Contact patches in the car's own frame, so a previous pitch doesn't skew them.
+function measureUnpitched(car: THREE.Object3D, tires: THREE.Object3D[]) {
+  car.position.set(0, 0, 0);
+  car.rotation.set(0, 0, 0);
+  car.updateMatrixWorld(true);
+  return contactPatches(tires);
+}
+
+// Rotates the car about a fore-aft/vertical point instead of its origin.
+function pitchAbout(car: THREE.Object3D, pivot: THREE.Vector2, angleRad: number): void {
+  const turned = pivot.clone().rotateAround(new THREE.Vector2(), angleRad);
+  car.rotation.z = angleRad;
+  car.position.set(pivot.x - turned.x, pivot.y - turned.y, 0);
 }
 
 // Lowest point under each axle, at that axle's fore-aft position.
@@ -59,7 +70,7 @@ function contactPatches(tires: THREE.Object3D[]): { front: THREE.Vector2; rear: 
   return lowest;
 }
 
-// The body never tilts, so the nose is lower exactly where the ground is higher.
+// Measured before pitching: the nose drops by however much higher its contact patch sits.
 function rakeBetween(front: THREE.Vector2, rear: THREE.Vector2): Rake {
   const noseDropFt = front.y - rear.y;
   return {

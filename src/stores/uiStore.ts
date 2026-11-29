@@ -11,7 +11,7 @@ export const useUIStore = create<UIStore>((set) => ({
   focusedPart: null,
   activeTab: "alignment",
   bounceRequested: false,
-  showGround: false,
+  showRake: false,
   rake: null,
 
   setSettingsOpen: (open) => set({ isSettingsOpen: open }),
@@ -21,6 +21,6 @@ export const useUIStore = create<UIStore>((set) => ({
   setActiveTab: (tab) => set({ activeTab: tab }),
   requestBounce: () => set({ bounceRequested: true }),
   clearBounceRequest: () => set({ bounceRequested: false }),
-  setShowGround: (show) => set({ showGround: show }),
+  setShowRake: (show) => set({ showRake: show }),
   setRake: (rake) => set({ rake }),
 }));

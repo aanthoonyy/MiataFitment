@@ -42,7 +42,7 @@ function desiredPaths(model: CarModel, appearance: CarAppearance): Map<string, s
 }
 
 export function createCarBody(
-  scene: THREE.Scene,
+  parent: THREE.Object3D,
   onError: (cause: unknown) => void,
   onStatus?: (status: BodyLoadStatus) => void,
 ) {
@@ -52,7 +52,7 @@ export function createCarBody(
   chassis.rotation.y = CHASSIS_ROTATION_Y_RAD;
   chassis.position.set(CHASSIS_X_FT, CHASSIS_Y_FT, 0);
   root.add(chassis);
-  scene.add(root);
+  parent.add(root);
 
   const loader = new GLTFLoader();
   const loaded = new Map<string, LoadedPart>();
@@ -133,7 +133,7 @@ export function createCarBody(
       if (disposed) return;
       disposed = true;
       generation++;
-      scene.remove(root);
+      parent.remove(root);
       disposeObject(root);
       root.clear();
       loaded.clear();

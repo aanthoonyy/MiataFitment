@@ -91,7 +91,7 @@ export interface UIStore {
 
     // Bounce simulation
     bounceRequested: boolean;
-    showGround: boolean;
+    showRake: boolean;
     // Measured off the ground grid each time the corners move; null until they first do.
     rake: Rake | null;
 
@@ -103,7 +103,7 @@ export interface UIStore {
     setActiveTab: (tab: SettingsTab) => void;
     requestBounce: () => void;
     clearBounceRequest: () => void;
-    setShowGround: (show: boolean) => void;
+    setShowRake: (show: boolean) => void;
     setRake: (rake: Rake) => void;
 }
 

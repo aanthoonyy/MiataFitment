@@ -27,7 +27,6 @@ export interface SceneAssetError {
 export interface SceneFitment {
   replaceFitment(next: FitmentSnapshot): void;
   showBounce(bodyDropIn: number | null): void;
-  showGround(visible: boolean): void;
   /** Centre of the front wheel on the camera's starting side, once corners exist. */
   frontWheelCentre(): THREE.Vector3 | null;
   dispose(): void;
@@ -40,7 +39,10 @@ export function createSceneFitment(
   onRake?: (rake: Rake) => void,
 ): SceneFitment {
   let snapshot: FitmentSnapshot | null = null;
-  const body = createCarBody(scene, (cause) => onAssetError?.({ kind: "car", cause }), onBodyStatus);
+  // Body and corners pitch together onto the ground, so they share one parent.
+  const car = new THREE.Group();
+  scene.add(car);
+  const body = createCarBody(car, (cause) => onAssetError?.({ kind: "car", cause }), onBodyStatus);
   const ground = createGround(scene);
   let corners: Corners | null = null;
   let cornerGeneration = 0;
@@ -55,7 +57,7 @@ export function createSceneFitment(
     cornerGeneration++;
     if (!corners) return;
     for (const object of [...corners.wheels, ...corners.tires]) {
-      scene.remove(object);
+      car.remove(object);
       disposeObject(object);
     }
     corners = null;
@@ -78,7 +80,7 @@ export function createSceneFitment(
         object.rotation.z = zRad;
       }
     });
-    onRake?.(ground.standOn(currentCorners.tires));
+    onRake?.(ground.standOn(car, currentCorners.tires));
   };
 
   const installWheels = (current: Corners) => {
@@ -109,7 +111,7 @@ export function createSceneFitment(
       if (cornersChanged) {
         retireCorners();
         corners = buildCorners(next.settings, next.model, next.wheelDesign);
-        for (const object of [...corners.wheels, ...corners.tires]) scene.add(object);
+        for (const object of [...corners.wheels, ...corners.tires]) car.add(object);
         applyPose();
         installWheels(corners);
       }
@@ -118,10 +120,6 @@ export function createSceneFitment(
       assertOpen();
       bodyDropIn = nextBodyDropIn;
       applyPose();
-    },
-    showGround(visible) {
-      assertOpen();
-      ground.setVisible(visible);
     },
     frontWheelCentre() {
       // Tires sit on the wheel centre and are built immediately, unlike the wheel models.
@@ -133,6 +131,7 @@ export function createSceneFitment(
       disposed = true;
       body.dispose();
       ground.dispose();
+      scene.remove(car);
       retireCorners();
       snapshot = null;
     },

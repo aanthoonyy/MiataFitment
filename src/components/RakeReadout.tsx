@@ -10,12 +10,12 @@ const DEGREE_DECIMALS = 2;
 const INCH_DECIMALS = 2;
 const MM_DECIMALS = 0;
 
-// Rides along with the ground grid: the grid shows the tilt, this puts a number on it.
+// The ground grid shows the tilt; this puts a number on it.
 export function RakeReadout() {
-  const showGround = useUIStore((state) => state.showGround);
+  const showRake = useUIStore((state) => state.showRake);
   const rake = useUIStore((state) => state.rake);
   const isMetric = useUserSettingsStore((state) => state.metric);
-  if (!showGround || !rake) return null;
+  if (!showRake || !rake) return null;
 
   return (
     <div className="aero-glass pointer-events-none absolute left-4 top-20 z-[50] rounded-2xl px-3 py-2 text-ink">
