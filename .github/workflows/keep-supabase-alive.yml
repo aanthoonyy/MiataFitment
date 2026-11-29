@@ -1,0 +1,25 @@
+name: Keep Supabase alive
+
+on:
+  schedule:
+    - cron: "17 9 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Query Supabase
+        env:
+          SUPABASE_URL: https://mqssxezjhxadweeoxsjf.supabase.co
+          SUPABASE_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          # A one-row read through the REST API counts as database activity.
+          # Row-level security may return an empty list; that still wakes the DB.
+          status=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$SUPABASE_URL/rest/v1/user_settings?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY")
+          echo "Supabase responded $status"
+          # Fail loudly (GitHub emails you) if the project is paused or the key is wrong.
+          test "$status" -lt 400
