@@ -17,19 +17,19 @@ const Slider = React.forwardRef<
     {...props}
   >
     {/* Track */}
-    <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-zinc-200">
+    <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-sky/60 shadow-inner">
       {/* Filled range */}
-      <SliderPrimitive.Range className="absolute h-full bg-[#0DA5E8]" />
+      <SliderPrimitive.Range className="absolute h-full rounded-full bg-gradient-to-b from-[#7fd0ff] to-brand" />
     </SliderPrimitive.Track>
 
     {/* Thumb */}
     <SliderPrimitive.Thumb
       className={cn(
-        "block h-4 w-4 rounded-full border bg-white shadow-sm",
-        "border-[#0b94d1]",
+        "block h-5 w-5 rounded-full border bg-gradient-to-b from-white to-[#dceffc] shadow-[0_2px_5px_rgba(19,64,95,0.35)]",
+        "border-brand-dark",
         "transition-colors",
         "focus-visible:outline-none",
-        "focus-visible:ring-2 focus-visible:ring-[#0DA5E8]/60 focus-visible:ring-offset-2",
+        "focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-50",
       )}
     />

@@ -81,6 +81,7 @@ export interface UIStore {
     retryBody: () => void;
     // Settings panel state
     isSettingsOpen: boolean;
+    isSupportOpen: boolean;
     activeTab: SettingsTab;
 
     // Bounce simulation
@@ -89,6 +90,7 @@ export interface UIStore {
     // Actions
     setSettingsOpen: (open: boolean) => void;
     toggleSettings: () => void;
+    setSupportOpen: (open: boolean) => void;
     setActiveTab: (tab: SettingsTab) => void;
     requestBounce: () => void;
     clearBounceRequest: () => void;

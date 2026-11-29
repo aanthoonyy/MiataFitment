@@ -79,7 +79,7 @@ export function BuyPartsButton(props: BuyButtonProps) {
 
   return (
     <Button
-      className="w-full bg-[#0DA5E8] text-white hover:bg-[#0b94d1] active:bg-[#0a84bd] transition-colors"
+      className="aero-gloss aero-gloss-leaf w-full rounded-full font-bold"
       onClick={() => {
         trackButtonClick();
         const url = buildShopUrl(props);

@@ -1,10 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap");
 @import "tailwindcss" source(none);
 @source "./";
 @source "../index.html";
 
+/* Frutiger Aero: sky, water, glass, gloss. Everything soft, bright and a little wet. */
+@theme {
+	--font-sans: "Segoe UI", "Frutiger", "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+	--font-display: "Segoe UI", "Frutiger", "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+	--color-brand: #1e9be8;
+	--color-brand-dark: #1580cc;
+	--color-brand-darker: #0f68ad;
+	--color-leaf: #5cc23a;
+	--color-sky: #bfe6ff;
+	--color-ink: #13405f;
+
+	--color-background: #f4fbff;
+	--color-foreground: #13405f;
+	--color-primary: #1e9be8;
+	--color-primary-foreground: #ffffff;
+	--color-secondary: #e3f3fd;
+	--color-secondary-foreground: #13405f;
+	--color-muted: #e6f2fa;
+	--color-muted-foreground: #5a7d96;
+	--color-accent: #d7eefc;
+	--color-accent-foreground: #0f68ad;
+	--color-destructive: #e0444f;
+	--color-destructive-foreground: #ffffff;
+	--color-border: #c9e3f4;
+	--color-input: #b9d9ee;
+	--color-ring: #1e9be8;
+	--color-popover: #ffffff;
+	--color-popover-foreground: #13405f;
+	--color-card: #ffffff;
+	--color-card-foreground: #13405f;
+
+	--radius-sm: 6px;
+	--radius-md: 10px;
+	--radius-lg: 14px;
+}
+
+body {
+	font-family: var(--font-sans);
+	color: var(--color-foreground);
+	background: var(--color-background);
+}
+
+/* Daylight sky with a soft horizon glow and a grassy rim at the bottom. */
+.aero-sky {
+	background:
+		radial-gradient(120% 60% at 50% 100%, rgba(140, 220, 110, 0.55) 0%, rgba(140, 220, 110, 0) 45%),
+		radial-gradient(80% 50% at 20% 15%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 60%),
+		linear-gradient(180deg, #7fc8f8 0%, #bfe6ff 45%, #eef9ff 70%, #dff4e4 100%);
+}
+
+/* Frosted glass panel. */
+.aero-glass {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(240, 249, 255, 0.62) 100%);
+	backdrop-filter: blur(18px) saturate(1.4);
+	-webkit-backdrop-filter: blur(18px) saturate(1.4);
+	border: 1px solid rgba(255, 255, 255, 0.85);
+	box-shadow:
+		0 10px 30px -10px rgba(19, 64, 95, 0.35),
+		inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Glossy "aqua" pill: gradient body plus a highlight across the top half. */
+.aero-gloss {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	color: #fff;
+	background: linear-gradient(180deg, #5cc3ff 0%, #1e9be8 50%, #0f7fd0 51%, #39a9f0 100%);
+	border: 1px solid #0f68ad;
+	box-shadow: 0 3px 10px -2px rgba(15, 104, 173, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+	text-shadow: 0 1px 1px rgba(0, 40, 80, 0.35);
+}
+.aero-gloss::before {
+	content: "";
+	position: absolute;
+	inset: 1px 6px auto 6px;
+	height: 45%;
+	border-radius: 999px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.1));
+	pointer-events: none;
+	z-index: -1;
+}
+.aero-gloss:hover {
+	filter: brightness(1.08) saturate(1.1);
+}
+.aero-gloss:active {
+	filter: brightness(0.95);
+}
+.aero-gloss-leaf {
+	background: linear-gradient(180deg, #9be86f 0%, #5cc23a 50%, #44a826 51%, #6fd04a 100%);
+	border-color: #3a8f20;
+	box-shadow: 0 3px 10px -2px rgba(58, 143, 32, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Floating soap bubbles for decoration. */
+.aero-bubble {
+	position: absolute;
+	border-radius: 999px;
+	pointer-events: none;
+	background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95) 0 8%, rgba(255, 255, 255, 0.25) 22%, rgba(150, 215, 255, 0.15) 60%, rgba(255, 255, 255, 0.5) 100%);
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	animation: aero-float 9s ease-in-out infinite;
+}
+@keyframes aero-float {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.aero-bubble { animation: none; }
+}
+
 .tabs-scroll {
 	scrollbar-width: thin;
-	scrollbar-color: rgba(113, 113, 122, 0.6) transparent;
+	scrollbar-color: rgba(30, 155, 232, 0.45) transparent;
 }
 
 .tabs-scroll::-webkit-scrollbar {
@@ -16,6 +129,6 @@
 }
 
 .tabs-scroll::-webkit-scrollbar-thumb {
-	background-color: rgba(113, 113, 122, 0.45);
+	background-color: rgba(30, 155, 232, 0.45);
 	border-radius: 999px;
 }

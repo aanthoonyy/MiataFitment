@@ -9,7 +9,8 @@ import { useFitmentStore, useUIStore } from "@/stores";
 import type { BounceState } from "@/types/bounce";
 import { createBounceState, isBounceSettled, stepBounce } from "@/utils/bounceSimulation";
 
-const SCENE_BACKGROUND_COLOR = "#d3d3d3";
+// Transparent so the CSS sky behind the canvas shows through.
+const SCENE_BACKGROUND_COLOR = "#ffffff";
 const CAMERA_DISTANCE_FT = 25;
 const SCENE_CONTAINER_ID = "three-container";
 
@@ -64,7 +65,7 @@ export const useThreeScene = () => {
   useEffect(() => {
     const scene = new THREE.Scene();
     const renderer = render();
-    renderer.setClearColor(SCENE_BACKGROUND_COLOR, 1);
+    renderer.setClearColor(SCENE_BACKGROUND_COLOR, 0);
 
     const { camera, controls } = makeCamera(renderer, CAMERA_DISTANCE_FT);
     const disposeLighting = setUpLighting(scene, renderer);

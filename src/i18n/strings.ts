@@ -18,11 +18,11 @@ export const STRINGS = {
     success: "Success",
     cancel: "Cancel",
     loading: "Loading",
+    close: "Close",
     account: "Account",
   },
 
   visualizer: {
-    goBack: "Go back",
     copyShareLink: "Copy share link",
     copied: "Copied!",
     openSettings: "Open settings",
@@ -259,19 +259,17 @@ export const STRINGS = {
     confirmPlaceholder: "Re-enter your password",
   },
 
-  landing: {
-    simulatorTitle: "Fitment Simulator",
-    simulatorBlurb:
-      "Dial in your Miata’s fitment with our simulator. Select your Miata’s generation from the header and start customizing wheels, suspension, and more.",
-    enterSimulator: "Enter Simulator",
-    supportTitle: "Support",
-    supportAlt: "Support Miata Fitment",
-    supportBlurb:
-      "This is a solo project with no outside funding. If you’d like to support the project and see it grow, please consider buying a sticker or buying me a coffee.",
-    stickersSoldOut: "STICKERS SOLD OUT",
-    buyCoffee: "Buy Me a Coffee",
-    copyright: "© {year} Miata Fitment. All Rights Reserved.",
-    madeWithLove: "Designed with 💙 for Miata enthusiasts.",
+  support: {
+    open: "Support the project",
+    kicker: "Solo project · No funding",
+    title: "Keep Miata Fitment rolling",
+    blurb:
+      "Miata Fitment is free and open source, built by one person. Grab a sticker to help cover hosting, or help out on GitHub.",
+    stickerAlt: "Miata Fitment sticker",
+    buySticker: "Buy a sticker",
+    starRepo: "Star on GitHub",
+    openIssue: "Report an issue",
+    dismiss: "Start building",
   },
 
   shop: {

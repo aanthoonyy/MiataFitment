@@ -1,19 +1,22 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Settings, Share2, Check } from "lucide-react";
+import { Check, Heart, SlidersHorizontal, Share2 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { useUIStore } from "@/stores";
 import { useFitmentStore } from "@/stores/fitmentStore";
 import { buildShareUrl } from "@/utils/shareableUrl";
 import { STRINGS } from "@/i18n/strings";
+import { cn } from "@/lib/utils";
 
 // How long the share button stays showing "Copied!" before reverting.
 const COPIED_FEEDBACK_MS = 2000;
 
+const ICON_BUTTON =
+  "flex h-9 items-center justify-center gap-1.5 rounded-full px-3 text-ink transition-colors hover:bg-white/80 [&_svg]:h-4 [&_svg]:w-4";
+
 const Header = () => {
-  const navigate = useNavigate();
+  const isSettingsOpen = useUIStore((s) => s.isSettingsOpen);
   const toggleSettings = useUIStore((s) => s.toggleSettings);
+  const setSupportOpen = useUIStore((s) => s.setSupportOpen);
   const model = useFitmentStore((s) => s.model);
   const settings = useFitmentStore((s) => s.settings);
   const appearance = useFitmentStore((s) => s.appearance);
@@ -27,65 +30,46 @@ const Header = () => {
   };
 
   return (
-    <>
-      {/* Back button (top-left) */}
-      <div className="fixed left-4 top-4 z-50">
-        <Button
-          variant="secondary"
-          size="icon"
-          className="
-            h-10 w-10 rounded-full
-            bg-zinc-100 shadow-md
-            hover:bg-zinc-200
-          "
-          onClick={() => navigate("/")}
-          aria-label={STRINGS.visualizer.goBack}
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between gap-2 p-3 sm:p-4">
+      <div className="aero-glass pointer-events-auto flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4">
+        <img src="/faviconNoBG.png" alt={STRINGS.brand.logoAlt} className="h-8 w-8 rounded-full bg-white/70 object-contain p-0.5" />
+        <span className="hidden text-[15px] font-bold tracking-tight text-ink sm:block">
+          {STRINGS.brand.name}
+        </span>
       </div>
 
-      {/* Top-right buttons */}
-      <div className="fixed right-4 top-4 z-50 flex items-center gap-2">
-        {/* Share button */}
-        <Button
-          variant="secondary"
-          size={copied ? "default" : "icon"}
-          className="
-            h-10 rounded-full
-            bg-zinc-100 shadow-md
-            hover:bg-zinc-200
-            transition-all duration-200
-          "
+      <div className="aero-glass pointer-events-auto flex items-center gap-1 rounded-full p-1">
+        <button
+          type="button"
+          className={cn(ICON_BUTTON, "text-rose-500")}
+          onClick={() => setSupportOpen(true)}
+          aria-label={STRINGS.support.open}
+        >
+          <Heart className="fill-rose-400" />
+        </button>
+
+        <button
+          type="button"
+          className={ICON_BUTTON}
           onClick={handleShare}
           aria-label={STRINGS.visualizer.copyShareLink}
         >
-          {copied ? (
-            <>
-              <Check className="h-4 w-4" />
-              <span className="ml-1 text-sm">{STRINGS.visualizer.copied}</span>
-            </>
-          ) : (
-            <Share2 className="h-5 w-5" />
-          )}
-        </Button>
+          {copied ? <Check /> : <Share2 />}
+          {copied && <span className="text-sm font-semibold">{STRINGS.visualizer.copied}</span>}
+        </button>
 
-        {/* Settings button */}
-        <Button
-          variant="secondary"
-          size="icon"
-          className="
-            h-10 w-10 rounded-full
-            bg-zinc-100 shadow-md
-            hover:bg-zinc-200
-          "
+        <button
+          type="button"
+          className="aero-gloss flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-bold [&_svg]:h-4 [&_svg]:w-4"
           onClick={toggleSettings}
           aria-label={STRINGS.visualizer.openSettings}
+          aria-pressed={isSettingsOpen}
         >
-          <Settings className="h-5 w-5" />
-        </Button>
+          <SlidersHorizontal />
+          <span className="hidden sm:inline">{STRINGS.settings.title}</span>
+        </button>
       </div>
-    </>
+    </div>
   );
 };
 

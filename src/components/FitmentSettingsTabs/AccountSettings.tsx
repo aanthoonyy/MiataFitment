@@ -72,7 +72,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
           </TabsContent>
 
           <TabsContent value="account" className="mt-4">
-            <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+            <div className="rounded-2xl border border-white/90 bg-white/70 p-4">
               <UserSettings />
             </div>
           </TabsContent>

@@ -1,9 +1,8 @@
 import { BodyLoadNotice } from "@/components/BodyLoadNotice";
+import { SupportDialog } from "@/components/SupportDialog";
 import { useEffect } from "react";
-import { X } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 
-import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import FitmentSettings from "@/components/FitmentSettings";
 import { useUIStore } from "@/stores";
@@ -13,7 +12,6 @@ import { parseShareParams } from "@/utils/shareableUrl";
 
 const VisualizerPage = () => {
   const isSettingsOpen = useUIStore((s) => s.isSettingsOpen);
-  const setSettingsOpen = useUIStore((s) => s.setSettingsOpen);
   const loadConfig = useFitmentStore((s) => s.loadConfig);
   const [searchParams] = useSearchParams();
 
@@ -26,44 +24,31 @@ const VisualizerPage = () => {
   useThreeScene();
 
   return (
-    <div className="fixed inset-0 h-screen w-screen overflow-hidden bg-background">
-      <div className="fixed inset-x-0 top-0 z-50">
-        <Header />
-      </div>
+    <div className="aero-sky fixed inset-0 h-screen w-screen overflow-hidden">
+      <div className="aero-bubble left-[8%] top-[22%] h-16 w-16" />
+      <div className="aero-bubble left-[16%] top-[60%] h-8 w-8 [animation-delay:-3s]" />
+      <div className="aero-bubble left-[42%] top-[12%] h-10 w-10 [animation-delay:-6s]" />
 
-      <div className="absolute inset-0">
-        <div className="relative h-full w-full">
-          <div
-            id="three-container"
-            className="absolute inset-0 z-0 overflow-hidden"
-          />
-        </div>
-      </div>
+      <Header />
+
+      <div id="three-container" className="absolute inset-0 z-0 overflow-hidden" />
+
       <BodyLoadNotice />
+      <SupportDialog />
+
+      {/* Floating glass panel; below the header on desktop, a bottom sheet on phones. */}
       <aside
         className={[
-          "fixed right-0 top-0 z-[60] h-full w-[350px]",
-          "bg-zinc-100",
-          "shadow-[-8px_0_24px_-8px_rgba(0,0,0,0.15)]",
-          "transform transition-transform duration-300 ease-in-out",
-          isSettingsOpen ? "translate-x-0" : "translate-x-full",
+          "aero-glass fixed z-[60] overflow-hidden rounded-3xl",
+          "inset-x-3 bottom-3 h-[55vh]",
+          "sm:inset-x-auto sm:bottom-4 sm:right-4 sm:top-20 sm:h-auto sm:w-[370px]",
+          "transition-all duration-300 ease-out",
+          isSettingsOpen
+            ? "translate-y-0 opacity-100 sm:translate-x-0"
+            : "pointer-events-none translate-y-[110%] opacity-0 sm:translate-x-[110%] sm:translate-y-0",
         ].join(" ")}
       >
-        <div className="relative h-full">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setSettingsOpen(false)}
-            className="absolute right-2 top-2 z-1000"
-            aria-label="Close settings"
-          >
-            <X className="h-4 w-4" />
-          </Button>
-
-          <div className="h-full overflow-hidden">
-            <FitmentSettings />
-          </div>
-        </div>
+        <FitmentSettings />
       </aside>
     </div>
   );

@@ -11,7 +11,6 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-import { Footer } from "@/components/Footer";
 
 export default function LoginPage() {
   const [mode, setMode] = useState<"login" | "signup" | "reset">("login");
@@ -115,11 +114,11 @@ export default function LoginPage() {
   const label = "text-xs text-muted-foreground";
   const input = "h-9";
   const primaryBtn =
-    "bg-[#0DA5E8] text-white hover:bg-[#0b94d1] active:bg-[#0a84bd] transition-colors";
+    "aero-gloss rounded-full font-bold";
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <header className="w-full border-b border-[#0b94d1] bg-[#0DA5E8] text-white">
+      <header className="w-full border-b border-white/60 aero-gloss">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link to="/" className="inline-flex items-center gap-2">
             <img
@@ -270,7 +269,6 @@ export default function LoginPage() {
       </main>
 
       {/* Sticky footer (pushed down by flex-1 main) */}
-      <Footer />
     </div>
   );
 }
