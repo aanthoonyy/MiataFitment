@@ -30,6 +30,7 @@ export const useThreeScene = () => {
   const wheelDesign = useFitmentStore((s) => s.wheelDesign);
   const appearance = useFitmentStore((s) => s.appearance);
   const bounceRequested = useUIStore((s) => s.bounceRequested);
+  const showGround = useUIStore((s) => s.showGround);
 
   const replaceFitment = useCallback(() => {
     const fitment = fitmentRef.current;
@@ -63,6 +64,10 @@ export const useThreeScene = () => {
     useUIStore.getState().clearBounceRequest();
   }, [bounceRequested]);
 
+  useEffect(() => {
+    fitmentRef.current?.showGround(showGround);
+  }, [showGround]);
+
   // Setup makes the first fitment; subsequent store changes use this effect.
   useEffect(() => {
     replaceFitment();
@@ -77,7 +82,8 @@ export const useThreeScene = () => {
     const disposeLighting = setUpLighting(scene, renderer);
     fitmentRef.current = createSceneFitment(scene, ({ kind, cause }) => {
       console.error(`Failed to load ${kind} model`, cause);
-    }, (status) => useUIStore.getState().setBodyLoadStatus(status));
+    }, (status) => useUIStore.getState().setBodyLoadStatus(status),
+    (rake) => useUIStore.getState().setRake(rake));
     const unsubscribeRetry = useUIStore.subscribe((state, previous) => {
       if (state.bodyRetryRequest !== previous.bodyRetryRequest) replaceFitment();
     });
@@ -110,6 +116,7 @@ export const useThreeScene = () => {
       else returnTimer = window.setTimeout(flight.release, leftCustomisation ? 0 : RETURN_DELAY_MS);
     });
     replaceFitment();
+    fitmentRef.current.showGround(useUIStore.getState().showGround);
 
     let frameId = 0;
     let lastFrameAt = performance.now();

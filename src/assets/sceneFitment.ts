@@ -5,9 +5,11 @@ import { createCarBody } from "./body";
 import type { CarAppearance } from "@/utils/carAppearance";
 import { buildCorners, placeCorners, type Corners } from "./corners";
 import { disposeObject } from "./common/disposeObject";
+import { createGround } from "./ground";
 import { CORNERS, WheelPosition, type CarModel } from "@/constants/wheelPositions";
 import type { WheelDesign } from "@/constants/wheelDesigns";
 import type { Settings } from "@/types/settings";
+import type { Rake } from "@/types/rake";
 import { bounceCornerRotation } from "@/utils/bounceFrame";
 
 export interface FitmentSnapshot {
@@ -25,6 +27,7 @@ export interface SceneAssetError {
 export interface SceneFitment {
   replaceFitment(next: FitmentSnapshot): void;
   showBounce(bodyDropIn: number | null): void;
+  showGround(visible: boolean): void;
   /** Centre of the front wheel on the camera's starting side, once corners exist. */
   frontWheelCentre(): THREE.Vector3 | null;
   dispose(): void;
@@ -34,9 +37,11 @@ export function createSceneFitment(
   scene: THREE.Scene,
   onAssetError?: (error: SceneAssetError) => void,
   onBodyStatus?: (status: BodyLoadStatus) => void,
+  onRake?: (rake: Rake) => void,
 ): SceneFitment {
   let snapshot: FitmentSnapshot | null = null;
   const body = createCarBody(scene, (cause) => onAssetError?.({ kind: "car", cause }), onBodyStatus);
+  const ground = createGround(scene);
   let corners: Corners | null = null;
   let cornerGeneration = 0;
   let bodyDropIn: number | null = null;
@@ -64,12 +69,8 @@ export function createSceneFitment(
     body.showBounce(dropIn);
     if (!currentCorners) return;
 
-    if (dropIn === null) {
-      placeCorners(currentCorners, current.settings, current.model);
-      return;
-    }
-
-    CORNERS.forEach((corner, index) => {
+    if (dropIn === null) placeCorners(currentCorners, current.settings, current.model);
+    else CORNERS.forEach((corner, index) => {
       const { xRad, zRad } = bounceCornerRotation(corner, current.settings, dropIn);
       for (const object of [currentCorners.wheels[index], currentCorners.tires[index]]) {
         if (!object) continue;
@@ -77,6 +78,7 @@ export function createSceneFitment(
         object.rotation.z = zRad;
       }
     });
+    onRake?.(ground.standOn(currentCorners.tires));
   };
 
   const installWheels = (current: Corners) => {
@@ -117,6 +119,10 @@ export function createSceneFitment(
       bodyDropIn = nextBodyDropIn;
       applyPose();
     },
+    showGround(visible) {
+      assertOpen();
+      ground.setVisible(visible);
+    },
     frontWheelCentre() {
       // Tires sit on the wheel centre and are built immediately, unlike the wheel models.
       const tire = corners?.tires[CORNERS.indexOf(WheelPosition.FRONT_LEFT)];
@@ -126,6 +132,7 @@ export function createSceneFitment(
       if (disposed) return;
       disposed = true;
       body.dispose();
+      ground.dispose();
       retireCorners();
       snapshot = null;
     },

@@ -1,4 +1,5 @@
 import { BodyLoadNotice } from "@/components/BodyLoadNotice";
+import { RakeReadout } from "@/components/RakeReadout";
 import { SupportDialog } from "@/components/SupportDialog";
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -34,6 +35,7 @@ const VisualizerPage = () => {
       <div id="three-container" className="absolute inset-0 z-0 overflow-hidden" />
 
       <BodyLoadNotice />
+      <RakeReadout />
       <SupportDialog />
 
       {/* Floating glass panel; below the header on desktop, a bottom sheet on phones. */}

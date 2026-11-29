@@ -3,6 +3,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserSettingsStore } from "@/stores/userSettingsStore";
+import { useUIStore } from "@/stores";
 import { STRINGS } from "@/i18n/strings";
 
 export default function UserSettings() {
@@ -13,6 +14,8 @@ export default function UserSettings() {
   const saving = useUserSettingsStore((s) => s.saving);
   const setMetric = useUserSettingsStore((s) => s.setMetric);
   const fetchSettings = useUserSettingsStore((s) => s.fetchSettings);
+  const showGround = useUIStore((s) => s.showGround);
+  const setShowGround = useUIStore((s) => s.setShowGround);
 
   React.useEffect(() => {
     if (user?.id) {
@@ -38,6 +41,20 @@ export default function UserSettings() {
           checked={metric}
           disabled={loading || saving}
           onCheckedChange={(v) => handleMetricChange(Boolean(v))}
+        />
+      </div>
+
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <div>
+          <div className="text-sm font-medium">{STRINGS.account.showGround}</div>
+          <div className="text-xs text-muted-foreground">
+            {STRINGS.account.showGroundBlurb}
+          </div>
+        </div>
+
+        <Checkbox
+          checked={showGround}
+          onCheckedChange={(v) => setShowGround(Boolean(v))}
         />
       </div>
     </SettingsCard>

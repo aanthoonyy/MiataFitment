@@ -3,6 +3,7 @@ import type { CarAppearance } from "@/utils/carAppearance";
 import type { BodySlot } from "@/constants/bodyParts";
 import type { FocusTarget } from "@/constants/partShots";
 import type { Settings } from "./settings";
+import type { Rake } from "./rake";
 import type { SavedConfig, SavedConfigPayload } from "./garage";
 import type { CarModel } from "@/constants/wheelPositions";
 import type { WheelDesign } from "@/constants/wheelDesigns";
@@ -90,6 +91,9 @@ export interface UIStore {
 
     // Bounce simulation
     bounceRequested: boolean;
+    showGround: boolean;
+    // Measured off the ground grid each time the corners move; null until they first do.
+    rake: Rake | null;
 
     // Actions
     setSettingsOpen: (open: boolean) => void;
@@ -99,6 +103,8 @@ export interface UIStore {
     setActiveTab: (tab: SettingsTab) => void;
     requestBounce: () => void;
     clearBounceRequest: () => void;
+    setShowGround: (show: boolean) => void;
+    setRake: (rake: Rake) => void;
 }
 
 export interface UserSettingsStore {

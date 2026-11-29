@@ -184,6 +184,12 @@ export const STRINGS = {
     settingsTitle: "Settings",
     metricUnits: "Metric units",
     metricBlurb: "Switch between imperial and metric",
+    showGround: "Ground grid",
+    showGroundBlurb: "Draw a grid under the tires and show the car's rake.",
+    rakeLabel: "Rake",
+    rakeNoseDown: "nose down",
+    rakeNoseUp: "nose up",
+    rakeLevel: "level",
     logout: "Logout",
   },
 
