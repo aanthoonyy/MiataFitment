@@ -3,6 +3,7 @@ import { useFitmentStore, useUIStore } from "@/stores";
 import { BuyPartsButton } from "@/components/BuyWheelButton";
 import { STRINGS } from "@/i18n/strings";
 import SuspensionSettings from "./SuspensionSettings";
+import SpringRateSettings from "./SpringRateSettings";
 
 // The ND's suspension is not modelled well enough to bounce yet.
 const BOUNCE_UNSUPPORTED_MODEL = "nd";
@@ -16,6 +17,7 @@ const AlignmentSettings = () => {
     <>
       <SuspensionSettings title={STRINGS.alignment.frontTitle} axle="front" />
       <SuspensionSettings title={STRINGS.alignment.rearTitle} axle="rear" />
+      <SpringRateSettings />
 
       <Button
         className="w-full"
@@ -25,10 +27,6 @@ const AlignmentSettings = () => {
       >
         {STRINGS.alignment.simulateBounce}
       </Button>
-
-      <p className="-mt-3 text-xs text-muted-foreground text-left">
-        {STRINGS.alignment.moreUnderCarTab}
-      </p>
 
       <BuyPartsButton type="suspension" />
     </>

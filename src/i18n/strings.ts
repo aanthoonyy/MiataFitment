@@ -58,7 +58,6 @@ export const STRINGS = {
     toe: "Toe",
     stockValue: "Stock ({value})",
     simulateBounce: "Simulate Bounce",
-    moreUnderCarTab: "Additional suspension settings under the “Car” tab.",
   },
 
   wheels: {
@@ -167,7 +166,7 @@ export const STRINGS = {
     bodyLoadFailedPrevious: "Couldn’t load the selected bodywork. Previous bodywork is still shown.",
     retryBody: "Retry bodywork",
     customizationBlurb:
-      "Paint, wheel design and body parts only change how the car is drawn — sizing and fitment are unaffected.",
+      "Paint, wheel design and body parts only change how the car is drawn, so sizing and fitment are unaffected. Body kit accuracy is not guaranteed.",
 
   },
 
