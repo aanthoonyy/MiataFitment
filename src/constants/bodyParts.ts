@@ -107,8 +107,22 @@ export function shellModelPath(model: CarModel): string {
   return SHELL_MODELS[model];
 }
 
+// Aftermarket parts that are ready to show. Everything else stays defined above but
+// hidden, so turning a part on is a one-line change here. Stock is always available.
+const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
+  bumperFront: ["bn"],
+  bumperRear: ["bn"],
+  skirts: ["bn"],
+  wing: ["lip-1"],
+};
+
+const isReleased = (slot: BodySlot, part: BodyPart) =>
+  part.value === STOCK_BODY_PART || (RELEASED[slot] ?? []).includes(part.value);
+
 export function bodyPartsFor(model: CarModel, slot: BodySlot): readonly BodyPart[] {
-  return BODY_PARTS[slot].filter((part) => !part.fits || part.fits.includes(model));
+  return BODY_PARTS[slot].filter(
+    (part) => (!part.fits || part.fits.includes(model)) && isReleased(slot, part),
+  );
 }
 
 export function slotsWithChoices(model: CarModel): readonly BodySlot[] {
