@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { useCallback, useEffect, useRef } from "react";
 
 import { createSceneFitment, type SceneFitment } from "@/assets/sceneFitment";
-import { makeCamera } from "@/assets/cameraMaker";
+import { aimAtCentre, makeCamera } from "@/assets/cameraMaker";
 import { render } from "@/assets/renderer";
 import { setUpLighting } from "@/assets/lighting";
 import { centreInUncoveredArea } from "@/assets/viewOffset";
@@ -12,7 +12,6 @@ import { createBounceState, isBounceSettled, stepBounce } from "@/utils/bounceSi
 
 // Transparent so the CSS sky behind the canvas shows through.
 const SCENE_BACKGROUND_COLOR = "#ffffff";
-const CAMERA_DISTANCE_FT = 25;
 const SCENE_CONTAINER_ID = "three-container";
 const SETTINGS_PANEL_ID = "settings-panel";
 
@@ -69,13 +68,19 @@ export const useThreeScene = () => {
     const renderer = render();
     renderer.setClearColor(SCENE_BACKGROUND_COLOR, 0);
 
-    const { camera, controls } = makeCamera(renderer, CAMERA_DISTANCE_FT);
+    const { camera, controls } = makeCamera(renderer);
     const disposeLighting = setUpLighting(scene, renderer);
     fitmentRef.current = createSceneFitment(scene, ({ kind, cause }) => {
       console.error(`Failed to load ${kind} model`, cause);
     }, (status) => useUIStore.getState().setBodyLoadStatus(status));
     const unsubscribeRetry = useUIStore.subscribe((state, previous) => {
       if (state.bodyRetryRequest !== previous.bodyRetryRequest) replaceFitment();
+    });
+    // Centre on the car once it first appears; later loads leave the user's view alone.
+    const unsubscribeAim = useUIStore.subscribe((state, previous) => {
+      if (state.bodyLoadStatus.phase !== "ready" || previous.bodyLoadStatus.phase === "ready") return;
+      aimAtCentre(camera, controls, scene);
+      unsubscribeAim();
     });
     replaceFitment();
 
@@ -93,6 +98,7 @@ export const useThreeScene = () => {
 
     return () => {
       unsubscribeRetry();
+      unsubscribeAim();
       cancelAnimationFrame(frameId);
       controls.dispose();
       fitmentRef.current?.dispose();

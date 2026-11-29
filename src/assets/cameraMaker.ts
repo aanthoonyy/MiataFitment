@@ -2,13 +2,60 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 
-export function makeCamera(renderer: THREE.WebGLRenderer, cameraZ: number){
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = cameraZ;
+// A longer lens than the old 75° flattens the wide-angle bulge on the nose.
+const FIELD_OF_VIEW_DEG = 38;
+// Front three-quarter, just above headlight height: angle off the car's side
+// toward its nose, and how far the camera looks down.
+const START_AZIMUTH_DEG = 58;
+const START_ELEVATION_DEG = 9;
+// Scene the camera should fit on first load, with breathing room around the car.
+const FRAME_WIDTH_FT = 15;
+const FRAME_HEIGHT_FT = 14;
+// Rough centre of the car before its real bounds are known; aimAtCentre corrects it.
+const INITIAL_TARGET = new THREE.Vector3(0, -3, 0);
+
+export function makeCamera(renderer: THREE.WebGLRenderer) {
+    const aspect = window.innerWidth / window.innerHeight;
+    const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW_DEG, aspect, 0.1, 1000);
+    camera.position.copy(INITIAL_TARGET).add(startOffset(framingDistance(aspect)));
+
     const controls = new OrbitControls(camera, renderer.domElement);
-    const targetPoint = new THREE.Vector3(0, -3, 0);
-    controls.target.copy(targetPoint);
+    controls.target.copy(INITIAL_TARGET);
     controls.update();
 
     return {camera, controls};
+}
+
+/** How far back the camera sits so the frame fits whichever screen edge is tighter. */
+function framingDistance(aspect: number) {
+    const halfVertical = THREE.MathUtils.degToRad(FIELD_OF_VIEW_DEG) / 2;
+    const fitHeight = FRAME_HEIGHT_FT / 2 / Math.tan(halfVertical);
+    const fitWidth = FRAME_WIDTH_FT / 2 / (Math.tan(halfVertical) * aspect);
+    return Math.max(fitHeight, fitWidth);
+}
+
+/** Camera position relative to the car: out the side, swung toward the nose (−x), slightly above. */
+function startOffset(distance: number) {
+    const azimuth = THREE.MathUtils.degToRad(START_AZIMUTH_DEG);
+    const elevation = THREE.MathUtils.degToRad(START_ELEVATION_DEG);
+    return new THREE.Vector3(
+        -Math.sin(azimuth) * Math.cos(elevation),
+        Math.sin(elevation),
+        Math.cos(azimuth) * Math.cos(elevation),
+    ).multiplyScalar(distance);
+}
+
+/**
+ * Re-aims the camera at the middle of everything in `subject`, keeping the
+ * current angle and distance. Moves the orbit pivot there too, so dragging
+ * spins the car around its own centre.
+ */
+export function aimAtCentre(camera: THREE.PerspectiveCamera, controls: OrbitControls, subject: THREE.Object3D) {
+    const box = new THREE.Box3().setFromObject(subject);
+    if (box.isEmpty()) return;
+
+    const shift = box.getCenter(new THREE.Vector3()).sub(controls.target);
+    camera.position.add(shift);
+    controls.target.add(shift);
+    controls.update();
 }
