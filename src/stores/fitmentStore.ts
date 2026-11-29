@@ -72,6 +72,13 @@ export const useFitmentStore = create<FitmentStore>()(
         appearance: { ...state.appearance, paint: { ...state.appearance.paint, metallic } },
       })),
 
+      setWheelPartFinish: (part, patch) => set((state) => ({
+        appearance: {
+          ...state.appearance,
+          wheels: { ...state.appearance.wheels, [part]: { ...state.appearance.wheels[part], ...patch } },
+        },
+      })),
+
       setWheelDesign: (design) => set({ wheelDesign: design }),
 
       updateSettings: (patch) =>

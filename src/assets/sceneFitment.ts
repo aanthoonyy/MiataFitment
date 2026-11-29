@@ -5,6 +5,7 @@ import { createCarBody } from "./body";
 import type { CarAppearance } from "@/utils/carAppearance";
 import { buildCorners, placeCorners, type Corners } from "./corners";
 import { disposeObject } from "./common/disposeObject";
+import { applyWheelFinish } from "./common/wheelMaterials";
 import { createGround } from "./ground";
 import { CORNERS, WheelPosition, type CarModel } from "@/constants/wheelPositions";
 import type { WheelDesign } from "@/constants/wheelDesigns";
@@ -108,6 +109,7 @@ export function createSceneFitment(
       snapshot = next;
 
       body.replaceAppearance(next.model, next.appearance);
+      applyWheelFinish(next.appearance.wheels);
       if (cornersChanged) {
         retireCorners();
         corners = buildCorners(next.settings, next.model, next.wheelDesign);

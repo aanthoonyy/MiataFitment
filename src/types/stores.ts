@@ -7,6 +7,7 @@ import type { Rake } from "./rake";
 import type { SavedConfig, SavedConfigPayload } from "./garage";
 import type { CarModel } from "@/constants/wheelPositions";
 import type { WheelDesign } from "@/constants/wheelDesigns";
+import type { WheelPartFinish, WheelPartRole } from "@/constants/wheelFinish";
 
 // The complete model, fitment settings, and body appearance saved and shared.
 export interface FitmentConfig {
@@ -33,6 +34,7 @@ export interface FitmentStore {
     setBodyPart: (slot: BodySlot, value: string) => void;
     setCarColor: (hex: string) => void;
     setCarMetallic: (metallic: boolean) => void;
+    setWheelPartFinish: (part: WheelPartRole, patch: Partial<WheelPartFinish>) => void;
 
     // Actions
     setModel: (model: CarModel) => void;

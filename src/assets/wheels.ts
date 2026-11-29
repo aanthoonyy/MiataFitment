@@ -7,12 +7,14 @@ import {
     type WheelPosition,
 } from "@/constants/wheelPositions";
 import type { WheelDesign } from "@/constants/wheelDesigns";
-import { wheelModelPath } from "@/constants/wheelDesigns";
+import { isThreePiece, wheelModelPath } from "@/constants/wheelDesigns";
 import { calculateWheelPosition } from "./common/wheelPositionCalculator";
 import { axleSettings } from "./common/axleSettings";
 import { inchesToFeet, mmToFeet } from "@/utils/unitConversions";
 import type { WheelPart, WheelModel } from "@/types/wheels";
 import { borrowMaterial, disposeObject } from "./common/disposeObject";
+import { wheelPartMaterial } from "./common/wheelMaterials";
+import { WHEEL_PART_MESH_NAMES } from "@/constants/wheelFinish";
 
 // --- knobs for fitting a .glb design onto the default wheel ---------------
 
@@ -65,7 +67,7 @@ const wheelModelPromises = new Map<string, Promise<WheelModel>>();
 // radial axes are centred on the axle with a max radius of 1. Doing this once
 // means re-exporting the model at a different orientation or scale costs
 // nothing.
-function normalizeWheelModel(scene: THREE.Object3D, path: string): WheelModel {
+function normalizeWheelModel(scene: THREE.Object3D, path: string, threePiece: boolean): WheelModel {
     scene.updateWorldMatrix(true, true);
 
     const parts: WheelPart[] = [];
@@ -74,8 +76,11 @@ function normalizeWheelModel(scene: THREE.Object3D, path: string): WheelModel {
         if (!mesh.isMesh) return;
         const geometry = mesh.geometry.clone();
         geometry.applyMatrix4(mesh.matrixWorld);
-        borrowMaterial(mesh.material);
-        parts.push({ geometry, material: mesh.material });
+        // The authored material is dropped for the part's shared one, which the
+        // finish settings recolour. One-piece designs are face all over, since
+        // their lip and hardware are the same casting.
+        const role = threePiece ? WHEEL_PART_MESH_NAMES[mesh.name] ?? "face" : "face";
+        parts.push({ geometry, material: wheelPartMaterial(role) });
     });
 
     const box = new THREE.Box3();
@@ -176,7 +181,7 @@ function loadWheelModel(design: WheelDesign, path: string): Promise<WheelModel> 
                 path,
                 (gltf) => {
                     try {
-                        resolve(normalizeWheelModel(gltf.scene, path));
+                        resolve(normalizeWheelModel(gltf.scene, path, isThreePiece(design)));
                     } catch (error) {
                         reject(error);
                     } finally {

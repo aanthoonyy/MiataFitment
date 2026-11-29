@@ -65,6 +65,29 @@ export const STRINGS = {
     diameter: "Diameter",
     offset: "Offset",
     spacer: "Spacer",
+    finishTitle: "Design",
+    design: "Wheel Design",
+    designPlaceholder: "Select a wheel design",
+    color: "Color",
+    parts: {
+      face: "Face",
+      lip: "Lip",
+      hardware: "Hardware",
+    },
+    surfaces: {
+      chrome: "Chrome",
+      gloss: "Gloss",
+      satin: "Satin",
+    },
+    colors: {
+      silver: "Silver",
+      gunmetal: "Gunmetal",
+      black: "Black",
+      white: "White",
+      bronze: "Bronze",
+      gold: "Gold",
+      red: "Red",
+    },
   },
 
   tires: {
@@ -104,8 +127,6 @@ export const STRINGS = {
     color: "Paint Color",
     colorBrightness: "Brightness",
     colorMetallic: "Metallic flake",
-    wheelDesign: "Wheel Design",
-    wheelDesignPlaceholder: "Select a wheel design",
     colors: {
       classicRed: "Classic Red",
       marinerBlue: "Mariner Blue",

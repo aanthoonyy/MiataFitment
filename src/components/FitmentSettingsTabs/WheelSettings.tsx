@@ -3,6 +3,7 @@ import { useFitmentStore } from "@/stores";
 import { BuyPartsButton } from "@/components/BuyWheelButton";
 import AxleNumberFields, { type AxleFieldSpec } from "./AxleNumberFields";
 import MatchFrontToggle from "./MatchFrontToggle";
+import WheelFinishSettings from "./WheelFinishSettings";
 import { STRINGS } from "@/i18n/strings";
 
 const WHEEL_FIELDS: readonly AxleFieldSpec[] = [
@@ -67,6 +68,8 @@ const WheelSettings = () => {
             disabled={matchWheels}
           />
         </SettingsCard>
+
+        <WheelFinishSettings />
       </div>
 
       <BuyPartsButton type="wheel" wheel={{ width, offset, diameter }} />
