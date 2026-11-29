@@ -5,7 +5,7 @@ import { createCarBody } from "./body";
 import type { CarAppearance } from "@/utils/carAppearance";
 import { buildCorners, placeCorners, type Corners } from "./corners";
 import { disposeObject } from "./common/disposeObject";
-import { CORNERS, type CarModel } from "@/constants/wheelPositions";
+import { CORNERS, WheelPosition, type CarModel } from "@/constants/wheelPositions";
 import type { WheelDesign } from "@/constants/wheelDesigns";
 import type { Settings } from "@/types/settings";
 import { bounceCornerRotation } from "@/utils/bounceFrame";
@@ -25,6 +25,8 @@ export interface SceneAssetError {
 export interface SceneFitment {
   replaceFitment(next: FitmentSnapshot): void;
   showBounce(bodyDropIn: number | null): void;
+  /** Centre of the front wheel on the camera's starting side, once corners exist. */
+  frontWheelCentre(): THREE.Vector3 | null;
   dispose(): void;
 }
 
@@ -114,6 +116,11 @@ export function createSceneFitment(
       assertOpen();
       bodyDropIn = nextBodyDropIn;
       applyPose();
+    },
+    frontWheelCentre() {
+      // Tires sit on the wheel centre and are built immediately, unlike the wheel models.
+      const tire = corners?.tires[CORNERS.indexOf(WheelPosition.FRONT_LEFT)];
+      return tire ? tire.getWorldPosition(new THREE.Vector3()) : null;
     },
     dispose() {
       if (disposed) return;

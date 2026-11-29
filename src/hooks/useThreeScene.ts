@@ -7,7 +7,7 @@ import { render } from "@/assets/renderer";
 import { setUpLighting } from "@/assets/lighting";
 import { createCameraFlight } from "@/assets/cameraFlight";
 import { leashPivot } from "@/assets/pivotLeash";
-import { PART_SHOTS } from "@/constants/partShots";
+import { PART_SHOTS, type FocusTarget } from "@/constants/partShots";
 import { centreInUncoveredArea } from "@/assets/viewOffset";
 import { useFitmentStore, useUIStore } from "@/stores";
 import type { BounceState } from "@/types/bounce";
@@ -95,6 +95,9 @@ export const useThreeScene = () => {
     });
 
     const flight = createCameraFlight(camera, controls);
+    // Real centres for parts the scene can locate exactly; the rest use the shot's estimate.
+    const partAnchor = (part: FocusTarget) =>
+      part === "wheels" ? fitmentRef.current?.frontWheelCentre() ?? null : null;
     let returnTimer = 0;
     const unsubscribeFocus = useUIStore.subscribe((state, previous) => {
       const leftCustomisation = !state.isSettingsOpen || state.activeTab !== "car";
@@ -103,7 +106,7 @@ export const useThreeScene = () => {
       if (state.focusedPart === previous.focusedPart) return;
 
       window.clearTimeout(returnTimer);
-      if (state.focusedPart) flight.focus(PART_SHOTS[state.focusedPart], scene);
+      if (state.focusedPart) flight.focus(PART_SHOTS[state.focusedPart], scene, partAnchor(state.focusedPart));
       else returnTimer = window.setTimeout(flight.release, leftCustomisation ? 0 : RETURN_DELAY_MS);
     });
     replaceFitment();

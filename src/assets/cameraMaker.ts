@@ -20,6 +20,9 @@ const LOWEST_VIEW_DEG = 1;
 // a multiple of the starting distance so the car never shrinks to a speck.
 const MIN_DISTANCE_FT = 7;
 const MAX_DISTANCE_FACTOR = 2;
+// Screen shape close-up distances are tuned for; narrower screens back off to keep
+// the same width of car in view.
+const CLOSE_UP_TUNED_ASPECT = 0.8;
 // Rough centre of the car before its real bounds are known; aimAtCentre corrects it.
 const INITIAL_TARGET = new THREE.Vector3(0, -3, 0);
 
@@ -45,6 +48,11 @@ function keepOrbitOnTheCar(controls: OrbitControls, startDistance: number) {
     controls.maxPolarAngle = THREE.MathUtils.degToRad(90 - LOWEST_VIEW_DEG);
     controls.minDistance = MIN_DISTANCE_FT;
     controls.maxDistance = startDistance * MAX_DISTANCE_FACTOR;
+}
+
+/** How much further back close-ups sit on a screen narrower than they were tuned for. */
+export function narrowScreenScale(aspect: number) {
+    return Math.max(1, CLOSE_UP_TUNED_ASPECT / aspect);
 }
 
 /** How far back the camera sits so the frame fits whichever screen edge is tighter. */
