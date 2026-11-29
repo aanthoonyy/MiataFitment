@@ -5,6 +5,12 @@ import {
   deleteGarageConfig,
   updateGarageConfig,
 } from "@/services/garageAPI";
+import {
+  createLocalConfig,
+  deleteLocalConfig,
+  listLocalConfigs,
+  updateLocalConfig,
+} from "@/services/localGarage";
 import type { GarageStore } from "@/types/stores";
 
 // Short enough to allow a terse name, long enough that a stray keystroke is
@@ -45,6 +51,8 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
   saveDialogOpen: false,
   loading: false,
   maxSaves: 5,
+  // Whose garage is showing; null is the signed-out, this-browser-only garage.
+  userId: null,
 
   setConfigs: (configs) => set({ configs }),
   setSaveName: (name) => set({ saveName: name }),
@@ -52,11 +60,9 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
   setMaxSaves: (max) => set({ maxSaves: max }),
 
   fetchConfigs: async (userId) => {
-    if (!userId) return;
-
-    set({ loading: true });
+    set({ loading: true, userId });
     try {
-      const rows = await listGarageConfigs(userId);
+      const rows = userId ? await listGarageConfigs(userId) : await listLocalConfigs();
       set({ configs: rows });
     } catch (e) {
       console.error("Failed to load garage configs", e);
@@ -66,8 +72,6 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
   },
 
   saveConfig: async (userId, name, payload) => {
-    if (!userId) return;
-
     const state = get();
     const trimmedName = name.trim();
 
@@ -76,11 +80,9 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
     if (selectIsAtLimit(state)) return;
 
     try {
-      const saved = await createGarageConfig({
-        userId,
-        name: trimmedName,
-        payload,
-      });
+      const saved = userId
+        ? await createGarageConfig({ userId, name: trimmedName, payload })
+        : await createLocalConfig({ name: trimmedName, payload });
 
       set((s) => ({
         configs: [{ ...saved, payload }, ...s.configs],
@@ -96,7 +98,9 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
     if (!configId) return;
 
     try {
-      const updated = await updateGarageConfig({ id: configId, payload });
+      const updated = get().userId
+        ? await updateGarageConfig({ id: configId, payload })
+        : await updateLocalConfig({ id: configId, payload });
 
       set((s) => ({
         configs: s.configs.map((c) =>
@@ -112,7 +116,7 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
 
   deleteConfig: async (configId) => {
     try {
-      await deleteGarageConfig(configId);
+      await (get().userId ? deleteGarageConfig(configId) : deleteLocalConfig(configId));
       set((state) => ({
         configs: state.configs.filter((c) => c.id !== configId),
       }));

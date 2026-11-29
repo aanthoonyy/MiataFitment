@@ -115,20 +115,27 @@ body {
 	.aero-bubble { animation: none; }
 }
 
+/* Scrollable tab row: no visible bar; an edge fades only while more tabs hide past it. */
 .tabs-scroll {
-	scrollbar-width: thin;
-	scrollbar-color: rgba(30, 155, 232, 0.45) transparent;
+	--fade: 28px;
+	scrollbar-width: none;
 }
 
 .tabs-scroll::-webkit-scrollbar {
-	height: 6px;
+	display: none;
 }
 
-.tabs-scroll::-webkit-scrollbar-track {
-	background: transparent;
+.tabs-scroll[data-fade="right"] {
+	-webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+	mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
 }
 
-.tabs-scroll::-webkit-scrollbar-thumb {
-	background-color: rgba(30, 155, 232, 0.45);
-	border-radius: 999px;
+.tabs-scroll[data-fade="left"] {
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+	mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+}
+
+.tabs-scroll[data-fade="both"] {
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+	mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }

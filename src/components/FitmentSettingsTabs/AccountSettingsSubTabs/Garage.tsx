@@ -45,13 +45,10 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
   }, [maxSaves, setMaxSaves]);
 
   React.useEffect(() => {
-    if (userId) {
-      fetchConfigs(userId);
-    }
+    fetchConfigs(userId);
   }, [userId, fetchConfigs]);
 
   const handleSave = async () => {
-    if (!userId) return;
     await saveConfig(userId, saveName, { model, settings, appearance });
   };
 

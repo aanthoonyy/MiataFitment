@@ -35,7 +35,8 @@ export const STRINGS = {
       wheels: "Wheels",
       tires: "Tires",
       car: "Car",
-      account: "Account",
+      garage: "Garage",
+      settings: "Settings",
     },
   },
 
@@ -81,8 +82,6 @@ export const STRINGS = {
     selectionTitle: "Car Selection",
     generation: "Miata Generation",
     generationPlaceholder: "Select a generation",
-    locked: "Locked",
-    editable: "Editable",
     generationBlurb:
       "Select your Miata generation to view and customize its fitment settings. Each generation has unique wheel wells and suspension geometry.",
     generations: {
@@ -170,28 +169,22 @@ export const STRINGS = {
     customizationBlurb:
       "Paint, wheel design and body parts only change how the car is drawn — sizing and fitment are unaffected.",
 
-    loginToChangeSelection: "change car selection",
-    loginToChangeSuspension: "change suspension settings",
-    loginPrompt: "Please {link} to {action}.",
-    loginPromptLink: "log in",
   },
 
   account: {
     title: "Account",
-    notSignedIn: "You’re not signed in.",
-    signInBlurb: "Sign in to access your garage and account settings.",
     signIn: "Sign in",
-    welcome: "Welcome, {name}",
+    createAccount: "Create account",
+    guestNoticeTitle: "Saved in this browser only",
+    guestNotice:
+      "Your garage and settings are kept on this device. If you want them to persist across browsers and devices, please create an account.",
+    signedInAs: "Signed in as {name}",
+    signedOut: "Not signed in. Your garage and settings are saved in this browser only.",
     fallbackName: "User",
-    tabs: {
-      garage: "Garage",
-      account: "Account",
-    },
-    settingsTitle: "Account Settings",
+    settingsTitle: "Settings",
     metricUnits: "Metric units",
     metricBlurb: "Switch between imperial and metric",
     logout: "Logout",
-    login: "Login",
   },
 
   garage: {

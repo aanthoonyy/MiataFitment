@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { STRINGS, t } from "@/i18n/strings";
 
 import { supabase } from "@/lib/supabase";
@@ -13,7 +13,11 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 
 export default function LoginPage() {
-  const [mode, setMode] = useState<"login" | "signup" | "reset">("login");
+  // "Create account" links arrive with ?mode=signup.
+  const [searchParams] = useSearchParams();
+  const [mode, setMode] = useState<"login" | "signup" | "reset">(
+    searchParams.get("mode") === "signup" ? "signup" : "login",
+  );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");

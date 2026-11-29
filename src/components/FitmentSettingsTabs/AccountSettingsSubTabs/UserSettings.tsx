@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Separator } from "@/components/ui/separator";
+import { SettingsCard } from "@/components/ui/settings-card";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserSettingsStore } from "@/stores/userSettingsStore";
 import { STRINGS } from "@/i18n/strings";
@@ -25,27 +25,21 @@ export default function UserSettings() {
   };
 
   return (
-    <div className="bg-white">
-      <div className="text-sm font-medium">{STRINGS.account.settingsTitle}</div>
-
-      <Separator className="my-4" />
-
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="text-sm font-medium">{STRINGS.account.metricUnits}</div>
-            <div className="text-xs text-muted-foreground">
-              {STRINGS.account.metricBlurb}
-            </div>
+    <SettingsCard title={STRINGS.account.settingsTitle}>
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <div className="text-sm font-medium">{STRINGS.account.metricUnits}</div>
+          <div className="text-xs text-muted-foreground">
+            {STRINGS.account.metricBlurb}
           </div>
-
-          <Checkbox
-            checked={metric}
-            disabled={!user || loading || saving}
-            onCheckedChange={(v) => handleMetricChange(Boolean(v))}
-          />
         </div>
+
+        <Checkbox
+          checked={metric}
+          disabled={loading || saving}
+          onCheckedChange={(v) => handleMetricChange(Boolean(v))}
+        />
       </div>
-    </div>
+    </SettingsCard>
   );
 }

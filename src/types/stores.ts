@@ -50,6 +50,7 @@ export interface GarageStore {
     saveDialogOpen: boolean;
     loading: boolean;
     maxSaves: number;
+    userId: string | null;
 
     // Actions
     setConfigs: (configs: SavedConfig[]) => void;
@@ -57,9 +58,9 @@ export interface GarageStore {
     setSaveDialogOpen: (open: boolean) => void;
     setMaxSaves: (max: number) => void;
 
-    fetchConfigs: (userId: string) => Promise<void>;
+    fetchConfigs: (userId: string | null) => Promise<void>;
     saveConfig: (
-        userId: string,
+        userId: string | null,
         name: string,
         payload: SavedConfigPayload,
     ) => Promise<void>;
@@ -73,7 +74,7 @@ export interface GarageStore {
 
 // Lives here rather than with UIStore's other members because UIStore refers to
 // it, and a type this small is not worth an import cycle.
-export type SettingsTab = "alignment" | "wheels" | "tires" | "car" | "account";
+export type SettingsTab = "alignment" | "wheels" | "tires" | "car" | "garage" | "settings";
 
 export interface UIStore {
     bodyLoadStatus: BodyLoadStatus;

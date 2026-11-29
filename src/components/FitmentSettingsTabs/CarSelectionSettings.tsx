@@ -1,4 +1,3 @@
-import { Link as RouterLink } from "react-router-dom";
 
 import { Label } from "@/components/ui/label";
 import { SettingsCard } from "@/components/ui/settings-card";
@@ -10,7 +9,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useAuth } from "@/hooks/useAuth";
 import { useSetting } from "@/hooks/useSetting";
 import { useFitmentStore, type CarModel } from "@/stores";
 import { STRINGS } from "@/i18n/strings";
@@ -48,50 +46,28 @@ function closestPresetIndex(springRateLbIn: number) {
   return bestIndex;
 }
 
-const LoginPrompt = ({ action }: { action: string }) => (
-  <p className="text-xs text-muted-foreground">
-    {STRINGS.car.loginPrompt.split("{link}")[0]}
-    <RouterLink
-      to="/login"
-      className="underline underline-offset-4 hover:text-foreground"
-    >
-      {STRINGS.car.loginPromptLink}
-    </RouterLink>
-    {STRINGS.car.loginPrompt.split("{link}")[1].replace("{action}", action)}
-  </p>
-);
-
 const CarSelectionSettings = () => {
   const model = useFitmentStore((state) => state.model);
   const setModel = useFitmentStore((state) => state.setModel);
   const [springRateLbIn, setSpringRateLbIn] = useSetting("springRateLbIn");
 
-  const { user, loading } = useAuth();
-
   const safeSpringRateLbIn = Number.isFinite(springRateLbIn)
     ? springRateLbIn
     : FALLBACK_SPRING_RATE_LB_IN;
   const presetIndex = closestPresetIndex(safeSpringRateLbIn);
-  const showLoginPrompt = !user && !loading;
 
   return (
     <div className="space-y-4">
       <SettingsCard title={STRINGS.car.selectionTitle}>
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <Label className="text-xs text-muted-foreground">
-                {STRINGS.car.generation}
-              </Label>
-              <span className="text-[11px] text-muted-foreground">
-                {loading ? STRINGS.car.locked : STRINGS.car.editable}
-              </span>
-            </div>
+            <Label className="text-xs text-muted-foreground">
+              {STRINGS.car.generation}
+            </Label>
 
             <Select
               value={model}
               onValueChange={(value) => setModel(value as CarModel)}
-              disabled={loading}
             >
               <SelectTrigger className="h-9">
                 <SelectValue placeholder={STRINGS.car.generationPlaceholder} />
@@ -110,9 +86,6 @@ const CarSelectionSettings = () => {
               </SelectContent>
             </Select>
 
-            {showLoginPrompt ? (
-              <LoginPrompt action={STRINGS.car.loginToChangeSelection} />
-            ) : null}
           </div>
 
           <p className="text-sm text-muted-foreground leading-relaxed">
@@ -130,9 +103,7 @@ const CarSelectionSettings = () => {
               </Label>
 
               <span className="text-[11px] text-muted-foreground">
-                {loading
-                  ? STRINGS.car.locked
-                  : SPRING_PRESETS[presetIndex].label}
+                {SPRING_PRESETS[presetIndex].label}
               </span>
             </div>
 
@@ -145,7 +116,6 @@ const CarSelectionSettings = () => {
               onValueChange={([index]) =>
                 setSpringRateLbIn(SPRING_PRESETS[index].value)
               }
-              disabled={loading}
             />
 
             <div className="grid grid-cols-4 text-[10px] text-muted-foreground mt-2">
@@ -162,9 +132,6 @@ const CarSelectionSettings = () => {
               ))}
             </div>
 
-            {showLoginPrompt ? (
-              <LoginPrompt action={STRINGS.car.loginToChangeSuspension} />
-            ) : null}
 
             <p className="text-xs text-muted-foreground">
               {STRINGS.car.springRateBlurb}
