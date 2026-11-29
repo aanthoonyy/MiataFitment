@@ -251,6 +251,28 @@ export interface WheelBuild {
     hideFallback?: () => void;
 }
 
+
+// Shared by every placeholder wheel, made once, for the same reason as the tire
+// material: rebuilding per settings change recompiled their shaders each time.
+// `hiddenPlate` stands in once the real model arrives, since hiding the shared
+// plate material itself would hide every placeholder at once.
+let sharedPlaceholderMaterials: { plate: THREE.Material; hiddenPlate: THREE.Material; barrel: THREE.Material } | null = null;
+
+function placeholderMaterials() {
+    if (sharedPlaceholderMaterials) return sharedPlaceholderMaterials;
+    const plate = new THREE.MeshBasicMaterial({color: 0xC0C0C0, transparent: true, opacity: 0.5});
+    const barrel = new THREE.MeshPhysicalMaterial({color: 0xFFFFFF});
+    barrel.roughness = 0.2;
+    barrel.metalness = .5;
+    barrel.specularIntensity = 1;
+    barrel.clearcoat = 1;
+    barrel.clearcoatRoughness = 0.1;
+    const hiddenPlate = new THREE.MeshBasicMaterial({visible: false});
+    borrowMaterial([plate, hiddenPlate, barrel]);
+    sharedPlaceholderMaterials = { plate, hiddenPlate, barrel };
+    return sharedPlaceholderMaterials;
+}
+
 export function makeWheels(
     wheelWidthIn: number,
     wheelDiameterIn: number,
@@ -266,8 +288,8 @@ export function makeWheels(
         inchesToFeet(PLATE_THICKNESS_IN),
         CYLINDER_SEGMENTS,
     );
-    const wheelMaterial = new THREE.MeshBasicMaterial({color: 0xC0C0C0, transparent: true, opacity: 0.5});
-    const wheel = new THREE.Mesh(wheelGeometry, wheelMaterial);
+    const { plate, hiddenPlate, barrel } = placeholderMaterials();
+    const wheel = new THREE.Mesh(wheelGeometry, plate);
 
     const barrelRadiusFt = inchesToFeet(wheelDiameterIn / 2);
     const sideCylinderGeometry = new THREE.CylinderGeometry(
@@ -276,22 +298,15 @@ export function makeWheels(
         inchesToFeet(wheelWidthIn / 2),
         CYLINDER_SEGMENTS,
     );
-    const sideCylinderMaterial = new THREE.MeshPhysicalMaterial({color: 0xFFFFFF});
-    sideCylinderMaterial.roughness = 0.2;
-    sideCylinderMaterial.metalness = .5;
-    sideCylinderMaterial.specularIntensity = 1;
-    sideCylinderMaterial.clearcoat = 1;
-    sideCylinderMaterial.clearcoatRoughness = 0.1;
-
     // Two half-width barrels, each sitting a quarter of the width either side of
     // the plate, so together they span the full wheel.
     const barrelOffsetFt = inchesToFeet(wheelWidthIn / 4);
 
-    const sideCylinder1 = new THREE.Mesh(sideCylinderGeometry, sideCylinderMaterial);
+    const sideCylinder1 = new THREE.Mesh(sideCylinderGeometry, barrel);
     sideCylinder1.position.y = barrelOffsetFt;
     wheel.add(sideCylinder1);
 
-    const sideCylinder2 = new THREE.Mesh(sideCylinderGeometry, sideCylinderMaterial);
+    const sideCylinder2 = new THREE.Mesh(sideCylinderGeometry, barrel);
     sideCylinder2.position.y = -barrelOffsetFt;
     wheel.add(sideCylinder2);
 
@@ -332,7 +347,7 @@ export function makeWheels(
             wheel,
             fitted,
             hideFallback: () => {
-                wheelMaterial.visible = false;
+                wheel.material = hiddenPlate;
                 sideCylinder1.visible = false;
                 sideCylinder2.visible = false;
             },

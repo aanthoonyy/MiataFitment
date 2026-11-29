@@ -7,6 +7,7 @@ import { calculateWheelPosition } from "../common/wheelPositionCalculator";
 import { mountCarcass } from "./carcass";
 import { solveTreadChain } from "./treadChain";
 import { tireProfile } from "./profile";
+import { borrowMaterial } from "../common/disposeObject";
 
 // Keep a sliver of sidewall even on absurd settings, so the profile can't
 // invert.
@@ -19,12 +20,19 @@ const TIRE_ROUGHNESS = 0.5;
 const TIRE_METALNESS = 0;
 const TIRE_SPECULAR_INTENSITY = 0.1;
 
+// One material for every tire, made once. Tires are rebuilt on every settings
+// change; a fresh material each time let the old one's disposal free its shader,
+// so every slider step recompiled it. Borrowed, so disposeObject leaves it be.
+let tireMaterial: THREE.MeshPhysicalMaterial | null = null;
+
 function makeTireMaterial() {
-    const material = new THREE.MeshPhysicalMaterial({ color: TIRE_COLOR });
-    material.roughness = TIRE_ROUGHNESS;
-    material.metalness = TIRE_METALNESS;
-    material.specularIntensity = TIRE_SPECULAR_INTENSITY;
-    return material;
+    if (tireMaterial) return tireMaterial;
+    tireMaterial = new THREE.MeshPhysicalMaterial({ color: TIRE_COLOR });
+    tireMaterial.roughness = TIRE_ROUGHNESS;
+    tireMaterial.metalness = TIRE_METALNESS;
+    tireMaterial.specularIntensity = TIRE_SPECULAR_INTENSITY;
+    borrowMaterial(tireMaterial);
+    return tireMaterial;
 }
 
 function placeOnAxle(
