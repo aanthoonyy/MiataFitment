@@ -85,6 +85,13 @@ export function isThreePiece(design: WheelDesign): boolean {
   return WHEEL_DESIGNS.find((d) => d.value === design)?.threePiece ?? false;
 }
 
+// The picker's picture of a design, rendered from the same .glb by
+// scripts/render-wheel-thumbnails.py. null for the built-in wheel, which has none.
+export function wheelThumbnailPath(design: WheelDesign): string | null {
+  const model = wheelModelPath(design);
+  return model && model.replace(/^\/(.+)\.glb$/, "/wheel-thumbs/$1.webp");
+}
+
 // null for the built-in procedural wheel, which has no model to load.
 export function wheelModelPath(design: WheelDesign): string | null {
   return WHEEL_DESIGNS.find((d) => d.value === design)?.model ?? null;

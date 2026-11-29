@@ -68,7 +68,11 @@ export const STRINGS = {
     finishTitle: "Design",
     design: "Wheel Design",
     designPlaceholder: "Select a wheel design",
+    changeDesign: "Change",
+    threePiece: "3-piece",
     color: "Color",
+    // A one-piece wheel is coloured as a whole, so its only row isn't "Face".
+    wholeWheel: "Wheel",
     parts: {
       face: "Face",
       lip: "Lip",
