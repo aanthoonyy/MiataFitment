@@ -11,19 +11,40 @@ const START_ELEVATION_DEG = 9;
 // Scene the camera should fit on first load, with breathing room around the car.
 const FRAME_WIDTH_FT = 15;
 const FRAME_HEIGHT_FT = 14;
+// Orbit feel. Damping adds a short glide after letting go; the tilt range keeps the
+// camera between ground level and a high three-quarter, where stance still reads.
+const ORBIT_DAMPING = 0.08;
+const HIGHEST_VIEW_DEG = 70;
+const LOWEST_VIEW_DEG = 1;
+// Closest is just outside the bodywork, under the tightest part shot; furthest is
+// a multiple of the starting distance so the car never shrinks to a speck.
+const MIN_DISTANCE_FT = 7;
+const MAX_DISTANCE_FACTOR = 2;
 // Rough centre of the car before its real bounds are known; aimAtCentre corrects it.
 const INITIAL_TARGET = new THREE.Vector3(0, -3, 0);
 
 export function makeCamera(renderer: THREE.WebGLRenderer) {
     const aspect = window.innerWidth / window.innerHeight;
     const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW_DEG, aspect, 0.1, 1000);
-    camera.position.copy(INITIAL_TARGET).add(orbitOffset(START_AZIMUTH_DEG, START_ELEVATION_DEG, framingDistance(aspect)));
+    const startDistance = framingDistance(aspect);
+    camera.position.copy(INITIAL_TARGET).add(orbitOffset(START_AZIMUTH_DEG, START_ELEVATION_DEG, startDistance));
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(INITIAL_TARGET);
+    keepOrbitOnTheCar(controls, startDistance);
     controls.update();
 
-    return {camera, controls};
+    return {camera, controls, startDistance};
+}
+
+/** Rotate, zoom and pan with momentum. Panning is kept on the car by leashPivot. */
+function keepOrbitOnTheCar(controls: OrbitControls, startDistance: number) {
+    controls.enableDamping = true;
+    controls.dampingFactor = ORBIT_DAMPING;
+    controls.minPolarAngle = THREE.MathUtils.degToRad(90 - HIGHEST_VIEW_DEG);
+    controls.maxPolarAngle = THREE.MathUtils.degToRad(90 - LOWEST_VIEW_DEG);
+    controls.minDistance = MIN_DISTANCE_FT;
+    controls.maxDistance = startDistance * MAX_DISTANCE_FACTOR;
 }
 
 /** How far back the camera sits so the frame fits whichever screen edge is tighter. */

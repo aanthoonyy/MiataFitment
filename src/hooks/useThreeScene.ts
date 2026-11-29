@@ -6,6 +6,7 @@ import { aimAtCentre, makeCamera } from "@/assets/cameraMaker";
 import { render } from "@/assets/renderer";
 import { setUpLighting } from "@/assets/lighting";
 import { createCameraFlight } from "@/assets/cameraFlight";
+import { leashPivot } from "@/assets/pivotLeash";
 import { PART_SHOTS } from "@/constants/partShots";
 import { centreInUncoveredArea } from "@/assets/viewOffset";
 import { useFitmentStore, useUIStore } from "@/stores";
@@ -72,7 +73,7 @@ export const useThreeScene = () => {
     const renderer = render();
     renderer.setClearColor(SCENE_BACKGROUND_COLOR, 0);
 
-    const { camera, controls } = makeCamera(renderer);
+    const { camera, controls, startDistance } = makeCamera(renderer);
     const disposeLighting = setUpLighting(scene, renderer);
     fitmentRef.current = createSceneFitment(scene, ({ kind, cause }) => {
       console.error(`Failed to load ${kind} model`, cause);
@@ -80,6 +81,12 @@ export const useThreeScene = () => {
     const unsubscribeRetry = useUIStore.subscribe((state, previous) => {
       if (state.bodyRetryRequest !== previous.bodyRetryRequest) replaceFitment();
     });
+    // Bounds the pan leash keeps the pivot inside; refreshed whenever bodywork lands.
+    const carBounds = new THREE.Box3();
+    const unsubscribeBounds = useUIStore.subscribe((state, previous) => {
+      if (state.bodyLoadStatus.phase === "ready" && previous.bodyLoadStatus.phase !== "ready") carBounds.setFromObject(scene);
+    });
+
     // Centre on the car once it first appears; later loads leave the user's view alone.
     const unsubscribeAim = useUIStore.subscribe((state, previous) => {
       if (state.bodyLoadStatus.phase !== "ready" || previous.bodyLoadStatus.phase === "ready") return;
@@ -102,11 +109,16 @@ export const useThreeScene = () => {
     replaceFitment();
 
     let frameId = 0;
+    let lastFrameAt = performance.now();
     const renderFrame = () => {
       frameId = requestAnimationFrame(renderFrame);
+      const now = performance.now();
+      const elapsedSeconds = (now - lastFrameAt) / 1000;
+      lastFrameAt = now;
       controls.update();
       stepBounceFrame();
       flight.step();
+      if (!flight.isFlying()) leashPivot(controls, carBounds, startDistance, elapsedSeconds);
       centreInUncoveredArea(camera, document.getElementById(SETTINGS_PANEL_ID));
       renderer.render(scene, camera);
     };
@@ -117,6 +129,7 @@ export const useThreeScene = () => {
     return () => {
       unsubscribeRetry();
       unsubscribeAim();
+      unsubscribeBounds();
       unsubscribeFocus();
       window.clearTimeout(returnTimer);
       flight.dispose();

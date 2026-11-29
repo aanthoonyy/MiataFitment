@@ -24,6 +24,8 @@ export interface CameraFlight {
   release(): void;
   /** Advance any glide in progress; call once per frame. */
   step(): void;
+  /** True while a glide owns the camera. */
+  isFlying(): boolean;
   dispose(): void;
 }
 
@@ -36,13 +38,20 @@ export function createCameraFlight(camera: THREE.PerspectiveCamera, controls: Or
   // the part they look at, so hand the pivot back to the car's middle first.
   const onUserGrab = () => {
     if (home && carCentre) controls.target.copy(pivotNearestTo(carCentre, camera, controls));
-    flight = null;
+    land();
     home = null;
   };
   controls.addEventListener("start", onUserGrab);
 
+  // Damping off for the glide: it drops any leftover momentum from a flick,
+  // which would otherwise tug against the flight.
   const flyTo = (to: Pose) => {
     flight = { from: currentPose(camera, controls), to, startedAt: performance.now() };
+    controls.enableDamping = false;
+  };
+  const land = () => {
+    flight = null;
+    controls.enableDamping = true;
   };
 
   return {
@@ -60,7 +69,10 @@ export function createCameraFlight(camera: THREE.PerspectiveCamera, controls: Or
       if (!flight) return;
       const progress = Math.min((performance.now() - flight.startedAt) / 1000 / FLIGHT_SECONDS, 1);
       applyPose(camera, controls, blendPoses(flight.from, flight.to, easeInOut(progress)));
-      if (progress === 1) flight = null;
+      if (progress === 1) land();
+    },
+    isFlying() {
+      return flight !== null;
     },
     dispose() {
       controls.removeEventListener("start", onUserGrab);
