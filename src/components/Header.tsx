@@ -31,7 +31,7 @@ const Header = () => {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between gap-2 p-3 sm:p-4">
-      <div className="aero-glass pointer-events-auto flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4">
+      <div className="aero-glass pointer-events-auto flex items-center gap-2 rounded-full p-1.5 sm:pr-4">
         <img src="/faviconNoBG.png" alt={STRINGS.brand.logoAlt} className="h-8 w-8 rounded-full bg-white/70 object-contain p-0.5" />
         <span className="hidden text-[15px] font-bold tracking-tight text-ink sm:block">
           {STRINGS.brand.name}

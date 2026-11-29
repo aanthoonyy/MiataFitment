@@ -3,7 +3,7 @@ import { SettingsCard } from "@/components/ui/settings-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { bodyPartsFor, slotsWithChoices, type BodySlot } from "@/constants/bodyParts";
 import { WHEEL_DESIGNS, type WheelDesign } from "@/constants/wheelDesigns";
-import { useFitmentStore } from "@/stores";
+import { useFitmentStore, useUIStore } from "@/stores";
 import { STRINGS } from "@/i18n/strings";
 import CarColorPicker from "./CarColorPicker";
 
@@ -13,6 +13,7 @@ const BodyPartSelect = ({ slot }: { slot: BodySlot }) => {
   const model = useFitmentStore((state) => state.model);
   const selected = useFitmentStore((state) => state.appearance.parts[slot]);
   const setBodyPart = useFitmentStore((state) => state.setBodyPart);
+  const setFocusedPart = useUIStore((state) => state.setFocusedPart);
 
   const parts = bodyPartsFor(model, slot);
 
@@ -22,9 +23,9 @@ const BodyPartSelect = ({ slot }: { slot: BodySlot }) => {
         {STRINGS.car.bodySlots[slot]}
       </Label>
       <Select
-        disabled
         value={selected}
         onValueChange={(value) => setBodyPart(slot, value)}
+        onOpenChange={(open) => setFocusedPart(open ? slot : null)}
       >
         <SelectTrigger className="h-9">
           <SelectValue />
@@ -45,6 +46,7 @@ export function CarCustomizationSettings() {
   const model = useFitmentStore((state) => state.model);
   const wheelDesign = useFitmentStore((state) => state.wheelDesign);
   const setWheelDesign = useFitmentStore((state) => state.setWheelDesign);
+  const setFocusedPart = useUIStore((state) => state.setFocusedPart);
 
   return (
       <SettingsCard title={STRINGS.car.customizationTitle}>
@@ -58,6 +60,7 @@ export function CarCustomizationSettings() {
             <Select
               value={wheelDesign}
               onValueChange={(value) => setWheelDesign(value as WheelDesign)}
+              onOpenChange={(open) => setFocusedPart(open ? "wheels" : null)}
             >
               <SelectTrigger className="h-9">
                 <SelectValue placeholder={STRINGS.car.wheelDesignPlaceholder} />

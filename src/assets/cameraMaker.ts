@@ -17,7 +17,7 @@ const INITIAL_TARGET = new THREE.Vector3(0, -3, 0);
 export function makeCamera(renderer: THREE.WebGLRenderer) {
     const aspect = window.innerWidth / window.innerHeight;
     const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW_DEG, aspect, 0.1, 1000);
-    camera.position.copy(INITIAL_TARGET).add(startOffset(framingDistance(aspect)));
+    camera.position.copy(INITIAL_TARGET).add(orbitOffset(START_AZIMUTH_DEG, START_ELEVATION_DEG, framingDistance(aspect)));
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(INITIAL_TARGET);
@@ -34,10 +34,10 @@ function framingDistance(aspect: number) {
     return Math.max(fitHeight, fitWidth);
 }
 
-/** Camera position relative to the car: out the side, swung toward the nose (−x), slightly above. */
-function startOffset(distance: number) {
-    const azimuth = THREE.MathUtils.degToRad(START_AZIMUTH_DEG);
-    const elevation = THREE.MathUtils.degToRad(START_ELEVATION_DEG);
+/** Camera position relative to what it looks at: out the side, swung toward the nose (−x), raised. */
+export function orbitOffset(azimuthDeg: number, elevationDeg: number, distance: number) {
+    const azimuth = THREE.MathUtils.degToRad(azimuthDeg);
+    const elevation = THREE.MathUtils.degToRad(elevationDeg);
     return new THREE.Vector3(
         -Math.sin(azimuth) * Math.cos(elevation),
         Math.sin(elevation),

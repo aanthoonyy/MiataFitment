@@ -5,6 +5,8 @@ import { createSceneFitment, type SceneFitment } from "@/assets/sceneFitment";
 import { aimAtCentre, makeCamera } from "@/assets/cameraMaker";
 import { render } from "@/assets/renderer";
 import { setUpLighting } from "@/assets/lighting";
+import { createCameraFlight } from "@/assets/cameraFlight";
+import { PART_SHOTS } from "@/constants/partShots";
 import { centreInUncoveredArea } from "@/assets/viewOffset";
 import { useFitmentStore, useUIStore } from "@/stores";
 import type { BounceState } from "@/types/bounce";
@@ -14,6 +16,8 @@ import { createBounceState, isBounceSettled, stepBounce } from "@/utils/bounceSi
 const SCENE_BACKGROUND_COLOR = "#ffffff";
 const SCENE_CONTAINER_ID = "three-container";
 const SETTINGS_PANEL_ID = "settings-panel";
+// Pause on the finished part before gliding back, and room to open the next dropdown.
+const RETURN_DELAY_MS = 1500;
 
 export const useThreeScene = () => {
   const fitmentRef = useRef<SceneFitment | null>(null);
@@ -82,6 +86,19 @@ export const useThreeScene = () => {
       aimAtCentre(camera, controls, scene);
       unsubscribeAim();
     });
+
+    const flight = createCameraFlight(camera, controls);
+    let returnTimer = 0;
+    const unsubscribeFocus = useUIStore.subscribe((state, previous) => {
+      const leftCustomisation = !state.isSettingsOpen || state.activeTab !== "car";
+      // Clearing re-enters this listener, which glides back straight away.
+      if (leftCustomisation && state.focusedPart) return state.setFocusedPart(null);
+      if (state.focusedPart === previous.focusedPart) return;
+
+      window.clearTimeout(returnTimer);
+      if (state.focusedPart) flight.focus(PART_SHOTS[state.focusedPart], scene);
+      else returnTimer = window.setTimeout(flight.release, leftCustomisation ? 0 : RETURN_DELAY_MS);
+    });
     replaceFitment();
 
     let frameId = 0;
@@ -89,6 +106,7 @@ export const useThreeScene = () => {
       frameId = requestAnimationFrame(renderFrame);
       controls.update();
       stepBounceFrame();
+      flight.step();
       centreInUncoveredArea(camera, document.getElementById(SETTINGS_PANEL_ID));
       renderer.render(scene, camera);
     };
@@ -99,6 +117,9 @@ export const useThreeScene = () => {
     return () => {
       unsubscribeRetry();
       unsubscribeAim();
+      unsubscribeFocus();
+      window.clearTimeout(returnTimer);
+      flight.dispose();
       cancelAnimationFrame(frameId);
       controls.dispose();
       fitmentRef.current?.dispose();

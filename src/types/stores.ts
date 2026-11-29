@@ -1,6 +1,7 @@
 import type { BodyLoadStatus } from "./bodyLoad";
 import type { CarAppearance } from "@/utils/carAppearance";
 import type { BodySlot } from "@/constants/bodyParts";
+import type { FocusTarget } from "@/constants/partShots";
 import type { Settings } from "./settings";
 import type { SavedConfig, SavedConfigPayload } from "./garage";
 import type { CarModel } from "@/constants/wheelPositions";
@@ -82,6 +83,8 @@ export interface UIStore {
     // Settings panel state
     isSettingsOpen: boolean;
     isSupportOpen: boolean;
+    // Part the customisation card is editing, for the camera to close in on.
+    focusedPart: FocusTarget | null;
     activeTab: SettingsTab;
 
     // Bounce simulation
@@ -91,6 +94,7 @@ export interface UIStore {
     setSettingsOpen: (open: boolean) => void;
     toggleSettings: () => void;
     setSupportOpen: (open: boolean) => void;
+    setFocusedPart: (part: FocusTarget | null) => void;
     setActiveTab: (tab: SettingsTab) => void;
     requestBounce: () => void;
     clearBounceRequest: () => void;
