@@ -75,11 +75,8 @@ const SignedOutCard = () => (
 
 // Signed-out visitors keep everything in this browser; say so, and offer the fix.
 const GuestNotice = () => (
-  <div className="rounded-2xl border border-white/90 bg-gradient-to-b from-white/90 to-sky/60 p-4 shadow-[0_2px_8px_-2px_rgba(19,64,95,0.15)]">
-    <p className="text-sm font-semibold text-ink">{STRINGS.account.guestNoticeTitle}</p>
-    <p className="mt-1 text-xs text-muted-foreground">{STRINGS.account.guestNotice}</p>
-    <div className="mt-3">
-      <AuthButtons />
-    </div>
-  </div>
+  <SettingsCard title={STRINGS.account.guestNoticeTitle} className="bg-gradient-to-b from-white/90 to-sky/60">
+    <p className="mb-3 text-xs text-muted-foreground">{STRINGS.account.guestNotice}</p>
+    <AuthButtons />
+  </SettingsCard>
 );

@@ -11,8 +11,8 @@ import {
   DEFAULT_MAX_SAVES,
 } from "@/stores/garageStore";
 import { useFitmentStore } from "@/stores/fitmentStore";
-import { GarageHeader } from "./GarageHeader";
-import { GarageCard } from "./GarageCard";
+import { SettingsCard } from "@/components/ui/settings-card";
+import { STRINGS, t } from "@/i18n/strings";
 import { ConfigList } from "./GarageConfigList";
 import { EmptyState } from "./GarageEmptyState";
 import { SaveConfigRow } from "./GarageSaveConfigRow";
@@ -76,10 +76,17 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
   };
 
   return (
-    <GarageCard>
-      <GarageHeader maxSaves={maxSaves} count={configs.length} />
-
-      <Separator className="my-3" />
+    <SettingsCard
+      title={STRINGS.garage.title}
+      action={
+        <span className="text-xs text-muted-foreground">
+          {t(STRINGS.garage.usage, { count: configs.length, maxSaves })}
+        </span>
+      }
+    >
+      <p className="mb-3 text-sm text-muted-foreground">
+        {t(STRINGS.garage.blurb, { maxSaves })}
+      </p>
 
       <SaveConfigRow
         saveName={saveName}
@@ -105,6 +112,6 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
           onDelete={handleDelete}
         />
       )}
-    </GarageCard>
+    </SettingsCard>
   );
 };

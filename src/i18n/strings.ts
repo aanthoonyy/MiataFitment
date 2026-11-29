@@ -10,16 +10,13 @@ export const STRINGS = {
   brand: {
     name: "Miata Fitment",
     logoAlt: "Miata Fitment Logo",
-    exampleAlt: "MIATA FITMENT",
   },
 
   common: {
     error: "Error",
     success: "Success",
     cancel: "Cancel",
-    loading: "Loading",
     close: "Close",
-    account: "Account",
   },
 
   visualizer: {
