@@ -17,6 +17,8 @@ const GRID_OPACITY = 0.75;
 export interface Ground {
   /** Pitches the car until its tires rest on the grid; reports the rake that took. */
   standOn(car: THREE.Object3D, tires: THREE.Object3D[]): Rake;
+  /** Hides only the grid; the car still pitches onto where it would be. */
+  setVisible(visible: boolean): void;
   dispose(): void;
 }
 
@@ -31,6 +33,9 @@ export function createGround(scene: THREE.Scene): Ground {
       pitchAbout(car, pivot, -Math.atan2(rear.y - front.y, rear.x - front.x));
       grid.position.set(pivot.x, pivot.y, 0);
       return rakeBetween(front, rear);
+    },
+    setVisible(visible) {
+      grid.visible = visible;
     },
     dispose() {
       scene.remove(grid);

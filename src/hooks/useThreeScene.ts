@@ -5,6 +5,7 @@ import { createSceneFitment, type SceneFitment } from "@/assets/sceneFitment";
 import { aimAtCentre, makeCamera } from "@/assets/cameraMaker";
 import { render } from "@/assets/renderer";
 import { setUpLighting } from "@/assets/lighting";
+import { createBubbles } from "@/assets/bubbles";
 import { createCameraFlight } from "@/assets/cameraFlight";
 import { leashPivot } from "@/assets/pivotLeash";
 import { PART_SHOTS, type FocusTarget } from "@/constants/partShots";
@@ -75,10 +76,22 @@ export const useThreeScene = () => {
 
     const { camera, controls, startDistance } = makeCamera(renderer);
     const disposeLighting = setUpLighting(scene, renderer);
+    const bubbles = createBubbles(scene);
+    const drawingBuffer = new THREE.Vector2();
+    const sizeBubbles = () => bubbles.resize(renderer.getDrawingBufferSize(drawingBuffer).y, camera);
+    sizeBubbles();
+    bubbles.setVisible(useUIStore.getState().showBubbles);
+    const unsubscribeBubbles = useUIStore.subscribe((state, previous) => {
+      if (state.showBubbles !== previous.showBubbles) bubbles.setVisible(state.showBubbles);
+    });
     fitmentRef.current = createSceneFitment(scene, ({ kind, cause }) => {
       console.error(`Failed to load ${kind} model`, cause);
     }, (status) => useUIStore.getState().setBodyLoadStatus(status),
     (rake) => useUIStore.getState().setRake(rake));
+    fitmentRef.current.showGround(useUIStore.getState().showGround);
+    const unsubscribeGround = useUIStore.subscribe((state, previous) => {
+      if (state.showGround !== previous.showGround) fitmentRef.current?.showGround(state.showGround);
+    });
     const unsubscribeRetry = useUIStore.subscribe((state, previous) => {
       if (state.bodyRetryRequest !== previous.bodyRetryRequest) replaceFitment();
     });
@@ -121,6 +134,7 @@ export const useThreeScene = () => {
       lastFrameAt = now;
       controls.update();
       stepBounceFrame();
+      bubbles.step(elapsedSeconds);
       flight.step();
       if (!flight.isFlying()) leashPivot(controls, carBounds, startDistance, elapsedSeconds);
       centreInUncoveredArea(camera, document.getElementById(SETTINGS_PANEL_ID));
@@ -135,12 +149,15 @@ export const useThreeScene = () => {
       renderer.setSize(window.innerWidth, window.innerHeight);
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
+      sizeBubbles();
     };
     window.addEventListener("resize", onResize);
 
     return () => {
       window.removeEventListener("resize", onResize);
       unsubscribeRetry();
+      unsubscribeGround();
+      unsubscribeBubbles();
       unsubscribeAim();
       unsubscribeBounds();
       unsubscribeFocus();
@@ -152,6 +169,7 @@ export const useThreeScene = () => {
       fitmentRef.current = null;
       useUIStore.getState().setBodyLoadStatus({ phase: "idle", hasBody: false });
       bounceStateRef.current = null;
+      bubbles.dispose();
       disposeLighting();
       renderer.dispose();
       renderer.domElement.remove();

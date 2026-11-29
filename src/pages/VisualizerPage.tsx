@@ -26,10 +26,6 @@ const VisualizerPage = () => {
 
   return (
     <div className="aero-sky fixed inset-0 h-screen w-screen overflow-hidden">
-      <div className="aero-bubble left-[8%] top-[22%] h-16 w-16" />
-      <div className="aero-bubble left-[28%] top-[34%] h-8 w-8 [animation-delay:-3s]" />
-      <div className="aero-bubble left-[42%] top-[12%] h-10 w-10 [animation-delay:-6s]" />
-
       <Header />
 
       <div id="three-container" className="absolute inset-0 z-0 overflow-hidden" />

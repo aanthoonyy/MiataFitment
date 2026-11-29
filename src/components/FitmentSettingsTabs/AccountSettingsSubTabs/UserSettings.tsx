@@ -16,6 +16,10 @@ export default function UserSettings() {
   const fetchSettings = useUserSettingsStore((s) => s.fetchSettings);
   const showRake = useUIStore((s) => s.showRake);
   const setShowRake = useUIStore((s) => s.setShowRake);
+  const showGround = useUIStore((s) => s.showGround);
+  const setShowGround = useUIStore((s) => s.setShowGround);
+  const showBubbles = useUIStore((s) => s.showBubbles);
+  const setShowBubbles = useUIStore((s) => s.setShowBubbles);
 
   React.useEffect(() => {
     if (user?.id) {
@@ -55,6 +59,34 @@ export default function UserSettings() {
         <Checkbox
           checked={showRake}
           onCheckedChange={(v) => setShowRake(Boolean(v))}
+        />
+      </div>
+
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <div>
+          <div className="text-sm font-medium">{STRINGS.account.showGround}</div>
+          <div className="text-xs text-muted-foreground">
+            {STRINGS.account.showGroundBlurb}
+          </div>
+        </div>
+
+        <Checkbox
+          checked={showGround}
+          onCheckedChange={(v) => setShowGround(Boolean(v))}
+        />
+      </div>
+
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <div>
+          <div className="text-sm font-medium">{STRINGS.account.showBubbles}</div>
+          <div className="text-xs text-muted-foreground">
+            {STRINGS.account.showBubblesBlurb}
+          </div>
+        </div>
+
+        <Checkbox
+          checked={showBubbles}
+          onCheckedChange={(v) => setShowBubbles(Boolean(v))}
         />
       </div>
     </SettingsCard>

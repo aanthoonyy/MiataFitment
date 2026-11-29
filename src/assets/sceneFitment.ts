@@ -28,6 +28,7 @@ export interface SceneAssetError {
 export interface SceneFitment {
   replaceFitment(next: FitmentSnapshot): void;
   showBounce(bodyDropIn: number | null): void;
+  showGround(visible: boolean): void;
   /** Centre of the front wheel on the camera's starting side, once corners exist. */
   frontWheelCentre(): THREE.Vector3 | null;
   dispose(): void;
@@ -122,6 +123,10 @@ export function createSceneFitment(
       assertOpen();
       bodyDropIn = nextBodyDropIn;
       applyPose();
+    },
+    showGround(visible) {
+      assertOpen();
+      ground.setVisible(visible);
     },
     frontWheelCentre() {
       // Tires sit on the wheel centre and are built immediately, unlike the wheel models.

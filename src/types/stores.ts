@@ -93,6 +93,8 @@ export interface UIStore {
     // Bounce simulation
     bounceRequested: boolean;
     showRake: boolean;
+    showGround: boolean;
+    showBubbles: boolean;
     // Measured off the ground grid each time the corners move; null until they first do.
     rake: Rake | null;
 
@@ -105,6 +107,8 @@ export interface UIStore {
     requestBounce: () => void;
     clearBounceRequest: () => void;
     setShowRake: (show: boolean) => void;
+    setShowGround: (show: boolean) => void;
+    setShowBubbles: (show: boolean) => void;
     setRake: (rake: Rake) => void;
 }
 
