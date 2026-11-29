@@ -265,6 +265,7 @@ export const STRINGS = {
       "Miata Fitment is free and open source, built by one person. Grab a sticker to help cover hosting, or help out on GitHub.",
     stickerAlt: "Miata Fitment sticker",
     buySticker: "Buy a sticker",
+    stickersSoldOut: "Stickers sold out",
     starRepo: "Star on GitHub",
     openIssue: "Report an issue",
     dismiss: "Start building",

@@ -6,6 +6,9 @@ import { LINKS } from "@/constants/links";
 import { STRINGS } from "@/i18n/strings";
 import { useUIStore } from "@/stores";
 
+// Flip back on when stickers are in stock again.
+const STICKERS_AVAILABLE = false;
+
 // Set once the popup has been shown, so it only greets a browser's first visit.
 const SEEN_KEY = "mf-support-seen";
 
@@ -61,15 +64,25 @@ export function SupportDialog() {
               {STRINGS.support.blurb}
             </DialogPrimitive.Description>
 
-            <a
-              href={LINKS.sticker}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="aero-gloss aero-gloss-leaf mt-5 flex h-12 items-center justify-center gap-2 rounded-full text-base font-bold"
-            >
-              <ShoppingBag className="h-5 w-5" />
-              {STRINGS.support.buySticker}
-            </a>
+            {STICKERS_AVAILABLE ? (
+              <a
+                href={LINKS.sticker}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="aero-gloss aero-gloss-leaf mt-5 flex h-12 items-center justify-center gap-2 rounded-full text-base font-bold"
+              >
+                <ShoppingBag className="h-5 w-5" />
+                {STRINGS.support.buySticker}
+              </a>
+            ) : (
+              <div
+                aria-disabled="true"
+                className="mt-5 flex h-12 cursor-not-allowed items-center justify-center gap-2 rounded-full border border-white bg-gradient-to-b from-white/80 to-[#e3f3fd]/80 text-base font-bold text-muted-foreground"
+              >
+                <ShoppingBag className="h-5 w-5" />
+                {STRINGS.support.stickersSoldOut}
+              </div>
+            )}
 
             <div className="mt-2 grid grid-cols-2 gap-2">
               <SecondaryLink href={LINKS.repo} icon={<Star className="h-4 w-4 fill-amber-300 text-amber-500" />} label={STRINGS.support.starRepo} />

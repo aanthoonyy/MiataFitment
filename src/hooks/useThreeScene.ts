@@ -130,7 +130,16 @@ export const useThreeScene = () => {
 
     document.getElementById(SCENE_CONTAINER_ID)?.appendChild(renderer.domElement);
 
+    // Keep the canvas and camera matched to the window (phone rotation, browser resize).
+    const onResize = () => {
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+    };
+    window.addEventListener("resize", onResize);
+
     return () => {
+      window.removeEventListener("resize", onResize);
       unsubscribeRetry();
       unsubscribeAim();
       unsubscribeBounds();
