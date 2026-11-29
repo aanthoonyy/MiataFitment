@@ -5,6 +5,7 @@ import { createSceneFitment, type SceneFitment } from "@/assets/sceneFitment";
 import { makeCamera } from "@/assets/cameraMaker";
 import { render } from "@/assets/renderer";
 import { setUpLighting } from "@/assets/lighting";
+import { centreInUncoveredArea } from "@/assets/viewOffset";
 import { useFitmentStore, useUIStore } from "@/stores";
 import type { BounceState } from "@/types/bounce";
 import { createBounceState, isBounceSettled, stepBounce } from "@/utils/bounceSimulation";
@@ -13,6 +14,7 @@ import { createBounceState, isBounceSettled, stepBounce } from "@/utils/bounceSi
 const SCENE_BACKGROUND_COLOR = "#ffffff";
 const CAMERA_DISTANCE_FT = 25;
 const SCENE_CONTAINER_ID = "three-container";
+const SETTINGS_PANEL_ID = "settings-panel";
 
 export const useThreeScene = () => {
   const fitmentRef = useRef<SceneFitment | null>(null);
@@ -82,6 +84,7 @@ export const useThreeScene = () => {
       frameId = requestAnimationFrame(renderFrame);
       controls.update();
       stepBounceFrame();
+      centreInUncoveredArea(camera, document.getElementById(SETTINGS_PANEL_ID));
       renderer.render(scene, camera);
     };
     renderFrame();

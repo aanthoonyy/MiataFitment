@@ -38,6 +38,7 @@ const VisualizerPage = () => {
 
       {/* Floating glass panel; below the header on desktop, a bottom sheet on phones. */}
       <aside
+        id="settings-panel"
         className={[
           "aero-glass fixed z-[60] overflow-hidden rounded-3xl",
           "inset-x-3 bottom-3 h-[55vh]",
