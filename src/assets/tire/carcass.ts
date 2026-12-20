@@ -13,16 +13,21 @@ import { mmToInches } from "@/utils/unitConversions";
 // Everything here is worked in inches, and in the cross section only: nothing
 // in this file knows the wheel's diameter or where the corner sits on the car.
 
-// Measuring rim runs about 1.5" under the section width. Checks out against the
-// published figures: 185 -> 5.8" (5.5 actual), 205 -> 6.6" (6.5), 225 -> 7.4"
-// (7.5).
+// The rim a tire looks relaxed on, about 1.5" under the section width. Near the
+// published measuring rims: 185 -> 5.8" (5.5 actual), 205 -> 6.6" (6.5), 225 ->
+// 7.4" (7.5). Stretch is judged against this one.
 const MEASURING_RIM_DROP = 1.5;
 const MIN_MEASURING_RIM = 3;
 
-// Industry rule of thumb: section width moves ~10mm per inch of rim width away
-// from the measuring rim.
+// The quoted width holds on a theoretical rim, a fixed share of that width which
+// steps up for low profiles (ISO 4000-1). So a 195/50 is really 201mm on its 6"
+// measuring rim, while a 225/45 is 225mm on its 7.5".
+const THEORETICAL_RIM_RATIO = 0.7;
+const LOW_PROFILE_RIM_RATIO = 0.85;
+const LOW_PROFILE_BELOW_ASPECT = 50;
+
+// The same standard moves section width 0.4mm per mm of rim, ~10mm per inch.
 const SECTION_WIDTH_PER_RIM_INCH = mmToInches(10);
-const MIN_SECTION_WIDTH = 1;
 
 // Tread is always narrower than the section width -- the widest part of a tire
 // is its sidewall, not its contact patch. Measured against the width the tire
@@ -71,7 +76,17 @@ export const tautEaseSlope = (u: number, taut: number) =>
 
 // --- the carcass -----------------------------------------------------------
 
-export function mountCarcass(tireWidthMm: number, wheelWidthIn: number): Carcass {
+function theoreticalRimIn(nominalSectionWidth: number, tireAspectRatio: number): number {
+    const ratio =
+        tireAspectRatio < LOW_PROFILE_BELOW_ASPECT ? LOW_PROFILE_RIM_RATIO : THEORETICAL_RIM_RATIO;
+    return nominalSectionWidth * ratio;
+}
+
+export function mountCarcass(
+    tireWidthMm: number,
+    tireAspectRatio: number,
+    wheelWidthIn: number,
+): Carcass {
     const nominalSectionWidth = mmToInches(tireWidthMm);
     const measuringRim = Math.max(
         MIN_MEASURING_RIM,
@@ -79,12 +94,15 @@ export function mountCarcass(tireWidthMm: number, wheelWidthIn: number): Carcass
     );
     // Positive when mounted wider than the tire was measured on: stretch.
     const rimDelta = wheelWidthIn - measuringRim;
+    const widerThanQuotedRim = wheelWidthIn - theoreticalRimIn(nominalSectionWidth, tireAspectRatio);
 
-    const sectionHalfWidth =
-        Math.max(
-            nominalSectionWidth + rimDelta * SECTION_WIDTH_PER_RIM_INCH,
-            MIN_SECTION_WIDTH,
-        ) / 2;
+    const beadHalfWidth = wheelWidthIn / 2;
+    // However hard it is stretched, the rubber is clamped to the flanges at the bead,
+    // so it can't be narrower than the rim there.
+    const sectionHalfWidth = Math.max(
+        (nominalSectionWidth + widerThanQuotedRim * SECTION_WIDTH_PER_RIM_INCH) / 2,
+        beadHalfWidth,
+    );
     // Off the nominal width, not the mounted one, so the contact patch stays
     // put while the rim pulls the sidewalls out from under it. That gap is the
     // whole visual of stretch.
@@ -95,7 +113,7 @@ export function mountCarcass(tireWidthMm: number, wheelWidthIn: number): Carcass
     );
     return {
         nominalSectionWidth,
-        beadHalfWidth: wheelWidthIn / 2,
+        beadHalfWidth,
         sectionHalfWidth,
         treadHalfWidth: Math.min(
             ((nominalSectionWidth * TREAD_WIDTH_RATIO) / 2) * (1 - treadLift),

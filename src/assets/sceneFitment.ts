@@ -75,7 +75,7 @@ export function createSceneFitment(
 
     if (dropIn === null) placeCorners(currentCorners, current.settings, current.model);
     else CORNERS.forEach((corner, index) => {
-      const { xRad, zRad } = bounceCornerRotation(corner, current.settings, dropIn);
+      const { xRad, zRad } = bounceCornerRotation(corner, current.settings, current.model, dropIn);
       for (const object of [currentCorners.wheels[index], currentCorners.tires[index]]) {
         if (!object) continue;
         object.rotation.x = xRad;

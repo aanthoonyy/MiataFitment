@@ -14,16 +14,10 @@ import { inchesToFeet, mmToFeet } from "@/utils/unitConversions";
 import type { WheelPart, WheelModel } from "@/types/wheels";
 import { borrowMaterial, disposeObject } from "./common/disposeObject";
 import { wheelPartMaterial } from "./common/wheelMaterials";
+import { RIM_FLANGE_HEIGHT_IN, RIM_FLANGE_WIDTH_IN } from "@/constants/rimFlange";
 import { WHEEL_PART_MESH_NAMES } from "@/constants/wheelFinish";
 
 // --- knobs for fitting a .glb design onto the default wheel ---------------
-
-// 1 means the model's bounding box exactly fills the nominal wheel size, so it
-// occupies the same space the default barrel cylinders do. Real wheels measure
-// ~1" over nominal across the flanges, so nudge these up if it reads small
-// inside the tire. Shared by every .glb design.
-const DIAMETER_FIT = 1.02;
-const WIDTH_FIT = 1.02;
 
 // The default wheel's plate sits on the centreline, so that's where the face
 // goes. Turning this on moves it to where offset actually puts the mounting
@@ -214,8 +208,8 @@ function fitWheelModel(
     plateFraction: number,
 ) {
     // Same units as the default wheel: scene units are feet, specs are inches.
-    const halfWidth = inchesToFeet((wheelWidthIn / 2) * WIDTH_FIT);
-    const radius = inchesToFeet((wheelDiameterIn / 2) * DIAMETER_FIT);
+    const halfWidth = inchesToFeet(wheelWidthIn / 2 + RIM_FLANGE_WIDTH_IN);
+    const radius = inchesToFeet(wheelDiameterIn / 2 + RIM_FLANGE_HEIGHT_IN);
     const plateLimit = halfWidth * MAX_PLATE_FRACTION_OF_HALF_WIDTH;
     const plate = THREE.MathUtils.clamp(plateY, -plateLimit, plateLimit);
 
@@ -296,16 +290,17 @@ export function makeWheels(
     const { plate, hiddenPlate, barrel } = placeholderMaterials();
     const wheel = new THREE.Mesh(wheelGeometry, plate);
 
-    const barrelRadiusFt = inchesToFeet(wheelDiameterIn / 2);
+    const barrelRadiusFt = inchesToFeet(wheelDiameterIn / 2 + RIM_FLANGE_HEIGHT_IN);
+    const barrelWidthFt = inchesToFeet(wheelWidthIn / 2 + RIM_FLANGE_WIDTH_IN);
     const sideCylinderGeometry = new THREE.CylinderGeometry(
         barrelRadiusFt,
         barrelRadiusFt,
-        inchesToFeet(wheelWidthIn / 2),
+        barrelWidthFt,
         CYLINDER_SEGMENTS,
     );
     // Two half-width barrels, each sitting a quarter of the width either side of
     // the plate, so together they span the full wheel.
-    const barrelOffsetFt = inchesToFeet(wheelWidthIn / 4);
+    const barrelOffsetFt = barrelWidthFt / 2;
 
     const sideCylinder1 = new THREE.Mesh(sideCylinderGeometry, barrel);
     sideCylinder1.position.y = barrelOffsetFt;

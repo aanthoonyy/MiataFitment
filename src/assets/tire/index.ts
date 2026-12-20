@@ -69,7 +69,7 @@ export function makeTires(
         rimRadius + MIN_SIDEWALL_HEIGHT,
     );
 
-    const carcass = mountCarcass(tireWidthMm, wheelWidthIn);
+    const carcass = mountCarcass(tireWidthMm, tireAspectRatio, wheelWidthIn);
     const chain = solveTreadChain(carcass, rimRadius, treadRadius);
 
     const tire = new THREE.Mesh(

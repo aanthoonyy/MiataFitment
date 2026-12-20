@@ -1,14 +1,15 @@
 import { Settings } from "@/types/settings";
 import {
     cornerAnchor,
+    isFront,
     isLeft as isLeftCorner,
     type CarModel,
     type WheelPosition,
 } from "@/constants/wheelPositions";
-import rollingDiameter from "./rollingDiameter";
 import { axleSettings } from "./axleSettings";
-import { clampCamber } from "@/utils/suspensionGeometry";
-import { inchesToFeet, mmToFeet } from "@/utils/unitConversions";
+import { clampCamber, casterShiftForwardFt } from "@/utils/suspensionGeometry";
+import { wheelRotation } from "@/utils/wheelRotation";
+import { mmToFeet } from "@/utils/unitConversions";
 import type { WheelPositionData } from "@/types/fitment";
 
 
@@ -23,37 +24,24 @@ export function calculateWheelPosition(
         camberDeg,
         toeRad,
         rideHeightFt,
-        wheelDiameterIn,
         wheelOffsetMm,
         wheelSpacerMm,
-        tireWidthMm,
-        tireAspectRatio,
     } = axleSettings(position, settings);
 
-    // Caster rakes the front wheels fore and aft; there is no rear equivalent,
-    // so the rear anchor simply has no offset to read.
     const anchor = cornerAnchor(model, position);
-    const casterShift =
-        "casterOffset" in anchor
-            ? mmToFeet(settings.frontCasterDeg / anchor.casterOffset)
-            : 0;
+    const casterShiftFt = isFront(position) ? casterShiftForwardFt(settings.frontCasterDeg) : 0;
 
-    const camberRad = (clampCamber(camberDeg) * Math.PI) / 180;
-    const toeRadiusComp = inchesToFeet(
-        rollingDiameter(wheelDiameterIn, tireWidthMm, tireAspectRatio) *
-            Math.sin(isLeft ? toeRad : -toeRad),
-    );
-
+    const { xRad, zRad } = wheelRotation(position, clampCamber(camberDeg), toeRad);
     const offset = mmToFeet(isLeft ? -wheelOffsetMm : wheelOffsetMm);
     const spacer = mmToFeet(isLeft ? wheelSpacerMm : -wheelSpacerMm);
 
     return {
         rotation: {
-            x: isLeft ? Math.PI / 2 + camberRad : Math.PI / 2 - camberRad,
-            z: toeRadiusComp,
+            x: xRad,
+            z: zRad,
         },
         position: {
-            x: anchor.x - casterShift,
+            x: anchor.x - casterShiftFt,
             y: rideHeightFt,
             z: anchor.z + offset + spacer,
         },

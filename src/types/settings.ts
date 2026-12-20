@@ -1,4 +1,4 @@
-import { STOCK_RIDE_HEIGHT } from "@/utils/suspensionGeometry";
+import { STOCK_CAMBER_DEG, STOCK_CASTER_DEG, STOCK_RIDE_HEIGHT } from "@/utils/suspensionGeometry";
 import { DEFAULT_SPRING_RATE_LB_IN } from "@/utils/bounceSimulation";
 
 // A type alias rather than an interface on purpose: it gets an implicit index
@@ -28,9 +28,9 @@ export type Settings = {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  frontCamberDeg: -0.5,
-  rearCamberDeg: -0.5,
-  frontCasterDeg: 5,
+  frontCamberDeg: STOCK_CAMBER_DEG,
+  rearCamberDeg: STOCK_CAMBER_DEG,
+  frontCasterDeg: STOCK_CASTER_DEG,
   frontToeRad: 0,
   rearToeRad: 0,
 

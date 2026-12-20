@@ -7,6 +7,7 @@ import type { CarModel } from "@/constants/wheelPositions";
 import { DEFAULT_WHEEL_DESIGN, WHEEL_DESIGNS } from "@/constants/wheelDesigns";
 import type { FitmentStore } from "@/types/stores";
 import type { Settings } from "@/types/settings";
+import { followRideHeight } from "@/utils/camberFollow";
 import { readFitmentConfig } from "@/utils/fitmentConfig";
 
 export type { CarModel };
@@ -60,7 +61,9 @@ export const useFitmentStore = create<FitmentStore>()(
       matchTires: false,
 
       setModel: (model) => set((state) => ({
-        model, appearance: readCarAppearance(model, state.appearance),
+        model,
+        appearance: readCarAppearance(model, state.appearance),
+        settings: followRideHeight(state, { model, settings: state.settings }),
       })),
       setBodyPart: (slot, value) => set((state) => ({
         appearance: { ...state.appearance, parts: resolveBodyParts(state.model, state.appearance.parts, { slot, value }) },
@@ -84,7 +87,7 @@ export const useFitmentStore = create<FitmentStore>()(
       updateSettings: (patch) =>
         set((state) => ({
           settings: applyMatching(
-            { ...state.settings, ...patch },
+            followRideHeight(state, { model: state.model, settings: { ...state.settings, ...patch } }),
             state.matchWheels,
             state.matchTires,
           ),

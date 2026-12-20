@@ -2,11 +2,12 @@ import { Field } from "@/components/ui/field";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { Slider } from "@/components/ui/slider";
 import { useSetting } from "@/hooks/useSetting";
-import { inchesToMm } from "@/utils/unitConversions";
+import { inchesToMm, radiansToDegrees } from "@/utils/unitConversions";
+import { useFitmentStore } from "@/stores";
 import { useUserSettingsStore } from "@/stores/userSettingsStore";
+import { ALIGNMENT_KEYS } from "@/constants/alignmentKeys";
 import type { Axle } from "@/constants/wheelPositions";
 import { STRINGS, t } from "@/i18n/strings";
-import type { Settings } from "@/types/settings";
 import {
   CAMBER_RANGE,
   CASTER_RANGE,
@@ -14,7 +15,6 @@ import {
   STOCK_RIDE_HEIGHT,
   TOE_RANGE,
   hubToFenderAtRest,
-  stockHubToFender,
 } from "@/utils/suspensionGeometry";
 
 interface SuspensionSettingsProps {
@@ -24,24 +24,6 @@ interface SuspensionSettingsProps {
 }
 
 type Range = { min: number; max: number; step: number };
-
-// Which setting holds each alignment value for a given axle. Caster is absent
-// because it is a front-only adjustment with no rear twin.
-const ALIGNMENT_KEYS: Record<
-  Axle,
-  { rideHeightFt: keyof Settings; camberDeg: keyof Settings; toeRad: keyof Settings }
-> = {
-  front: {
-    rideHeightFt: "rideHeightFrontFt",
-    camberDeg: "frontCamberDeg",
-    toeRad: "frontToeRad",
-  },
-  rear: {
-    rideHeightFt: "rideHeightRearFt",
-    camberDeg: "rearCamberDeg",
-    toeRad: "rearToeRad",
-  },
-};
 
 // Matches what the readout used to show before the conversion moved out of a
 // helper that rounded on your behalf.
@@ -80,6 +62,7 @@ const AlignmentSlider = ({
 
 const SuspensionSettings = ({ title, axle }: SuspensionSettingsProps) => {
   const keys = ALIGNMENT_KEYS[axle];
+  const model = useFitmentStore((state) => state.model);
   const [rideHeightFt, setRideHeight] = useSetting(keys.rideHeightFt);
   const [camberDeg, setCamber] = useSetting(keys.camberDeg);
   const [toeRad, setToe] = useSetting(keys.toeRad);
@@ -95,12 +78,13 @@ const SuspensionSettings = ({ title, axle }: SuspensionSettingsProps) => {
         })
       : t(STRINGS.units.inchValue, { value: inches.toFixed(INCH_DECIMALS) });
 
+  const hubToFenderText = formatLength(hubToFenderAtRest(model, axle, rideHeightFt));
   const rideHeightText =
     rideHeightFt === STOCK_RIDE_HEIGHT
       ? t(STRINGS.alignment.stockValue, {
-          value: formatLength(stockHubToFender(axle)),
+          value: hubToFenderText,
         })
-      : formatLength(hubToFenderAtRest(rideHeightFt, axle));
+      : hubToFenderText;
 
   return (
     <SettingsCard title={title}>
@@ -137,7 +121,7 @@ const SuspensionSettings = ({ title, axle }: SuspensionSettingsProps) => {
         <AlignmentSlider
           id={`${axle}-toeRad`}
           label={STRINGS.alignment.toe}
-          valueText={t(STRINGS.units.degreeValue, { value: toeRad.toFixed(2) })}
+          valueText={t(STRINGS.units.degreeValue, { value: radiansToDegrees(toeRad).toFixed(2) })}
           value={toeRad}
           range={TOE_RANGE}
           onChange={(next) => setToe(snapToStep(next, TOE_RANGE.step))}

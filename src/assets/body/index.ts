@@ -5,12 +5,12 @@ import { BODY_SLOTS, bodyPartModelPath, shellModelPath } from "@/constants/bodyP
 import type { CarModel } from "@/constants/wheelPositions";
 import type { CarPaint } from "@/constants/carColors";
 import type { CarAppearance } from "@/utils/carAppearance";
+import { shellFit } from "@/constants/chassisSpecs";
+import { STOCK_RIDE_HEIGHT } from "@/utils/suspensionGeometry";
 import { inchesToFeet } from "@/utils/unitConversions";
 import { disposeObject } from "../common/disposeObject";
 
 const PAINT_MATERIAL_PREFIX = "Miata_Paint_";
-const CHASSIS_X_FT = 5;
-const CHASSIS_Y_FT = -1.4;
 const CHASSIS_ROTATION_Y_RAD = Math.PI / 2;
 // Approximate metal flake without losing the diffuse base colour.
 const METALLIC_FINISH = { metalness: 0.7, roughness: 0.25 };
@@ -41,6 +41,14 @@ function desiredPaths(model: CarModel, appearance: CarAppearance): Map<string, s
   ]);
 }
 
+// Shell files run x across the car, y up and the nose towards negative z.
+function fitChassis(chassis: THREE.Object3D, model: CarModel) {
+  const { widthScale, lengthScale, xFt, yFt, noseDownRad } = shellFit(model, STOCK_RIDE_HEIGHT);
+  chassis.scale.set(widthScale, lengthScale, lengthScale);
+  chassis.position.set(xFt, yFt, 0);
+  chassis.rotation.x = -noseDownRad;
+}
+
 export function createCarBody(
   parent: THREE.Object3D,
   onError: (cause: unknown) => void,
@@ -48,9 +56,9 @@ export function createCarBody(
 ) {
   const root = new THREE.Group();
   const chassis = new THREE.Group();
-  chassis.scale.setScalar(inchesToFeet(1));
+  // Tilt about the car's own cross axis before turning it to face down the scene.
+  chassis.rotation.order = "YXZ";
   chassis.rotation.y = CHASSIS_ROTATION_Y_RAD;
-  chassis.position.set(CHASSIS_X_FT, CHASSIS_Y_FT, 0);
   root.add(chassis);
   parent.add(root);
 
@@ -69,11 +77,13 @@ export function createCarBody(
     for (const part of loaded.values()) paintModel(part.object, paint);
   };
 
-  const replaceParts = async (paths: Map<string, string | null>, key: string) => {
+  const replaceParts = async (model: CarModel, paths: Map<string, string | null>, key: string) => {
     const request = ++generation;
     pendingKey = key;
     const changed = [...paths].filter(([slot, path]) => (loaded.get(slot)?.path ?? null) !== path);
     if (changed.length === 0) {
+      // Models can share a shell file without sharing a chassis.
+      if (loaded.has("shell")) fitChassis(chassis, model);
       pendingKey = null;
       reportStatus("ready");
       return;
@@ -98,6 +108,7 @@ export function createCarBody(
     }
 
     // Commit the whole compatible selection together, after every new part is ready.
+    fitChassis(chassis, model);
     for (const result of results) {
       if (result.status !== "fulfilled") continue;
       const { slot, path, object } = result.value;
@@ -124,7 +135,7 @@ export function createCarBody(
       repaint();
       const paths = desiredPaths(model, appearance);
       const key = JSON.stringify([...paths]);
-      if (pendingKey !== key) void replaceParts(paths, key);
+      if (pendingKey !== key) void replaceParts(model, paths, key);
     },
     showBounce(bodyDropIn: number | null) {
       root.position.y = bodyDropIn === null ? 0 : -inchesToFeet(bodyDropIn);

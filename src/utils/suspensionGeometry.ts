@@ -4,9 +4,11 @@
 // duplicated across bounceSimulation.ts, SuspensionSettings.tsx and
 // FitmentSettings.tsx, with a comment in one file pointing at another.
 
-import type { Axle } from "@/constants/wheelPositions";
+import type { Axle, CarModel } from "@/constants/wheelPositions";
+import { stockHubToFender } from "@/constants/chassisSpecs";
+import { feetToInches, mmToFeet } from "@/utils/unitConversions";
 
-/** Ride-height slider value corresponding to a stock car. */
+/** Ride-height slider value corresponding to a stock car: hub height in scene feet. */
 export const STOCK_RIDE_HEIGHT = -2.65;
 
 /**
@@ -19,52 +21,30 @@ export const STOCK_RIDE_HEIGHT = -2.65;
  */
 export const RIDE_HEIGHT_RANGE = { min: -3, max: -2, step: 0.01 } as const;
 export const CAMBER_RANGE = { min: -20, max: 1, step: 0.1 } as const;
-export const CASTER_RANGE = { min: 5, max: 8, step: 0.1 } as const;
-export const TOE_RANGE = { min: -0.05, max: 0.05, step: 0.01 } as const;
+export const CASTER_RANGE = { min: 3, max: 8, step: 0.1 } as const;
+// Per wheel, positive is toe-in. Stored in radians, so a step is about 0.06 degrees.
+export const TOE_RANGE = { min: -0.05, max: 0.05, step: 0.001 } as const;
 
 /** Clamp a camberDeg value to the range the renderer will actually honour. */
 export function clampCamber(camberDeg: number): number {
   return Math.min(Math.max(camberDeg, CAMBER_RANGE.min), CAMBER_RANGE.max);
 }
 
-/**
- * Scales a ride-height delta into inches of body drop.
- *
- * NOTE: this was previously named MM_TO_INCHES, which it is not — 25.4 is the
- * inches-to-mm factor, and ride height is in Three.js feet (a true feet-to-
- * inches factor would be 12). It is an empirical calibration constant. The
- * value is preserved exactly so the existing readouts and the bounce
- * simulation keep behaving as before.
- */
-export const RIDE_HEIGHT_DROP_SCALE = 25.4;
+/** Camber on a stock car, before any lowering adds to it. */
+export const STOCK_CAMBER_DEG = -0.5;
+/** Caster the factory track and wheelbase figures are taken at. */
+export const STOCK_CASTER_DEG = 5;
+// Caster swings the lower ball joint forward, carrying the hub with it.
+const CASTER_SHIFT_MM_PER_DEG = 2.1;
 
-/** Hub-to-fender distance (inches) on an unmodified car. */
-const STOCK_HUB_TO_FENDER_IN: Record<Axle, number> = {
-  front: 13.5,
-  rear: 13.0,
-};
-
-export function stockHubToFender(axle: Axle): number {
-  return STOCK_HUB_TO_FENDER_IN[axle];
-}
-
-/** How much hub-to-fender closes up per inch of body drop. */
-const DROP_TO_HUB_TRAVEL_RATIO: Record<Axle, number> = {
-  front: 2.5 / 4.0,
-  rear: 1.5 / 5.0,
-};
-
-/** Inches of body drop for a given ride-height setting. */
-export function rideHeightDropInches(rideHeightFt: number): number {
-  return (rideHeightFt - STOCK_RIDE_HEIGHT) * RIDE_HEIGHT_DROP_SCALE;
+/** How far more-than-stock caster moves the front hubs towards the nose. */
+export function casterShiftForwardFt(casterDeg: number): number {
+  return mmToFeet((casterDeg - STOCK_CASTER_DEG) * CASTER_SHIFT_MM_PER_DEG);
 }
 
 /** Hub-to-fender distance (inches) with the car sitting at rest. */
-export function hubToFenderAtRest(rideHeightFt: number, axle: Axle): number {
-  return (
-    stockHubToFender(axle) -
-    rideHeightDropInches(rideHeightFt) * DROP_TO_HUB_TRAVEL_RATIO[axle]
-  );
+export function hubToFenderAtRest(model: CarModel, axle: Axle, rideHeightFt: number): number {
+  return stockHubToFender(model, axle) - feetToInches(rideHeightFt - STOCK_RIDE_HEIGHT);
 }
 
 // --- Camber as a function of hub-to-fender, fitted from real geometry ---
@@ -83,4 +63,16 @@ export function camberFromHubToFender(
   return (
     square * hubToFenderIn * hubToFenderIn + linear * hubToFenderIn + constant
   );
+}
+
+// The fits keep steepening past any height a real car reaches. Lowered NAs with alignment
+// sheets sit at 3 to 4.3 degrees around 10.5 in, so camber stops building below this.
+const LOWEST_CAMBER_FIT_IN = 9;
+
+/** Camber the suspension settles at for a ride height, if nobody adjusts it. */
+export function camberFromRideHeight(model: CarModel, axle: Axle, rideHeightFt: number): number {
+  const hubToFenderIn = Math.max(hubToFenderAtRest(model, axle, rideHeightFt), LOWEST_CAMBER_FIT_IN);
+  const gainedDeg =
+    camberFromHubToFender(axle, hubToFenderIn) - camberFromHubToFender(axle, stockHubToFender(model, axle));
+  return clampCamber(Number((STOCK_CAMBER_DEG + gainedDeg).toFixed(1)));
 }
