@@ -81,8 +81,16 @@ ROUND_POCKET_DEPTH = 2.4
 # straight ahead to square with the skin, so the pocket's outer wall hides its side.
 ROUND_LAMP_STANDOFF, ROUND_LAMP_TURN = .45, .7
 
-REAR_BOTTOM_Z = -19.2
-REAR_CORNER_Z = -19.8
+REAR_BOTTOM_Z = -19.0
+REAR_CORNER_Z = -19.2
+# Measured from the maker's side photo of the yellow car, by fitting its camera to the tail light,
+# arch and bumper line. Offsets from the stock plan curve: below the round face the middle falls
+# deep under the car to a thin lip, well ahead of the bumper's widest line.
+REAR_FACE_HEIGHTS = [-5, -9.5, -11.5, -13, -14.2, -15.2, -16.4, -17.3, -17.75, -18.25, -19, -20.5]
+REAR_MIDDLE_FACE = [.05, .05, -.1, -.5, -1.35, -2.4, -3.5, -4.35, -4.45, -3.45, -3.4, -3.9]
+REAR_CORNER_FACE = [.05, .03, -.3, -.85, -1.45, -1.95, -2.5, -2.85, -2.95, -3.0, -3.05, -3.1]
+# Beside the wheel the lower corner turns back out by this much, to just inside the body side.
+REAR_FLARE = 2.75
 REAR_SPACING = (.8, .3)
 EXHAUST_X, EXHAUST_NOTCH_RADIUS = 18.0, 2.7
 TIP_LENGTH, TIP_RADIUS = 7.0, 1.4
@@ -325,31 +333,34 @@ def front_type_3(collection, materials):
 
 # Rear bumper ---------------------------------------------------------------------------
 
+def rear_curve(offsets):
+    """A smooth offset(z) through one face's offsets at REAR_FACE_HEIGHTS."""
+    grid = np.arange(-24, -2, .05)
+    smooth = gaussian_smooth(np.interp(grid, REAR_FACE_HEIGHTS[::-1], offsets[::-1]), 4, False)
+    return lambda z: np.interp(z, grid, smooth)
+
+
 def rear_bumper(collection, materials):
     clone_stock('bumper-rear', collection, REAR_TOP_Z)
     plan = bumper_plan('bumper-rear', -7.5, -1, 13.0)
     exhaust = station_at(plan, 0, EXHAUST_X)
     wheel_end = station_at(plan, 1, 11.5)
+    middle_face, corner_face = rear_curve(REAR_MIDDLE_FACE), rear_curve(REAR_CORNER_FACE)
 
     def projection(s, z):
-        # A round barrel tucks into a groove, then a lip steps back out; both run out before the corners.
-        middle = 1 - smoothstep((np.abs(s) - 20) / 6)
-        barrel = .1 * smoothstep((REAR_TOP_Z - z) / 1.5) - .35 * smoothstep((-z - 10.5) / 4)
-        groove = -2.0 * smoothstep((-z - 12.0) / 2.9) + 1.6 * smoothstep((-z - 15.5) / 1.5) - .3 * smoothstep((-z - 18) / 1.8)
-        tuck = -2.3 * smoothstep((-z - 11) / 8)
-        # The lower corner turns out to meet the wheel arch.
-        flare = 3.6 * smoothstep((np.abs(s) - wheel_end + 7.5) / 7) * smoothstep((-z - 8.5) / 9.5)
-        return barrel + groove * middle + tuck * (1 - middle) + flare
+        middle = 1 - smoothstep((np.abs(s) - 19) / 8)
+        flare = REAR_FLARE * smoothstep((np.abs(s) - wheel_end + 7.5) / 7) * smoothstep((-z - 8.5) / 9.5)
+        return middle_face(z) * middle + corner_face(z) * (1 - middle) + flare
 
     surface = pushed(plan, projection, -1)
     angles = np.linspace(math.pi, 0, 25)
     notch = [(exhaust + EXHAUST_NOTCH_RADIUS * math.cos(a), REAR_BOTTOM_Z + .4 + 3.0 * math.sin(a)) for a in angles]
-    left = [(-34, REAR_CORNER_Z), (-27, -19.6), (-21, REAR_BOTTOM_Z)]
-    right = [(exhaust + 2.8, -19.4), (27, -19.6), (34, REAR_CORNER_Z)]
+    left = [(-34, REAR_CORNER_Z), (-27, -19.1), (-21, REAR_BOTTOM_Z)]
+    right = [(exhaust + 2.8, REAR_BOTTOM_Z), (27, -19.1), (34, REAR_CORNER_Z)]
     outline = valance_outline(plan, REAR_TOP_Z, REAR_CORNER_Z, REAR_ARCH, [*left, (exhaust - 2.8, REAR_BOTTOM_Z), *notch, *right])
     panel(collection.name + '_Bumper', collection, surface, outline, [], materials['paint'], 2.4, spacing=REAR_SPACING)
     behind_notch = rounded_loop([(exhaust - 7, -19.0), (exhaust + 7, -19.0), (exhaust + 7, -14.5), (exhaust - 7, -14.5)], .4)
-    backing(collection.name + '_Exhaust', collection, pushed(plan, lambda s, z: 0 * z - 1.5, -1), behind_notch, 2.6, materials)
+    backing(collection.name + '_Exhaust', collection, pushed(plan, lambda s, z: 0 * z - 3.4, -1), behind_notch, 2.6, materials)
     exhaust_tip(collection, surface(np.array([exhaust]), np.array([-18.0]))[0], materials)
 
 
