@@ -11,7 +11,9 @@
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check": "tsc --noEmit && eslint . --max-warnings 0 && prettier --check . && knip && vitest run",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.3",
