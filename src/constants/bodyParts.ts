@@ -120,6 +120,18 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       fits: ["na"],
     },
     {
+      value: "oem-lip-a",
+      label: STRINGS.car.bodyPartNames.OEMLipA,
+      model: "/body/na/bumper-front/oem-lip-a.glb",
+      fits: ["na"],
+    },
+    {
+      value: "oem-lip-b",
+      label: STRINGS.car.bodyPartNames.RPackageLip,
+      model: "/body/na/bumper-front/oem-lip-b.glb",
+      fits: ["na"],
+    },
+    {
       value: "east-bear",
       label: STRINGS.car.bodyPartNames.EastBear,
       model: "/body/na/bumper-front/east-bear.glb",
@@ -367,6 +379,18 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       fits: ["na"],
     },
     {
+      value: "oem-spoiler",
+      label: STRINGS.car.bodyPartNames.OEMSpoiler,
+      model: "/body/na/wing/oem-spoiler.glb",
+      fits: ["na"],
+    },
+    {
+      value: "trap-wing",
+      label: STRINGS.car.bodyPartNames.TRAPWing,
+      model: "/body/na/wing/trap-wing.glb",
+      fits: ["na"],
+    },
+    {
       value: "rs-active-1",
       label: STRINGS.car.bodyPartNames.RSActive1,
       model: "/body/na/wing/rs-active-1.glb",
@@ -472,6 +496,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "m2-1001",
     "racing-beat",
     "east-bear",
+    "oem-lip-a",
+    "oem-lip-b",
     "rs-active-1",
     "rs-active-2",
     "rs-active-3",
@@ -503,7 +529,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "east-bear",
     "rs-active",
   ],
-  wing: ["lip-1", "mazdaspeed-type-2", "us-racing-sports", "racing-beat", "rs-active-1"],
+  wing: ["lip-1", "mazdaspeed-type-2", "us-racing-sports", "racing-beat", "rs-active-1", "oem-spoiler", "trap-wing"],
   mirrors: [
     "vitaloni-california",
     "vitaloni-california-black",

@@ -255,6 +255,30 @@ References: [REV9](https://rev9autosport.com/east-bear-master-piece-side-skirts.
 [demo car](https://www.instagram.com/p/DMUUvQWO9dY/),
 [owner's car](https://www.instagram.com/p/C__DAmEtpd8/)
 
+## Eunos shop options and TRAP trunk wing
+
+`scripts/build-factory-options.py` builds three parts from Mazda's Eunos Roadster option
+catalogue: front air dam skirts A and B, under the whole stock bumper, and the floating trunk
+spoiler. Skirt B has the same cut scoops as the US R package lip, so it carries that name and
+also follows Moss's photo of the reproduction. Skirt A was only found in one small catalogue
+photo; its face and recess depth are estimates. The spoiler's outline comes from cameras fitted
+to three cars' lamps, its section and underside partly from the family look. The collections are
+`OemLipA`, `OemLipB` and `OemSpoiler`.
+
+`scripts/build-trap-wing.py` builds TRAP's flat, steeply pitched wing on two legs, collection
+`TrapWing`, from one rear three-quarter photo; its top face is not visible there. The real one
+is seen in black on every car, but here it takes the body colour like `trap-lip`.
+`scripts/wing_parts.py` holds the lofts and lid seats both share.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-factory-options.py -- build/factory-options
+blender -b --python-exit-code 1 --python scripts/build-trap-wing.py -- build/trap-wing
+```
+
+References: [option catalogue](https://www.instagram.com/p/DJSM59HBH-D/),
+[R package lip](https://mossmiata.com/1990-1997-mx-5-miata/900-969-r-package-front-air-dam),
+[TRAP wing](https://www.instagram.com/p/DBpBXQ7T2rx/)
+
 ## D'Cuatro front bumper and TBO front lip
 
 `scripts/build-dcuatro.py` models the D'Cuatro (Daytona, Japan) front bumper with its
