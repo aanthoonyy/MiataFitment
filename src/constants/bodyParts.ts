@@ -268,6 +268,18 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/bumper-front/garage-vary-n-nb.glb",
       fits: ["nb"],
     },
+    {
+      value: "mazdaspeed-a-spec-nb",
+      label: STRINGS.car.bodyPartNames.MazdaspeedASpec,
+      model: "/body/nb/bumper-front/mazdaspeed-a-spec-nb.glb",
+      fits: ["nb"],
+    },
+    {
+      value: "integral-kobe-nb",
+      label: STRINGS.car.bodyPartNames.IntegralKobe,
+      model: "/body/nb/bumper-front/integral-kobe-nb.glb",
+      fits: ["nb"],
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -369,6 +381,18 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       value: "garage-vary-n-nb",
       label: STRINGS.car.bodyPartNames.GarageVaryN,
       model: "/body/nb/bumper-rear/garage-vary-n-nb.glb",
+      fits: ["nb"],
+    },
+    {
+      value: "mazdaspeed-a-spec-nb",
+      label: STRINGS.car.bodyPartNames.MazdaspeedASpec,
+      model: "/body/nb/bumper-rear/mazdaspeed-a-spec-nb.glb",
+      fits: ["nb"],
+    },
+    {
+      value: "integral-kobe-nb",
+      label: STRINGS.car.bodyPartNames.IntegralKobe,
+      model: "/body/nb/bumper-rear/integral-kobe-nb.glb",
       fits: ["nb"],
     },
   ],
@@ -493,6 +517,18 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       value: "garage-vary-n-nb",
       label: STRINGS.car.bodyPartNames.GarageVaryN,
       model: "/body/nb/skirts/garage-vary-n-nb.glb",
+      fits: ["nb"],
+    },
+    {
+      value: "mazdaspeed-a-spec-nb",
+      label: STRINGS.car.bodyPartNames.MazdaspeedASpec,
+      model: "/body/nb/skirts/mazdaspeed-a-spec-nb.glb",
+      fits: ["nb"],
+    },
+    {
+      value: "integral-kobe-nb",
+      label: STRINGS.car.bodyPartNames.IntegralKobe,
+      model: "/body/nb/skirts/integral-kobe-nb.glb",
       fits: ["nb"],
     },
   ],
@@ -640,6 +676,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "charge-speed",
     "dcuatro-nb",
     "garage-vary-n-nb",
+    "mazdaspeed-a-spec-nb",
+    "integral-kobe-nb",
   ],
   bumperRear: [
     "bn",
@@ -657,6 +695,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "charge-speed",
     "dcuatro-nb",
     "garage-vary-n-nb",
+    "mazdaspeed-a-spec-nb",
+    "integral-kobe-nb",
   ],
   skirts: [
     "bn",
@@ -674,6 +714,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "charge-speed",
     "dcuatro-nb",
     "garage-vary-n-nb",
+    "mazdaspeed-a-spec-nb",
+    "integral-kobe-nb",
   ],
   wing: [
     "lip-1",

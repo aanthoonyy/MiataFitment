@@ -200,6 +200,8 @@ export const STRINGS = {
       NUELip: "NUE Lip Inspired",
       TRAPLip: "TRAP Lip Inspired",
       ChargeSpeed: "Charge Speed Inspired",
+      MazdaspeedASpec: "MS A-Spec Inspired",
+      IntegralKobe: "IK Inspired",
       VitaloniCalifornia: "Vitaloni Inspired",
       VitaloniCaliforniaBlack: "Vitaloni Black Inspired",
       VitaloniCaliforniaChrome: "Vitaloni Chrome Inspired",

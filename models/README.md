@@ -477,6 +477,30 @@ References: [front](https://vary.co.jp/?pid=101546211), [side steps](https://var
 [rear](https://vary.co.jp/?pid=101546236), [white NB](https://www.instagram.com/p/DDKjjpfSwfp/),
 [silver NB](https://www.instagram.com/p/DDVXPCOyByE/), [green NB](https://www.instagram.com/p/DNJfKImRzJ1/)
 
+### Mazdaspeed A-Spec and Integral Kobe
+
+`scripts/build-aspec-nb.py` and `scripts/build-integral-kobe-nb.py` each author a front, side
+skirts and a rear for the NB1. The fronts and rears go over the stock bumpers, which stay
+underneath, so the headlights keep their stock edges. `scripts/nb_addons.py` holds what both
+scripts share. Each photo's camera was fitted to the NB's lamps and the outlines measured from it.
+
+- A-Spec: from Mazdaspeed's brochure photos. The front laps over the lower lip of the stock
+  mouth, and its two corner blades stop short of the middle in raked ends. The rear skirt's
+  bottom edge and tailpipe notch are read from small photos. The kit's wing and headlight
+  bezels are not modelled.
+- Integral Kobe: from a 1998 magazine feature. Two ridges cross the front, two blades cross
+  under each door, and the rear's lower edge arches up between the wheels, where the stock
+  bumper is cut away. The car's loose riveted winglets are left off.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-aspec-nb.py -- public
+blender -b --python-exit-code 1 --python scripts/build-integral-kobe-nb.py -- public
+```
+
+References: [A-Spec brochure](https://www.instagram.com/p/DJJ7OeMpzRR/),
+[A-Spec rear and details](https://www.roadster.blog/2013/06/roadster-shop-options.html),
+[Integral Kobe](https://www.instagram.com/p/DG3cBlPv54R/)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01 and Hayashi Street wheels
 
 `scripts/build-classic-wheels.py` models three period wheels. Proportions are read from
