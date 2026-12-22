@@ -304,6 +304,19 @@ References: [M2 1028](https://rev9autosport.com/rev9-oe-style-1028-mirrors.html)
 [Jass](https://www.jassperformance.com/shop/Mazda-mx5/racing-style-side-mirrors),
 [Baby Turbo sizes](https://mossmotors.com/media/instructions/165-350.pdf)
 
+## Racing Beat RB-02, Mazdaspeed MS-01 and Hayashi Street wheels
+
+`scripts/build-classic-wheels.py` models three period wheels. Proportions are read from
+photos, not measured, and none carry logos. The RB-02 is three-piece, with its bolts and
+dummy centre-lock nut as hardware; its lugs are hidden under the cover, as on the MS-01.
+The Hayashi is the eight-spoke Street, 4x100 with open lugs. It writes `RB02.glb`,
+`MS01.glb` and `Hayashi.glb` to `models/wheels/` and `public/`; run
+`scripts/render-wheel-thumbnails.py -- RB02 MS01 Hayashi` afterwards.
+
+References: [RB-02](https://www.instagram.com/p/DB6xYxdylZq/),
+[MS-01 chart](https://www.instagram.com/p/C82IEPnKakF/),
+[Hayashi Street on a Eunos](https://www.instagram.com/p/DLnKNtBJNYv/)
+
 ## Wheel cleanup
 
 The wheels in `public/` are `scripts/split-wheel-parts.py` output with two later passes:
