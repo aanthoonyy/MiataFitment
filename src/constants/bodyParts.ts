@@ -389,6 +389,42 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/na/mirrors/vitaloni-california-chrome.glb",
       fits: ["na"],
     },
+    {
+      value: "m2-1028",
+      label: STRINGS.car.bodyPartNames.M21028Mirror,
+      model: "/body/na/mirrors/m2-1028.glb",
+      fits: ["na"],
+    },
+    {
+      value: "runabout-m2",
+      label: STRINGS.car.bodyPartNames.RunaboutM2,
+      model: "/body/na/mirrors/runabout-m2.glb",
+      fits: ["na"],
+    },
+    {
+      value: "apr-gt3",
+      label: STRINGS.car.bodyPartNames.APRGT3,
+      model: "/body/na/mirrors/apr-gt3.glb",
+      fits: ["na"],
+    },
+    {
+      value: "corns-v2",
+      label: STRINGS.car.bodyPartNames.CornsV2,
+      model: "/body/na/mirrors/corns-v2.glb",
+      fits: ["na"],
+    },
+    {
+      value: "jass-classic",
+      label: STRINGS.car.bodyPartNames.JassClassic,
+      model: "/body/na/mirrors/jass-classic.glb",
+      fits: ["na"],
+    },
+    {
+      value: "vitaloni-baby-turbo",
+      label: STRINGS.car.bodyPartNames.VitaloniBabyTurbo,
+      model: "/body/na/mirrors/vitaloni-baby-turbo.glb",
+      fits: ["na"],
+    },
   ],
 };
 
@@ -447,7 +483,17 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "rs-active",
   ],
   wing: ["lip-1", "mazdaspeed-type-2", "us-racing-sports", "racing-beat", "rs-active-1"],
-  mirrors: ["vitaloni-california", "vitaloni-california-black", "vitaloni-california-chrome"],
+  mirrors: [
+    "vitaloni-california",
+    "vitaloni-california-black",
+    "vitaloni-california-chrome",
+    "m2-1028",
+    "runabout-m2",
+    "apr-gt3",
+    "corns-v2",
+    "jass-classic",
+    "vitaloni-baby-turbo",
+  ],
 };
 
 const isReleased = (slot: BodySlot, part: BodyPart) =>
