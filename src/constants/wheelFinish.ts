@@ -12,6 +12,9 @@ export const WHEEL_PART_MESH_NAMES: Record<string, WheelPartRole> = {
   Hardware: "hardware",
 };
 
+// The pieces the fitter stretches to suit a wheel's width and offset.
+export const SHELL_MESH_NAMES: ReadonlySet<string> = new Set(["Lip", "Barrel"]);
+
 export const WHEEL_SURFACES = ["chrome", "gloss", "satin"] as const;
 export type WheelSurface = (typeof WHEEL_SURFACES)[number];
 

@@ -4,7 +4,7 @@
 //
 // To add one: drop the .glb in public/ and add a line here. Nothing else. The
 // fitter measures what it needs off the model itself at load time -- which end
-// of the axle carries the face, and where the hub plate sits -- so a design
+// of the axle carries the face, and where the mounting pad sits -- so a design
 // only has to say what it's called and where it lives.
 //
 // threePiece marks designs built as separate face, lip and barrel held together
