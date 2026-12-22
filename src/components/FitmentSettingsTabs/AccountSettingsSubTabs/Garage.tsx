@@ -17,6 +17,7 @@ import { ConfigList } from "./GarageConfigList";
 import { EmptyState } from "./GarageEmptyState";
 import { SaveConfigRow } from "./GarageSaveConfigRow";
 import { readFitmentConfig } from "@/utils/fitmentConfig";
+import { replaceBuild } from "@/utils/replaceBuild";
 
 export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_SAVES }) => {
   const loadConfig = useFitmentStore((s) => s.loadConfig);
@@ -57,7 +58,9 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
     const row = configs.find((c) => c.id === id);
     if (!row) return;
 
-    loadConfig(readFitmentConfig(row.payload));
+    replaceBuild(t(STRINGS.notices.loadedBuild, { name: row.name }), () =>
+      loadConfig(readFitmentConfig(row.payload)),
+    );
   };
 
   const handleDelete = async (id: string) => {

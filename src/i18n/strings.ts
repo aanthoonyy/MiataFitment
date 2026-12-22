@@ -35,6 +35,7 @@ export const STRINGS = {
   notices: {
     undo: "Undo",
     openedSharedBuild: "Opened a shared build",
+    loadedBuild: "Loaded {name}",
     copyFailed: "Couldn’t copy the link. Your browser blocked it.",
   },
 
