@@ -34,6 +34,7 @@ export const STRINGS = {
 
   notices: {
     undo: "Undo",
+    copyFailed: "Couldn’t copy the link. Your browser blocked it.",
   },
 
   settings: {
