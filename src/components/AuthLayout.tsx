@@ -23,7 +23,7 @@ export function AuthLayout({ heading, subheading, children }: AuthLayoutProps) {
       <header className="w-full border-b border-white/60 aero-gloss">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link to="/" className="inline-flex items-center gap-2">
-            <img src="/faviconNoBG.png" alt={STRINGS.brand.logoAlt} className="h-10 w-auto" />
+            <img src="/faviconNoBG.webp" alt={STRINGS.brand.logoAlt} className="h-10 w-auto" />
           </Link>
         </div>
       </header>
@@ -35,7 +35,7 @@ export function AuthLayout({ heading, subheading, children }: AuthLayoutProps) {
               <h1 className="text-xl font-semibold tracking-tight">{heading}</h1>
               <p className="text-sm text-muted-foreground">{subheading}</p>
             </div>
-            <img src="/faviconNoBG.png" alt={STRINGS.brand.name} className="h-8 w-auto opacity-95" />
+            <img src="/faviconNoBG.webp" alt={STRINGS.brand.name} className="h-8 w-auto opacity-95" />
           </div>
 
           <Separator className="my-4" />
