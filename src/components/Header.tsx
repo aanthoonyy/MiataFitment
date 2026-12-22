@@ -20,11 +20,12 @@ const Header = () => {
   const model = useFitmentStore((s) => s.model);
   const settings = useFitmentStore((s) => s.settings);
   const appearance = useFitmentStore((s) => s.appearance);
+  const wheelDesign = useFitmentStore((s) => s.wheelDesign);
   const setNotice = useUIStore((s) => s.setNotice);
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
-    const url = buildShareUrl({ model, settings, appearance });
+    const url = buildShareUrl({ model, settings, appearance, wheelDesign });
     try {
       await navigator.clipboard.writeText(url);
     } catch {

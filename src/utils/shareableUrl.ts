@@ -6,6 +6,7 @@ export function buildShareUrl(config: FitmentConfig): string {
   const params = new URLSearchParams();
   params.set("model", config.model);
   params.set("appearance", JSON.stringify(config.appearance));
+  if (config.wheelDesign) params.set("wheelDesign", config.wheelDesign);
   for (const [key, value] of Object.entries(config.settings)) {
     params.set(key, String(value));
   }
@@ -28,5 +29,5 @@ export function parseShareParams(
   } catch {
     appearance = undefined;
   }
-  return readFitmentConfig({ model, settings, appearance });
+  return readFitmentConfig({ model, settings, appearance, wheelDesign: searchParams.get("wheelDesign") });
 }

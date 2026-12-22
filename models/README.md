@@ -71,7 +71,7 @@ Part compatibility is resolved by `resolveBodyParts` when appearance enters the
 store, including saved configurations and share links. The UI and renderer read
 that same resolved appearance. Old configurations without appearance use stock
 parts and the default paint. Appearance includes body parts and paint; wheel
-design remains the existing local preference.
+design is saved beside it, and older configurations without one keep the current wheels.
 
 ## BN bumper cleanup
 

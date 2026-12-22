@@ -14,6 +14,9 @@ export interface FitmentConfig {
     model: CarModel;
     settings: Settings;
     appearance: CarAppearance;
+    // Missing from links and saves made before designs were included; loading
+    // one of those leaves the wheels as they are.
+    wheelDesign?: WheelDesign;
 }
 
 export interface FitmentStore {
@@ -21,8 +24,7 @@ export interface FitmentStore {
     model: CarModel;
     settings: Settings;
     appearance: CarAppearance;
-    // Purely how the wheel is drawn, so it stays out of Settings and out of
-    // saved/shared configs.
+    // Purely how the wheel is drawn, so it stays out of Settings.
     wheelDesign: WheelDesign;
 
     // Whether the rear axle tracks the front. Lives here rather than with the

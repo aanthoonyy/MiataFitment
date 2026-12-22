@@ -2,6 +2,7 @@ import { readCarAppearance } from "./carAppearance";
 import { DEFAULT_SETTINGS, type Settings } from "@/types/settings";
 import type { FitmentConfig } from "@/types/stores";
 import { clampToRange, SETTING_RANGES } from "@/constants/settingRanges";
+import { WHEEL_DESIGNS } from "@/constants/wheelDesigns";
 import { isCarModel } from "@/constants/wheelPositions";
 
 const SETTINGS_KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[];
@@ -37,5 +38,6 @@ export function readFitmentConfig(input: unknown): FitmentConfig {
     model,
     appearance: readCarAppearance(model, payload.appearance),
     settings: completeSettings(payload.settings),
+    wheelDesign: WHEEL_DESIGNS.find((design) => design.value === payload.wheelDesign)?.value,
   };
 }

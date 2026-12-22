@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { DEFAULT_SETTINGS } from "@/types/settings";
 import type { CarModel } from "@/constants/wheelPositions";
-import { DEFAULT_WHEEL_DESIGN, WHEEL_DESIGNS } from "@/constants/wheelDesigns";
+import { DEFAULT_WHEEL_DESIGN } from "@/constants/wheelDesigns";
 import type { FitmentStore } from "@/types/stores";
 import type { Settings } from "@/types/settings";
 import { followRideHeight } from "@/utils/camberFollow";
@@ -104,6 +104,7 @@ export const useFitmentStore = create<FitmentStore>()(
             state.matchWheels,
             state.matchTires,
           ),
+          wheelDesign: config.wheelDesign ?? state.wheelDesign,
         })),
 
       setMatchWheels: (match) =>
@@ -130,7 +131,6 @@ export const useFitmentStore = create<FitmentStore>()(
         }
         const persisted = persistedState as Record<string, unknown>;
         const config = readFitmentConfig(persisted);
-        const wheelDesign = WHEEL_DESIGNS.find((design) => design.value === persisted.wheelDesign);
         const matchWheels = typeof persisted.matchWheels === "boolean"
           ? persisted.matchWheels : currentState.matchWheels;
         const matchTires = typeof persisted.matchTires === "boolean"
@@ -139,7 +139,7 @@ export const useFitmentStore = create<FitmentStore>()(
         return {
           ...currentState,
           ...config,
-          wheelDesign: wheelDesign?.value ?? currentState.wheelDesign,
+          wheelDesign: config.wheelDesign ?? currentState.wheelDesign,
           matchWheels,
           matchTires,
           settings: applyMatching(config.settings, matchWheels, matchTires),
