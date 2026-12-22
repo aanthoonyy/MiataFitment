@@ -407,6 +407,34 @@ References: [M2 1028](https://rev9autosport.com/rev9-oe-style-1028-mirrors.html)
 [Jass](https://www.jassperformance.com/shop/Mazda-mx5/racing-style-side-mirrors),
 [Baby Turbo sizes](https://mossmotors.com/media/instructions/165-350.pdf)
 
+## NB body
+
+`models/nb/nb-body-original.glb` is the untouched one-piece NB body. `scripts/split-nb-body.py`
+cuts it into `public/nb_render.glb`, the fixed shell, and a stock part each for the bumpers,
+side skirts, mirrors and hardtop in `public/body/nb/`. No vertex is moved or reshaded, so the
+shell plus every stock part is the original body.
+
+- Front bumper: the bottom of the hood's shut line, under the headlight lenses, then level
+  along the fender to the wheel arch. The headlights stay on the body.
+- Rear bumper: under the trunk lid, the bottom of the gap around the tail lights, then along
+  the quarter panel to the arch. The plate recess goes with the bumper, the lights stay.
+- Side skirts: the crease below the door, arch to arch, down to the floor.
+- Hardtop: the windshield header, the door glass and its foot on the rear deck. It is never
+  offered as removable, because the car has no interior to show.
+
+Dark sheets close the bumper and skirt openings inside the car, and door skin closes the
+openings under the mirrors. They can't be seen with the stock parts on.
+
+`scripts/build-nb-mirrors.py` builds the NA's aftermarket mirrors again for the NB. The top
+of this door is a shelf with a sharp edge, where the NA's is round, so a mirror in its NA
+position would straddle the edge. The feet lie flat on the shelf, over the stock mirror's
+base, and the heads stay level. Rerun it after changing an NA mirror.
+
+```powershell
+python3 scripts/split-nb-body.py public
+blender -b --python-exit-code 1 --python scripts/build-nb-mirrors.py -- public
+```
+
 ## Racing Beat RB-02, Mazdaspeed MS-01 and Hayashi Street wheels
 
 `scripts/build-classic-wheels.py` models three period wheels. Proportions are read from

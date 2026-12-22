@@ -18,7 +18,7 @@ export const BODY_SLOTS = [
 
 export const STOCK_BODY_PART = "stock";
 const SPLIT_SHELL: readonly CarModel[] = ["na", "nc"];
-const WHOLE_SHELL: readonly CarModel[] = ["nb", "nd"];
+const WHOLE_SHELL: readonly CarModel[] = ["nd"];
 
 const stockPart = (fits?: readonly CarModel[]): BodyPart => ({
   value: STOCK_BODY_PART,
@@ -34,9 +34,38 @@ const naStockPart = (slot: string): BodyPart => ({
   fits: SPLIT_SHELL,
 });
 
+const nbStockPart = (slot: string): BodyPart => ({
+  value: STOCK_BODY_PART,
+  label: STRINGS.car.bodyPartNames.stock,
+  model: `/body/nb/${slot}/stock.glb`,
+  fits: ["nb"],
+});
+
+const AFTERMARKET_MIRRORS = [
+  { value: "vitaloni-california", label: STRINGS.car.bodyPartNames.VitaloniCalifornia },
+  { value: "vitaloni-california-black", label: STRINGS.car.bodyPartNames.VitaloniCaliforniaBlack },
+  { value: "vitaloni-california-chrome", label: STRINGS.car.bodyPartNames.VitaloniCaliforniaChrome },
+  { value: "m2-1028", label: STRINGS.car.bodyPartNames.M21028Mirror },
+  { value: "runabout-m2", label: STRINGS.car.bodyPartNames.RunaboutM2 },
+  { value: "apr-gt3", label: STRINGS.car.bodyPartNames.APRGT3 },
+  { value: "corns-v2", label: STRINGS.car.bodyPartNames.CornsV2 },
+  { value: "jass-classic", label: STRINGS.car.bodyPartNames.JassClassic },
+  { value: "vitaloni-baby-turbo", label: STRINGS.car.bodyPartNames.VitaloniBabyTurbo },
+];
+
+// The two doors are shaped differently, so each car has its own file with the feet seated on it.
+const aftermarketMirrors = (model: "na" | "nb"): readonly BodyPart[] =>
+  AFTERMARKET_MIRRORS.map(({ value, label }) => ({
+    value,
+    label,
+    model: `/body/${model}/mirrors/${value}.glb`,
+    fits: [model],
+  }));
+
 const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   bumperFront: [
     naStockPart("bumper-front"),
+    nbStockPart("bumper-front"),
     stockPart(WHOLE_SHELL),
     { value: "ak", label: STRINGS.car.bodyPartNames.FrontBarAK, model: "/body/na/bumper-front/ak.glb", fits: ["na"] },
     { value: "bn", label: STRINGS.car.bodyPartNames.FrontBarBN, model: "/body/na/bumper-front/bn.glb", fits: ["na"] },
@@ -224,6 +253,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
+    nbStockPart("bumper-rear"),
     stockPart(WHOLE_SHELL),
     { value: "bn", label: STRINGS.car.bodyPartNames.RearBarBN, model: "/body/na/bumper-rear/bn.glb", fits: ["na"] },
     { value: "cut", label: STRINGS.car.bodyPartNames.RearBarCut, model: "/body/na/bumper-rear/cut.glb", fits: ["na"] },
@@ -308,7 +338,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   ],
   fendersFront: [
     naStockPart("fenders-front"),
-    stockPart(WHOLE_SHELL),
+    stockPart([...WHOLE_SHELL, "nb"]),
     { value: "ak", label: STRINGS.car.bodyPartNames.GuardAK, model: "/body/na/fenders-front/ak.glb", fits: ["na"] },
     {
       value: "lipped",
@@ -340,6 +370,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   ],
   skirts: [
     naStockPart("skirts"),
+    nbStockPart("skirts"),
     stockPart(WHOLE_SHELL),
     { value: "ak", label: STRINGS.car.bodyPartNames.SideskirtsAK, model: "/body/na/skirts/ak.glb", fits: ["na"] },
     { value: "bn", label: STRINGS.car.bodyPartNames.SideskirtsBN, model: "/body/na/skirts/bn.glb", fits: ["na"] },
@@ -413,6 +444,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   ],
   roof: [
     naStockPart("roof"),
+    nbStockPart("roof"),
     stockPart(WHOLE_SHELL),
     { value: "oem", label: STRINGS.car.bodyPartNames.RoofOEM, model: "/body/na/roof/oem.glb", fits: ["na"] },
     { value: "pc", label: STRINGS.car.bodyPartNames.RoofPC, model: "/body/na/roof/pc.glb", fits: ["na"] },
@@ -496,61 +528,10 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   ],
   mirrors: [
     naStockPart("mirrors"),
+    nbStockPart("mirrors"),
     stockPart(WHOLE_SHELL),
-    {
-      value: "vitaloni-california",
-      label: STRINGS.car.bodyPartNames.VitaloniCalifornia,
-      model: "/body/na/mirrors/vitaloni-california.glb",
-      fits: ["na"],
-    },
-    {
-      value: "vitaloni-california-black",
-      label: STRINGS.car.bodyPartNames.VitaloniCaliforniaBlack,
-      model: "/body/na/mirrors/vitaloni-california-black.glb",
-      fits: ["na"],
-    },
-    {
-      value: "vitaloni-california-chrome",
-      label: STRINGS.car.bodyPartNames.VitaloniCaliforniaChrome,
-      model: "/body/na/mirrors/vitaloni-california-chrome.glb",
-      fits: ["na"],
-    },
-    {
-      value: "m2-1028",
-      label: STRINGS.car.bodyPartNames.M21028Mirror,
-      model: "/body/na/mirrors/m2-1028.glb",
-      fits: ["na"],
-    },
-    {
-      value: "runabout-m2",
-      label: STRINGS.car.bodyPartNames.RunaboutM2,
-      model: "/body/na/mirrors/runabout-m2.glb",
-      fits: ["na"],
-    },
-    {
-      value: "apr-gt3",
-      label: STRINGS.car.bodyPartNames.APRGT3,
-      model: "/body/na/mirrors/apr-gt3.glb",
-      fits: ["na"],
-    },
-    {
-      value: "corns-v2",
-      label: STRINGS.car.bodyPartNames.CornsV2,
-      model: "/body/na/mirrors/corns-v2.glb",
-      fits: ["na"],
-    },
-    {
-      value: "jass-classic",
-      label: STRINGS.car.bodyPartNames.JassClassic,
-      model: "/body/na/mirrors/jass-classic.glb",
-      fits: ["na"],
-    },
-    {
-      value: "vitaloni-baby-turbo",
-      label: STRINGS.car.bodyPartNames.VitaloniBabyTurbo,
-      model: "/body/na/mirrors/vitaloni-baby-turbo.glb",
-      fits: ["na"],
-    },
+    ...aftermarketMirrors("na"),
+    ...aftermarketMirrors("nb"),
   ],
 };
 
