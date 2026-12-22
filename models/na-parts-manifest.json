@@ -2171,5 +2171,196 @@
       "Miata_Paint_ClassicRed.006",
       "Miata_Reflector_Chrome"
     ]
+  },
+  {
+    "source": "MirrorM21028",
+    "authored": true,
+    "generator": "build-na-mirrors.py",
+    "slot": "mirrors",
+    "value": "m2-1028",
+    "label": "M2 1028 Inspired",
+    "path": "/body/na/mirrors/m2-1028.glb",
+    "bounds_inches": [
+      [
+        -34.96745300292969,
+        34.96745300292969
+      ],
+      [
+        72.01504516601562,
+        77.49008178710938
+      ],
+      [
+        3.349973678588867,
+        9.050006866455078
+      ]
+    ],
+    "vertices": 4242,
+    "faces": 4236,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_Glass",
+      "Miata_Mirror_GlossBlack",
+      "Miata_Mirror_Screw",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "MirrorRunaboutM2",
+    "authored": true,
+    "generator": "build-na-mirrors.py",
+    "slot": "mirrors",
+    "value": "runabout-m2",
+    "label": "Runabout M2 Inspired",
+    "path": "/body/na/mirrors/runabout-m2.glb",
+    "bounds_inches": [
+      [
+        -34.97349548339844,
+        34.97349548339844
+      ],
+      [
+        72.70000457763672,
+        77.21419525146484
+      ],
+      [
+        3.149465322494507,
+        8.868094444274902
+      ]
+    ],
+    "vertices": 4322,
+    "faces": 4316,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_BlueGlass",
+      "Miata_Mirror_Chrome",
+      "Miata_Mirror_Screw",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "MirrorAPRGT3",
+    "authored": true,
+    "generator": "build-na-mirrors.py",
+    "slot": "mirrors",
+    "value": "apr-gt3",
+    "label": "APR GT3 Inspired",
+    "path": "/body/na/mirrors/apr-gt3.glb",
+    "bounds_inches": [
+      [
+        -38.29771041870117,
+        38.29771041870117
+      ],
+      [
+        72.73289489746094,
+        77.19999694824219
+      ],
+      [
+        3.0997180938720703,
+        9.7681303024292
+      ]
+    ],
+    "vertices": 4682,
+    "faces": 4760,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_BlueGlass",
+      "Miata_Mirror_Carbon",
+      "Miata_Mirror_Screw",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "MirrorCornsV2",
+    "authored": true,
+    "generator": "build-na-mirrors.py",
+    "slot": "mirrors",
+    "value": "corns-v2",
+    "label": "Corn's V2 Inspired",
+    "path": "/body/na/mirrors/corns-v2.glb",
+    "bounds_inches": [
+      [
+        -37.084720611572266,
+        37.084720611572266
+      ],
+      [
+        70.05233001708984,
+        78.30000305175781
+      ],
+      [
+        3.47526478767395,
+        8.408143997192383
+      ]
+    ],
+    "vertices": 4210,
+    "faces": 4232,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_BlueGlass",
+      "Miata_Mirror_Chrome",
+      "Miata_Mirror_Screw",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "MirrorJassClassic",
+    "authored": true,
+    "generator": "build-na-mirrors.py",
+    "slot": "mirrors",
+    "value": "jass-classic",
+    "label": "Jass Classic Inspired",
+    "path": "/body/na/mirrors/jass-classic.glb",
+    "bounds_inches": [
+      [
+        -34.88788604736328,
+        34.88788604736328
+      ],
+      [
+        72.77000427246094,
+        77.51374053955078
+      ],
+      [
+        3.3332409858703613,
+        9.228094100952148
+      ]
+    ],
+    "vertices": 4938,
+    "faces": 4852,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_Glass",
+      "Miata_Mirror_PowderBlack",
+      "Miata_Mirror_Screw",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "MirrorBabyTurbo",
+    "authored": true,
+    "generator": "build-na-mirrors.py",
+    "slot": "mirrors",
+    "value": "vitaloni-baby-turbo",
+    "label": "Vitaloni Baby Turbo Inspired",
+    "path": "/body/na/mirrors/vitaloni-baby-turbo.glb",
+    "bounds_inches": [
+      [
+        -38.00644302368164,
+        38.00644302368164
+      ],
+      [
+        71.72999572753906,
+        76.98212432861328
+      ],
+      [
+        3.2663955688476562,
+        7.7880353927612305
+      ]
+    ],
+    "vertices": 5882,
+    "faces": 5978,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_Glass",
+      "Miata_Mirror_MatteBlack",
+      "Miata_Seal_Rubber"
+    ]
   }
 ]

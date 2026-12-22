@@ -292,6 +292,26 @@ References:
 - [Glass size and hole spacing](https://www.pegasusautoracing.com/productdetails.asp?RecID=1550)
 - [Fitted to an NA8C](https://minkara.carview.co.jp/userid/3313789/car/3031656/10930944/parts.aspx)
 
+## Six more inspired mirrors
+
+`scripts/build-na-mirrors.py` models the M2 1028, Runabout M2, APR GT3 on R Theory bases,
+Car Make Corn's V2, Jass Classic Racing and Vitaloni Baby Turbo mirrors, each in one finish.
+The Baby Turbo's glass and base follow Moss's size sheet and the APR's glass its published
+5.5 inch width. Everything else is read from product photos and photos of the mirrors on NA
+doors. The APR's carbon weave is a 32 pixel tile made by the script. `scripts/mirror_parts.py`
+holds the lofts, finishes and door mount shared with the Vitaloni Californian.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-na-mirrors.py -- build/mirrors
+```
+
+References: [M2 1028](https://rev9autosport.com/rev9-oe-style-1028-mirrors.html),
+[Runabout M2](https://rev9autosport.com/runabout-m2-mirrors.html),
+[APR GT3 on an NA](https://www.topmiata.com/product/rtheory-motorsports-carbon-fiber-mirrors/),
+[Corn's V2](https://miatafied.com/projects/posts/exterior/car-make-corns-retro-mirrors-v2/),
+[Jass](https://www.jassperformance.com/shop/Mazda-mx5/racing-style-side-mirrors),
+[Baby Turbo sizes](https://mossmotors.com/media/instructions/165-350.pdf)
+
 ## Wheel cleanup
 
 The wheels in `public/` are `scripts/split-wheel-parts.py` output with two later passes:
