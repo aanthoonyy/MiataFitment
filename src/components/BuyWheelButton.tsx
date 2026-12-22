@@ -81,7 +81,7 @@ export function BuyPartsButton(props: BuyButtonProps) {
     <Button
       className="aero-gloss aero-gloss-leaf w-full rounded-full font-bold"
       onClick={() => {
-        trackButtonClick();
+        void trackButtonClick();
         const url = buildShopUrl(props);
         window.open(url, "_blank", "noopener,noreferrer");
       }}

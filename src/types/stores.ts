@@ -65,7 +65,6 @@ export interface GarageStore {
   // Actions
   setSaveName: (name: string) => void;
   setSaveDialogOpen: (open: boolean) => void;
-  setMaxSaves: (max: number) => void;
 
   fetchConfigs: (userId: string | null) => Promise<void>;
   saveConfig: (userId: string | null, name: string, payload: SavedConfigPayload) => Promise<void>;

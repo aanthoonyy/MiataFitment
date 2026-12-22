@@ -5,7 +5,7 @@ import { persist } from "zustand/middleware";
 import { DEFAULT_SETTINGS } from "@/types/settings";
 import type { CarModel } from "@/constants/wheelPositions";
 import { DEFAULT_WHEEL_DESIGN } from "@/constants/wheelDesigns";
-import type { FitmentStore } from "@/types/stores";
+import type { FitmentConfig, FitmentStore } from "@/types/stores";
 import type { Settings } from "@/types/settings";
 import { followRideHeight } from "@/utils/camberFollow";
 import { readFitmentConfig } from "@/utils/fitmentConfig";
@@ -44,6 +44,12 @@ function applyMatching(settings: Settings, matchWheels: boolean, matchTires: boo
   if (matchWheels) matched = mirrorToRear(matched, MATCHED_WHEEL_KEYS);
   if (matchTires) matched = mirrorToRear(matched, MATCHED_TIRE_KEYS);
   return matched;
+}
+
+/** Everything a share link or saved build carries, read when it is needed. */
+export function currentFitment(): FitmentConfig {
+  const { model, settings, appearance, wheelDesign } = useFitmentStore.getState();
+  return { model, settings, appearance, wheelDesign };
 }
 
 export const useFitmentStore = create<FitmentStore>()(

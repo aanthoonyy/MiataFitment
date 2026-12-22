@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { SavedConfig } from "@/types/garage";
+import type { SavedConfig } from "@/types/garage";
 import { payloadToPreview } from "@/utils/garagePayload";
 import { STRINGS } from "@/i18n/strings";
 

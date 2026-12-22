@@ -44,7 +44,7 @@ const FitmentSettings = () => {
   // renders the right units without needing a visit to the Account tab.
   const fetchUserSettings = useUserSettingsStore((state) => state.fetchSettings);
   useEffect(() => {
-    if (user?.id) fetchUserSettings(user.id);
+    if (user?.id) void fetchUserSettings(user.id);
   }, [user?.id, fetchUserSettings]);
 
   return (

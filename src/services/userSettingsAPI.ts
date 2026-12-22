@@ -1,26 +1,18 @@
 import { supabase } from "@/lib/supabase";
 
 export type UserSettings = {
-  id: string;
-  userId: string;
   metric: boolean;
 };
 
+const readMetric = (row: { metric: unknown }): boolean => row.metric === true;
+
 export async function getUserSettings(userId: string): Promise<UserSettings | null> {
-  const { data, error } = await supabase
-    .from("user_settings")
-    .select("id,user_id,metric")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const { data, error } = await supabase.from("user_settings").select("metric").eq("user_id", userId).maybeSingle();
 
   if (error) throw error;
   if (!data) return null;
 
-  return {
-    id: data.id,
-    userId: data.user_id,
-    metric: data.metric,
-  };
+  return { metric: readMetric(data) };
 }
 
 export async function saveUserSettings(args: { userId: string; metric: boolean }): Promise<UserSettings> {
@@ -35,14 +27,10 @@ export async function saveUserSettings(args: { userId: string; metric: boolean }
       },
       { onConflict: "user_id" },
     )
-    .select("id,user_id,metric")
+    .select("metric")
     .single();
 
   if (error) throw error;
 
-  return {
-    id: data.id,
-    userId: data.user_id,
-    metric: data.metric,
-  };
+  return { metric: readMetric(data) };
 }

@@ -19,5 +19,4 @@ export type SavedConfig = {
 export type GarageProps = {
   /** Null shows the garage saved in this browser only. */
   userId: string | null;
-  maxSaves?: number;
 };

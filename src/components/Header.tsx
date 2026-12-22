@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Check, Heart, SlidersHorizontal, Share2 } from "lucide-react";
 
 import { useUIStore } from "@/stores";
-import { useFitmentStore } from "@/stores/fitmentStore";
+import { currentFitment } from "@/stores/fitmentStore";
 import { buildShareUrl } from "@/utils/shareableUrl";
 import { STRINGS } from "@/i18n/strings";
 import { cn } from "@/lib/utils";
@@ -17,15 +17,11 @@ const Header = () => {
   const isSettingsOpen = useUIStore((s) => s.isSettingsOpen);
   const toggleSettings = useUIStore((s) => s.toggleSettings);
   const setSupportOpen = useUIStore((s) => s.setSupportOpen);
-  const model = useFitmentStore((s) => s.model);
-  const settings = useFitmentStore((s) => s.settings);
-  const appearance = useFitmentStore((s) => s.appearance);
-  const wheelDesign = useFitmentStore((s) => s.wheelDesign);
   const setNotice = useUIStore((s) => s.setNotice);
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
-    const url = buildShareUrl({ model, settings, appearance, wheelDesign });
+    const url = buildShareUrl(currentFitment());
     try {
       await navigator.clipboard.writeText(url);
     } catch {
@@ -60,7 +56,7 @@ const Header = () => {
         <button
           type="button"
           className={ICON_BUTTON}
-          onClick={handleShare}
+          onClick={() => void handleShare()}
           aria-label={STRINGS.visualizer.copyShareLink}
         >
           {copied ? <Check /> : <Share2 />}

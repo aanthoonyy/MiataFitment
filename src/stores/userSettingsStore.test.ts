@@ -5,7 +5,7 @@ import { useUserSettingsStore } from "./userSettingsStore";
 
 vi.mock("@/services/userSettingsAPI", () => ({ getUserSettings: vi.fn(), saveUserSettings: vi.fn() }));
 
-const row = (metric: boolean): UserSettings => ({ id: "1", userId: "user", metric });
+const row = (metric: boolean): UserSettings => ({ metric });
 
 beforeEach(() => {
   vi.resetAllMocks();

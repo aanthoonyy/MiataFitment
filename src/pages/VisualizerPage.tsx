@@ -12,7 +12,7 @@ import { useUIStore } from "@/stores";
 import { useFitmentStore } from "@/stores/fitmentStore";
 import { useThreeScene } from "@/hooks/useThreeScene";
 import { STRINGS } from "@/i18n/strings";
-import { replaceBuild } from "@/utils/replaceBuild";
+import { replaceBuild } from "@/stores/replaceBuild";
 import { parseShareParams } from "@/utils/shareableUrl";
 
 const VisualizerPage = () => {

@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createGarageConfig, listGarageConfigs, deleteGarageConfig, updateGarageConfig } from "@/services/garageAPI";
 import { createLocalConfig, deleteLocalConfig, listLocalConfigs, updateLocalConfig } from "@/services/localGarage";
-import { STRINGS } from "@/i18n/strings";
+import { STRINGS, t } from "@/i18n/strings";
 import type { GarageStore } from "@/types/stores";
 import { useUIStore } from "./uiStore";
 
@@ -9,8 +9,8 @@ import { useUIStore } from "./uiStore";
 // not saved as a config.
 export const MIN_CONFIG_NAME_LENGTH = 2;
 
-// Free tier allowance, overridable per mount.
-export const DEFAULT_MAX_SAVES = 5;
+// Free tier allowance.
+const DEFAULT_MAX_SAVES = 5;
 
 // Selectors rather than derived values in the component, so a change to an
 // unrelated part of the store does not re-render every consumer.
@@ -25,9 +25,9 @@ export const selectSaveHelperText = (state: GarageStore) => {
   const nameTaken = selectNameTaken(state);
   const isAtLimit = selectIsAtLimit(state);
 
-  if (nameTaken) return "A config with this name already exists — overwrite it?";
-  if (isAtLimit) return `You've hit the ${state.maxSaves}-save limit. Delete one to save a new config.`;
-  return "Tip: include wheel/tire/alignment in the name.";
+  if (nameTaken) return STRINGS.garage.nameTaken;
+  if (isAtLimit) return t(STRINGS.garage.limitReached, { maxSaves: state.maxSaves });
+  return STRINGS.garage.nameTip;
 };
 
 function reportFailure(message: string, cause: unknown) {
@@ -51,7 +51,6 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
 
   setSaveName: (name) => set({ saveName: name }),
   setSaveDialogOpen: (open) => set({ saveDialogOpen: open }),
-  setMaxSaves: (max) => set({ maxSaves: max }),
 
   fetchConfigs: async (userId) => {
     const load = ++latestLoad;

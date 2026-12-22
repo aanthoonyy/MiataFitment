@@ -3,7 +3,7 @@ import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { STRINGS } from "@/i18n/strings";
 import { useFitmentStore } from "@/stores";
-import { replaceBuild } from "@/utils/replaceBuild";
+import { replaceBuild } from "@/stores/replaceBuild";
 
 const ResetFitmentButton = () => {
   const resetSettings = useFitmentStore((state) => state.resetSettings);

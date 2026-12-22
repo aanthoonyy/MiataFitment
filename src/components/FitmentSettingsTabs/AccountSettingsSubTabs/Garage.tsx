@@ -8,23 +8,18 @@ import {
   selectNameTaken,
   selectSaveHelperText,
   MIN_CONFIG_NAME_LENGTH,
-  DEFAULT_MAX_SAVES,
 } from "@/stores/garageStore";
-import { useFitmentStore } from "@/stores/fitmentStore";
+import { currentFitment, useFitmentStore } from "@/stores/fitmentStore";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { STRINGS, t } from "@/i18n/strings";
 import { ConfigList } from "./GarageConfigList";
 import { EmptyState } from "./GarageEmptyState";
 import { SaveConfigRow } from "./GarageSaveConfigRow";
 import { readFitmentConfig } from "@/utils/fitmentConfig";
-import { replaceBuild } from "@/utils/replaceBuild";
+import { replaceBuild } from "@/stores/replaceBuild";
 
-export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_SAVES }) => {
+export const Garage: React.FC<GarageProps> = ({ userId }) => {
   const loadConfig = useFitmentStore((s) => s.loadConfig);
-  const model = useFitmentStore((s) => s.model);
-  const settings = useFitmentStore((s) => s.settings);
-  const appearance = useFitmentStore((s) => s.appearance);
-  const wheelDesign = useFitmentStore((s) => s.wheelDesign);
 
   const configs = useGarageStore((s) => s.configs);
   const saving = useGarageStore((s) => s.saving);
@@ -32,7 +27,7 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
   const saveOpen = useGarageStore((s) => s.saveDialogOpen);
   const setSaveName = useGarageStore((s) => s.setSaveName);
   const setSaveOpen = useGarageStore((s) => s.setSaveDialogOpen);
-  const setMaxSaves = useGarageStore((s) => s.setMaxSaves);
+  const maxSaves = useGarageStore((s) => s.maxSaves);
   const fetchConfigs = useGarageStore((s) => s.fetchConfigs);
   const saveConfig = useGarageStore((s) => s.saveConfig);
   const overwriteConfig = useGarageStore((s) => s.overwriteConfig);
@@ -44,15 +39,11 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
   const saveHelperText = useGarageStore(selectSaveHelperText);
 
   React.useEffect(() => {
-    setMaxSaves(maxSaves);
-  }, [maxSaves, setMaxSaves]);
-
-  React.useEffect(() => {
-    fetchConfigs(userId);
+    void fetchConfigs(userId);
   }, [userId, fetchConfigs]);
 
   const handleSave = async () => {
-    await saveConfig(userId, saveName, { model, settings, appearance, wheelDesign });
+    await saveConfig(userId, saveName, currentFitment());
   };
 
   const handleLoad = (id: string) => {
@@ -62,10 +53,6 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
     replaceBuild(t(STRINGS.notices.loadedBuild, { name: row.name }), () => loadConfig(readFitmentConfig(row.payload)));
   };
 
-  const handleDelete = async (id: string) => {
-    await deleteConfig(id);
-  };
-
   const handleOverwriteByName = async () => {
     const name = saveName.trim();
     if (!name || name.length < MIN_CONFIG_NAME_LENGTH) return;
@@ -73,7 +60,7 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
     const existing = configs.find((c) => c.name.toLowerCase() === name.toLowerCase());
     if (!existing) return;
 
-    await overwriteConfig(existing.id, { model, settings, appearance, wheelDesign });
+    await overwriteConfig(existing.id, currentFitment());
   };
 
   return (
@@ -96,8 +83,8 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
         isAtLimit={isAtLimit}
         saveOpen={saveOpen}
         setSaveOpen={setSaveOpen}
-        onSave={handleSave}
-        onOverwrite={handleOverwriteByName}
+        onSave={() => void handleSave()}
+        onOverwrite={() => void handleOverwriteByName()}
       />
 
       <Separator className="my-4" />
@@ -105,7 +92,7 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
       {configs.length === 0 ? (
         <EmptyState />
       ) : (
-        <ConfigList configs={configs} onLoad={handleLoad} onDelete={handleDelete} />
+        <ConfigList configs={configs} onLoad={handleLoad} onDelete={(id) => void deleteConfig(id)} />
       )}
     </SettingsCard>
   );
