@@ -1,6 +1,10 @@
 import { SettingsCard } from "@/components/ui/settings-card";
 import { useFitmentStore } from "@/stores";
 import { BuyPartsButton } from "@/components/BuyWheelButton";
+import {
+  TIRE_WIDTH_RANGE_MM,
+  TIRE_ASPECT_RANGE_PERCENT,
+} from "@/constants/settingRanges";
 import AxleNumberFields, { type AxleFieldSpec } from "./AxleNumberFields";
 import MatchFrontToggle from "./MatchFrontToggle";
 import { STRINGS } from "@/i18n/strings";
@@ -10,12 +14,14 @@ const TIRE_FIELDS: readonly AxleFieldSpec[] = [
     id: "tire-width",
     label: STRINGS.tires.width,
     unit: STRINGS.units.millimetres,
+    range: TIRE_WIDTH_RANGE_MM,
     keys: { front: "frontTireWidthMm", rear: "rearTireWidthMm" },
   },
   {
     id: "tire-sidewall",
     label: STRINGS.tires.sidewall,
     unit: STRINGS.units.percent,
+    range: TIRE_ASPECT_RANGE_PERCENT,
     keys: { front: "frontTireAspectRatio", rear: "rearTireAspectRatio" },
   },
 ];

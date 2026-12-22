@@ -25,6 +25,13 @@ export const STRINGS = {
     openSettings: "Open settings",
   },
 
+  numberField: {
+    increase: "Increase {label}",
+    decrease: "Decrease {label}",
+    flipSign: "Switch {label} between plus and minus",
+    limits: "Goes from {min} to {max}",
+  },
+
   settings: {
     title: "Settings",
     tabs: {

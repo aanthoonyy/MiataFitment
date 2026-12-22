@@ -1,5 +1,6 @@
 import { Field } from "@/components/ui/field";
 import { NumberField } from "@/components/ui/number-field";
+import type { SettingRange } from "@/constants/settingRanges";
 import { useSetting } from "@/hooks/useSetting";
 import type { Axle } from "@/constants/wheelPositions";
 import type { Settings } from "@/types/settings";
@@ -11,6 +12,7 @@ export interface AxleFieldSpec {
   id: string;
   label: string;
   unit: string;
+  range: SettingRange;
   keys: Record<Axle, keyof Settings>;
 }
 
@@ -36,7 +38,9 @@ const AxleNumberField = ({
     <Field id={inputId} label={field.label} unit={field.unit}>
       <NumberField
         id={inputId}
+        label={field.label}
         value={value}
+        range={field.range}
         onChange={setValue}
         disabled={disabled}
       />
