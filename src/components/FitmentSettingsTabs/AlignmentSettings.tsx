@@ -3,6 +3,7 @@ import { useFitmentStore, useUIStore } from "@/stores";
 import { BuyPartsButton } from "@/components/BuyWheelButton";
 import { STRINGS } from "@/i18n/strings";
 import SuspensionSettings from "./SuspensionSettings";
+import ResetFitmentButton from "./ResetFitmentButton";
 import SpringRateSettings from "./SpringRateSettings";
 
 // The ND's suspension is not modelled well enough to bounce yet.
@@ -29,6 +30,7 @@ const AlignmentSettings = () => {
       </Button>
 
       <BuyPartsButton type="suspension" />
+      <ResetFitmentButton />
     </>
   );
 };

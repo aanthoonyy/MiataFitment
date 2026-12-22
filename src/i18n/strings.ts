@@ -36,11 +36,13 @@ export const STRINGS = {
     undo: "Undo",
     openedSharedBuild: "Opened a shared build",
     loadedBuild: "Loaded {name}",
+    fitmentReset: "Fitment reset to stock",
     copyFailed: "Couldn’t copy the link. Your browser blocked it.",
   },
 
   settings: {
     title: "Settings",
+    resetFitment: "Reset fitment to stock",
     tabs: {
       alignment: "Alignment",
       wheels: "Wheels",

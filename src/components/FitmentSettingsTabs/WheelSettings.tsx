@@ -9,6 +9,7 @@ import {
 } from "@/constants/settingRanges";
 import AxleNumberFields, { type AxleFieldSpec } from "./AxleNumberFields";
 import MatchFrontToggle from "./MatchFrontToggle";
+import ResetFitmentButton from "./ResetFitmentButton";
 import WheelFinishSettings from "./WheelFinishSettings";
 import { STRINGS } from "@/i18n/strings";
 
@@ -83,6 +84,7 @@ const WheelSettings = () => {
       </div>
 
       <BuyPartsButton type="wheel" wheel={{ width, offset, diameter }} />
+      <ResetFitmentButton />
     </>
   );
 };

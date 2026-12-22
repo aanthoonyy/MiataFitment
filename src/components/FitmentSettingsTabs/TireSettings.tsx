@@ -7,6 +7,7 @@ import {
 } from "@/constants/settingRanges";
 import AxleNumberFields, { type AxleFieldSpec } from "./AxleNumberFields";
 import MatchFrontToggle from "./MatchFrontToggle";
+import ResetFitmentButton from "./ResetFitmentButton";
 import { STRINGS } from "@/i18n/strings";
 
 const TIRE_FIELDS: readonly AxleFieldSpec[] = [
@@ -81,6 +82,7 @@ const TireSettings = () => {
           rearDiameter,
         }}
       />
+      <ResetFitmentButton />
     </>
   );
 };
