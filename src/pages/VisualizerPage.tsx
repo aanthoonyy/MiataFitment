@@ -2,7 +2,7 @@ import { BodyLoadNotice } from "@/components/BodyLoadNotice";
 import { Notice } from "@/components/Notice";
 import { RakeReadout } from "@/components/RakeReadout";
 import { SupportDialog } from "@/components/SupportDialog";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import Header from "@/components/Header";
@@ -10,18 +10,27 @@ import FitmentSettings from "@/components/FitmentSettings";
 import { useUIStore } from "@/stores";
 import { useFitmentStore } from "@/stores/fitmentStore";
 import { useThreeScene } from "@/hooks/useThreeScene";
+import { STRINGS } from "@/i18n/strings";
+import { replaceBuild } from "@/utils/replaceBuild";
 import { parseShareParams } from "@/utils/shareableUrl";
 
 const VisualizerPage = () => {
   const isSettingsOpen = useUIStore((s) => s.isSettingsOpen);
   const loadConfig = useFitmentStore((s) => s.loadConfig);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
+  const hasOpenedLink = useRef(false);
+
+  // Opens a shared link once, then drops it from the address bar so a reload
+  // keeps whatever has been changed since.
   useEffect(() => {
-    if (searchParams.size === 0) return;
+    if (hasOpenedLink.current) return;
     const config = parseShareParams(searchParams);
-    if (config) loadConfig(config);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!config) return;
+    hasOpenedLink.current = true;
+    replaceBuild(STRINGS.notices.openedSharedBuild, () => loadConfig(config));
+    setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams, loadConfig]);
 
   useThreeScene();
 
