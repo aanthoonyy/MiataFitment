@@ -119,6 +119,13 @@ measured, and the centre cap carries no Mazda logo. It writes `models/wheels/Dai
 and `public/Daisy.glb`; run `scripts/render-wheel-thumbnails.py -- Daisy` afterwards to
 refresh the picker's picture.
 
+## D'Cuatro front bumper and TBO front lip
+
+`scripts/build-dcuatro.py` models the D'Cuatro (Daytona, Japan) front bumper with its
+large round lamps. `scripts/build-tbo-lip.py` models TBO's lip on a copy of the stock
+bumper, dropping the few stock faces it hides. No side view of either was found, so
+their profiles are estimates.
+
 ## Wheel cleanup
 
 The wheels in `public/` are `scripts/split-wheel-parts.py` output with two later passes:

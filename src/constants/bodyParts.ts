@@ -42,6 +42,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "lip-3", label: STRINGS.car.bodyPartNames.FrontBarLip3, model: "/body/na/bumper-front/lip-3.glb", fits: ["na"] },
     { value: "pitcrew", label: STRINGS.car.bodyPartNames.FrontBarPitcrew, model: "/body/na/bumper-front/pitcrew.glb", fits: ["na"] },
     { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/bumper-front/wings-west.glb", fits: ["na"] },
+    { value: "tbo-lip", label: STRINGS.car.bodyPartNames.TBOLip, model: "/body/na/bumper-front/tbo-lip.glb", fits: ["na"] },
   ],
   bumperRear: [
     naStockPart("bumper-rear"), stockPart(WHOLE_SHELL),

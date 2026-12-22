@@ -142,6 +142,7 @@ export const STRINGS = {
     },
     bodyPartNames: {
       WingsWest: "Wings West W-Type Inspired",
+      TBOLip: "TBO Front Lip Inspired",
       "stock": "Stock",
       "FrontBarAK": "AK Style",
       "FrontBarBN": "BN Style",
