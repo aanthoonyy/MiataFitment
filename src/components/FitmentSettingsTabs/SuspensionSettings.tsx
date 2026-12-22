@@ -51,6 +51,8 @@ const AlignmentSlider = ({
   <Field id={id} label={label} valueText={valueText} className="space-y-2">
     <Slider
       id={id}
+      aria-label={label}
+      aria-valuetext={valueText}
       value={[value]}
       min={range.min}
       max={range.max}

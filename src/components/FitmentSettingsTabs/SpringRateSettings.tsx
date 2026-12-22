@@ -52,6 +52,8 @@ const SpringRateSettings = () => {
 
           {/* Discrete 4-step slider: value is 0..3 */}
           <Slider
+            aria-label={STRINGS.car.springRate}
+            aria-valuetext={SPRING_PRESETS[presetIndex].label}
             value={[presetIndex]}
             min={0}
             max={SPRING_PRESETS.length - 1}
