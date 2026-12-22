@@ -148,6 +148,19 @@ measured, and the centre cap carries no Mazda logo. It writes `models/wheels/Dai
 and `public/Daisy.glb`; run `scripts/render-wheel-thumbnails.py -- Daisy` afterwards to
 refresh the picker's picture.
 
+## Mazdaspeed A-Spec Type II and US Racing Sports kits
+
+`scripts/build-mazdaspeed.py` models the period Aero Kit Type II front spoiler, side
+skirts and high wing; it had no rear bumper. `scripts/build-us-racing-sports.py` models
+that maker's Front Bumper Type 4, rear bumper, side steps and ducktail trunk. The
+ducktail is an overlay on the stock lid and covers its brake light.
+
+Both are read from photos rather than measured. Depths and undersides are estimates.
+The two skirts share an outline because the real ones do. The US Racing Sports step with a
+long scoop, seen in some photos, is the NB part.
+Run either as `blender -b --python scripts/<script> -- <output folder>`; runs into the
+same folder build on each other, then copy the result over the repository.
+
 ## D'Cuatro front bumper and TBO front lip
 
 `scripts/build-dcuatro.py` models the D'Cuatro (Daytona, Japan) front bumper with its
