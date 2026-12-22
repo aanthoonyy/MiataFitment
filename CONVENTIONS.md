@@ -360,6 +360,10 @@ tests. It runs before each push and on every pull request. What it can't judge i
 
 ## §20 — Types tell the truth
 
+- Types and interfaces live in `src/types`, one file per topic, with nothing else in the file.
+  Component props go in `src/types/props`. A type built from a list (`typeof CAR_MODELS`) lives
+  there too; the list stays in `constants`.
+- A one-off argument shape such as `{ x: number; y: number }` can stay inline.
 - No `any`, no `!`. If a value cannot be missing, write it so the compiler can see that.
 - `as` belongs in a reader (§21) that has just checked the value. Anywhere else it hides a bug.
 - A `switch` over a union lists every member, with no `default` to swallow a new one.

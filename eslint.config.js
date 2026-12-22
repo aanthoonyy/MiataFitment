@@ -10,8 +10,20 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 
 // CONVENTIONS.md says why; this file is the part a tool can check.
 
+const TYPES_LIVE_IN_TYPES = {
+  selector: ":matches(TSInterfaceDeclaration, TSTypeAliasDeclaration)",
+  message: "§20: types and interfaces live in src/types, by topic; component props in src/types/props.",
+};
+
+const ONLY_TYPES = {
+  selector:
+    ":matches(Program > :not(ImportDeclaration, ExportNamedDeclaration, TSInterfaceDeclaration, TSTypeAliasDeclaration), ExportNamedDeclaration > :matches(VariableDeclaration, FunctionDeclaration, ClassDeclaration, TSEnumDeclaration))",
+  message: "§20: files in src/types hold types and interfaces only.",
+};
+
 // CONVENTIONS.md rules that no off-the-shelf rule covers. The numbers are its sections.
 export const HOUSE_RULES = [
+  TYPES_LIVE_IN_TYPES,
   {
     selector: "Literal[raw=/^25[.]4$/]",
     message: "§5: conversions live in utils/unitConversions.",
@@ -59,6 +71,11 @@ export const HOUSE_RULES = [
 
 // Only for components: useThreeScene really does need every setting.
 const COMPONENT_RULES = [
+  {
+    selector:
+      "FunctionDeclaration[id.name=/^[A-Z]/] > ObjectPattern > TSTypeAnnotation > TSTypeLiteral[members.length>=2]",
+    message: "§20: name these props and put them in src/types/props.",
+  },
   {
     selector:
       "CallExpression[callee.name='useFitmentStore'] > ArrowFunctionExpression > MemberExpression[object.type='Identifier'][property.name='settings']",
@@ -176,7 +193,13 @@ export default [
   },
 
   // The one place conversions are written out, and the one place front/rear is split.
-  { files: ["src/utils/unitConversions.ts", "src/utils/axleSettings.ts"], rules: { "no-restricted-syntax": "off" } },
+  {
+    files: ["src/utils/unitConversions.ts", "src/utils/axleSettings.ts"],
+    rules: { "no-restricted-syntax": ["error", TYPES_LIVE_IN_TYPES] },
+  },
+  { files: ["src/types/**"], rules: { "no-restricted-syntax": ["error", ONLY_TYPES] } },
+  // Vite reads its environment types from this file.
+  { files: ["src/vite-env.d.ts"], rules: { "no-restricted-syntax": "off" } },
   // shadcn files are vendored: keep the bug rules, drop the style ones.
   {
     files: ["src/components/ui/**"],
