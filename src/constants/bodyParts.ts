@@ -149,6 +149,18 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/na/bumper-front/tbo-lip.glb",
       fits: ["na"],
     },
+    {
+      value: "nue-lip",
+      label: STRINGS.car.bodyPartNames.NUELip,
+      model: "/body/na/bumper-front/nue-lip.glb",
+      fits: ["na"],
+    },
+    {
+      value: "trap-lip",
+      label: STRINGS.car.bodyPartNames.TRAPLip,
+      model: "/body/na/bumper-front/trap-lip.glb",
+      fits: ["na"],
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -410,6 +422,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "rs-active-3",
     "dcuatro",
     "tbo-lip",
+    "nue-lip",
+    "trap-lip",
   ],
   bumperRear: [
     "bn",

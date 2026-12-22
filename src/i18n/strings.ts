@@ -185,6 +185,8 @@ export const STRINGS = {
       RSActive3: "RS Active Type III Inspired",
       DCuatro: "D'Cuatro Inspired",
       TBOLip: "TBO Front Lip Inspired",
+      NUELip: "NUE Front Lip Inspired",
+      TRAPLip: "TRAP Front Lip Inspired",
       VitaloniCalifornia: "Vitaloni Californian Inspired",
       VitaloniCaliforniaBlack: "Vitaloni Californian Black Inspired",
       VitaloniCaliforniaChrome: "Vitaloni Californian Chrome Inspired",
