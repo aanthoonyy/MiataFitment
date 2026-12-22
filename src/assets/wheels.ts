@@ -1,11 +1,11 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { Settings } from "@/types/settings";
+import type { Settings } from "@/types/settings";
 import { isLeft as isLeftCorner, type CarModel, type WheelPosition } from "@/constants/wheelPositions";
 import type { WheelDesign } from "@/constants/wheelDesigns";
 import { isThreePiece, wheelModelPath } from "@/constants/wheelDesigns";
 import { calculateWheelPosition } from "./common/wheelPositionCalculator";
-import { axleSettings } from "./common/axleSettings";
+import { axleSettings } from "@/utils/axleSettings";
 import { inchesToFeet, mmToFeet } from "@/utils/unitConversions";
 import type { ShellEdges, WheelFace, WheelModel, WheelPart } from "@/types/wheels";
 import { borrowGeometry, borrowMaterial, disposeObject } from "./common/disposeObject";
@@ -94,7 +94,7 @@ function normalizeWheelModel(scene: THREE.Object3D, path: string, threePiece: bo
   const box = new THREE.Box3();
   for (const part of parts) {
     part.geometry.computeBoundingBox();
-    box.union(part.geometry.boundingBox!);
+    if (part.geometry.boundingBox) box.union(part.geometry.boundingBox);
   }
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
@@ -139,7 +139,8 @@ function normalizeWheelModel(scene: THREE.Object3D, path: string, threePiece: bo
     console.warn("Wheel model has no material near its axle, so it may face inboard", path);
   }
   hub.sort((a, b) => a - b);
-  if (hub.length && hub[hub.length >> 1] <= -width / 2) {
+  const medianHub = hub[hub.length >> 1];
+  if (medianHub !== undefined && medianHub <= -width / 2) {
     const flip = new THREE.Matrix4()
       .multiply(new THREE.Matrix4().makeTranslation(0, -width, 0))
       .multiply(new THREE.Matrix4().makeRotationX(Math.PI));
@@ -206,21 +207,12 @@ function measureFace(parts: WheelPart[]): WheelFace {
 function loadWheelModel(design: WheelDesign, path: string): Promise<WheelModel> {
   let promise = wheelModelPromises.get(design);
   if (!promise) {
-    promise = new Promise((resolve, reject) => {
-      new GLTFLoader().load(
-        path,
-        (gltf) => {
-          try {
-            resolve(normalizeWheelModel(gltf.scene, path, isThreePiece(design)));
-          } catch (error) {
-            reject(error);
-          } finally {
-            disposeObject(gltf.scene);
-          }
-        },
-        undefined,
-        (error) => reject(error),
-      );
+    promise = new GLTFLoader().loadAsync(path).then((gltf) => {
+      try {
+        return normalizeWheelModel(gltf.scene, path, isThreePiece(design));
+      } finally {
+        disposeObject(gltf.scene);
+      }
     });
     wheelModelPromises.set(design, promise);
     void promise.catch(() => {
@@ -260,7 +252,7 @@ function shellKnots({ width, face }: WheelModel, radiusFt: number, widthFt: numb
   // A face drawn over the lip's edge leaves no lip between them, so a knot is only
   // kept while both depths still climb; otherwise the shell would fold back.
   const addKnot = (drawn: number, fitted: number) => {
-    const [lastDrawn, lastFitted] = knots[knots.length - 1];
+    const [lastDrawn, lastFitted] = knots[knots.length - 1] ?? [0, 0];
     const climbs = drawn > lastDrawn && fitted > lastFitted;
     if (climbs && drawn < inboardEdge[0] && fitted < inboardEdge[1]) knots.push([drawn, fitted]);
   };
@@ -301,9 +293,12 @@ function flangeRings({ edges }: WheelModel, radiusFt: number, halfWidthFt: numbe
 
 function alongKnots(knots: [number, number][], depth: number): number {
   let i = 1;
-  while (i < knots.length - 1 && depth > knots[i][0]) i++;
-  const [fromStart, toStart] = knots[i - 1];
-  const [fromEnd, toEnd] = knots[i];
+  while (i < knots.length - 1 && depth > (knots[i]?.[0] ?? Infinity)) i++;
+  const start = knots[i - 1];
+  const end = knots[i];
+  if (!start || !end) return depth;
+  const [fromStart, toStart] = start;
+  const [fromEnd, toEnd] = end;
   if (fromEnd === fromStart) return toEnd;
   return toStart + ((depth - fromStart) / (fromEnd - fromStart)) * (toEnd - toStart);
 }
@@ -392,13 +387,12 @@ function placeholderMaterials() {
 }
 
 export function makeWheels(
-  wheelWidthIn: number,
-  wheelDiameterIn: number,
   position: WheelPosition,
   settings: Settings,
-  model: CarModel = "na",
-  design: WheelDesign = "default",
+  model: CarModel,
+  design: WheelDesign,
 ): WheelBuild {
+  const { wheelWidthIn, wheelDiameterIn, wheelOffsetMm } = axleSettings(position, settings);
   const plateRadiusFt = inchesToFeet(PLATE_RADIUS_IN);
   const wheelGeometry = new THREE.CylinderGeometry(
     plateRadiusFt,
@@ -440,7 +434,6 @@ export function makeWheels(
   const modelPath = wheelModelPath(design);
   if (modelPath) {
     const isLeft = isLeftCorner(position);
-    const { wheelOffsetMm } = axleSettings(position, settings);
 
     // The model arrives after this returns; the caller has already placed
     // the wheel by then, so it just pops in a frame later.

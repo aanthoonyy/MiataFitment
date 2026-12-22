@@ -123,12 +123,15 @@ export const useThreeScene = () => {
       const editingTab = part === "wheels" ? "wheels" : "car";
       const leftCustomisation = !state.isSettingsOpen || state.activeTab !== editingTab;
       // Clearing re-enters this listener, which glides back straight away.
-      if (leftCustomisation && state.focusedPart) return state.setFocusedPart(null);
+      if (leftCustomisation && state.focusedPart) {
+        state.setFocusedPart(null);
+        return;
+      }
       if (state.focusedPart === previous.focusedPart) return;
 
       window.clearTimeout(returnTimer);
       if (state.focusedPart) flight.focus(PART_SHOTS[state.focusedPart], scene, partAnchor(state.focusedPart));
-      else returnTimer = window.setTimeout(flight.release, leftCustomisation ? 0 : RETURN_DELAY_MS);
+      else returnTimer = window.setTimeout(() => flight.release(), leftCustomisation ? 0 : RETURN_DELAY_MS);
     });
     replaceFitment();
 

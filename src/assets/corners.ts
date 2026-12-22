@@ -1,8 +1,7 @@
-import * as THREE from "three";
+import type * as THREE from "three";
 
 import { makeWheels } from "./wheels";
 import { makeTires } from "./tire";
-import { axleSettings } from "./common/axleSettings";
 import { calculateWheelPosition } from "./common/wheelPositionCalculator";
 import { CORNERS, type CarModel } from "@/constants/wheelPositions";
 import type { WheelDesign } from "@/constants/wheelDesigns";
@@ -40,10 +39,7 @@ const SHAPE_KEYS: readonly (keyof Settings)[] = [
 export const sameCornerShapes = (a: Settings, b: Settings) => SHAPE_KEYS.every((key) => a[key] === b[key]);
 
 export function buildCorners(settings: Settings, model: CarModel, design: WheelDesign): Corners {
-  const wheelBuilds = CORNERS.map((corner) => {
-    const { wheelWidthIn, wheelDiameterIn } = axleSettings(corner, settings);
-    return makeWheels(wheelWidthIn, wheelDiameterIn, corner, settings, model, design);
-  });
+  const wheelBuilds = CORNERS.map((corner) => makeWheels(corner, settings, model, design));
   return {
     wheels: wheelBuilds.map(({ wheel }) => wheel),
     tires: CORNERS.map((corner) => makeTires(corner, settings, model)),

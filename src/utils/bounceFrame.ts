@@ -1,4 +1,4 @@
-import { axleSettings } from "@/assets/common/axleSettings";
+import { axleSettings } from "@/utils/axleSettings";
 import { camberFromHubToFender, hubToFenderAtRest } from "./suspensionGeometry";
 import { wheelRotation, type WheelRotation } from "./wheelRotation";
 import { axleOf, type CarModel, type WheelPosition } from "@/constants/wheelPositions";

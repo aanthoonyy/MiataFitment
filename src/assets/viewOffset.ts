@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import type * as THREE from "three";
 
 // Matches Tailwind's `sm` breakpoint, below which the settings panel is a bottom sheet.
 const SHEET_MAX_WIDTH_PX = 640;

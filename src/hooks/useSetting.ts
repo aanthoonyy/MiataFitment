@@ -13,7 +13,7 @@ export function useSetting<K extends keyof Settings>(key: K): [Settings[K], (val
   const value = useFitmentStore((state) => state.settings[key]);
 
   const setValue = useCallback(
-    (next: Settings[K]) => useFitmentStore.getState().updateSettings({ [key]: next } as Pick<Settings, K>),
+    (next: Settings[K]) => useFitmentStore.getState().updateSettings({ [key]: next }),
     [key],
   );
 

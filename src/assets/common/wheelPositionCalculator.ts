@@ -1,4 +1,4 @@
-import { Settings } from "@/types/settings";
+import type { Settings } from "@/types/settings";
 import {
   cornerAnchor,
   isFront,
@@ -6,7 +6,7 @@ import {
   type CarModel,
   type WheelPosition,
 } from "@/constants/wheelPositions";
-import { axleSettings } from "./axleSettings";
+import { axleSettings } from "@/utils/axleSettings";
 import { clampCamber, casterShiftForwardFt } from "@/utils/suspensionGeometry";
 import { wheelRotation } from "@/utils/wheelRotation";
 import { mmToFeet } from "@/utils/unitConversions";

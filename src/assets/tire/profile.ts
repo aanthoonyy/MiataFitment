@@ -23,8 +23,7 @@ const MAX_FLANGE_COVER = 0.5;
 function arcPoints(
   centre: THREE.Vector2,
   radius: number,
-  fromAngle: number,
-  toAngle: number,
+  [fromAngle, toAngle]: readonly [number, number],
   segments: number,
 ): THREE.Vector2[] {
   const points: THREE.Vector2[] = [];
@@ -64,11 +63,10 @@ function halfProfile(chain: TreadChain, rimRadius: number): THREE.Vector2[] {
   const shoulder = arcPoints(
     chain.shoulderCentre,
     chain.shoulderRadius,
-    Math.PI / 2 - chain.joinAngle,
-    chain.crownAngle,
+    [Math.PI / 2 - chain.joinAngle, chain.crownAngle],
     SHOULDER_SEGMENTS,
   );
-  const crown = arcPoints(chain.crownCentre, chain.crownRadius, chain.crownAngle, 0, CROWN_SEGMENTS);
+  const crown = arcPoints(chain.crownCentre, chain.crownRadius, [chain.crownAngle, 0], CROWN_SEGMENTS);
   return [...sidewall, ...shoulder.slice(1), ...crown.slice(1)];
 }
 
@@ -77,8 +75,8 @@ function halfProfile(chain: TreadChain, rimRadius: number): THREE.Vector2[] {
 export function tireProfile(chain: TreadChain, rimRadius: number): THREE.Vector2[] {
   const half = halfProfile(chain, rimRadius);
   const points = half.slice();
-  for (let i = half.length - 2; i >= 0; i--) {
-    points.push(new THREE.Vector2(half[i].x, -half[i].y));
+  for (const point of half.slice(0, -1).reverse()) {
+    points.push(new THREE.Vector2(point.x, -point.y));
   }
   for (const point of points) point.divideScalar(INCHES_PER_FOOT);
   return points;

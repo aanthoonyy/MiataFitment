@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
+import { degreesToRadians } from "@/utils/unitConversions";
+
 // A longer lens than the old 75° flattens the wide-angle bulge on the nose.
 const FIELD_OF_VIEW_DEG = 38;
 // Front three-quarter, just above headlight height: angle off the car's side
@@ -43,8 +45,8 @@ export function makeCamera(renderer: THREE.WebGLRenderer) {
 function keepOrbitOnTheCar(controls: OrbitControls, startDistance: number) {
   controls.enableDamping = true;
   controls.dampingFactor = ORBIT_DAMPING;
-  controls.minPolarAngle = THREE.MathUtils.degToRad(90 - HIGHEST_VIEW_DEG);
-  controls.maxPolarAngle = THREE.MathUtils.degToRad(90 - LOWEST_VIEW_DEG);
+  controls.minPolarAngle = degreesToRadians(90 - HIGHEST_VIEW_DEG);
+  controls.maxPolarAngle = degreesToRadians(90 - LOWEST_VIEW_DEG);
   controls.minDistance = MIN_DISTANCE_FT;
   controls.maxDistance = startDistance * MAX_DISTANCE_FACTOR;
 }
@@ -56,7 +58,7 @@ export function narrowScreenScale(aspect: number) {
 
 /** How far back the camera sits so the frame fits whichever screen edge is tighter. */
 function framingDistance(aspect: number) {
-  const halfVertical = THREE.MathUtils.degToRad(FIELD_OF_VIEW_DEG) / 2;
+  const halfVertical = degreesToRadians(FIELD_OF_VIEW_DEG) / 2;
   const fitHeight = FRAME_HEIGHT_FT / 2 / Math.tan(halfVertical);
   const fitWidth = FRAME_WIDTH_FT / 2 / (Math.tan(halfVertical) * aspect);
   return Math.max(fitHeight, fitWidth);
@@ -64,8 +66,8 @@ function framingDistance(aspect: number) {
 
 /** Camera position relative to what it looks at: out the side, swung toward the nose (−x), raised. */
 export function orbitOffset(azimuthDeg: number, elevationDeg: number, distance: number) {
-  const azimuth = THREE.MathUtils.degToRad(azimuthDeg);
-  const elevation = THREE.MathUtils.degToRad(elevationDeg);
+  const azimuth = degreesToRadians(azimuthDeg);
+  const elevation = degreesToRadians(elevationDeg);
   return new THREE.Vector3(
     -Math.sin(azimuth) * Math.cos(elevation),
     Math.sin(elevation),

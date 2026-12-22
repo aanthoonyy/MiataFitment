@@ -1,5 +1,7 @@
 import * as THREE from "three";
 
+import { degreesToRadians } from "@/utils/unitConversions";
+
 // Soap bubbles drifting in a ring well behind the car. They live in the scene
 // rather than over it, so orbiting the camera swings them past with real
 // parallax. Each bubble wanders around its own home point; the drift runs in the
@@ -28,7 +30,7 @@ export interface Bubbles {
 }
 
 export function createBubbles(scene: THREE.Scene): Bubbles {
-  const material = makeBubbleMaterial();
+  const { material, time, pixelsPerFoot } = makeBubbleMaterial();
   const points = new THREE.Points(makeBubbleGeometry(), material);
   // Drawn after the car and grid so their edges blend over both.
   points.renderOrder = 1;
@@ -38,11 +40,11 @@ export function createBubbles(scene: THREE.Scene): Bubbles {
 
   return {
     step(elapsedSeconds) {
-      if (!still) material.uniforms.time.value += elapsedSeconds;
+      if (!still) time.value += elapsedSeconds;
     },
     resize(drawingBufferHeight, camera) {
-      const halfFov = THREE.MathUtils.degToRad(camera.fov) / 2;
-      material.uniforms.pixelsPerFoot.value = drawingBufferHeight / (2 * Math.tan(halfFov));
+      const halfFov = degreesToRadians(camera.fov) / 2;
+      pixelsPerFoot.value = drawingBufferHeight / (2 * Math.tan(halfFov));
     },
     setVisible(visible) {
       points.visible = visible;
@@ -87,13 +89,16 @@ function makeBubbleGeometry(): THREE.BufferGeometry {
 
 // Matches the old CSS bubbles: a bright highlight up and to the left, a faint
 // blue body and a whiter rim.
-function makeBubbleMaterial(): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
+function makeBubbleMaterial() {
+  // Kept by name so the scene can drive them; the material holds these same objects.
+  const time = { value: 0 };
+  const pixelsPerFoot = { value: 1 };
+  const material = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     uniforms: {
-      time: { value: 0 },
-      pixelsPerFoot: { value: 1 },
+      time,
+      pixelsPerFoot,
       drift: { value: DRIFT_FT },
       speed: { value: (Math.PI * 2) / DRIFT_PERIOD_S },
     },
@@ -131,6 +136,7 @@ function makeBubbleMaterial(): THREE.ShaderMaterial {
       }
     `,
   });
+  return { material, time, pixelsPerFoot };
 }
 
 // mulberry32: tiny, fast and good enough for scattering decorations.

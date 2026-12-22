@@ -24,10 +24,9 @@ function paintModel(object: THREE.Object3D, paint: CarPaint) {
     for (const material of Array.isArray(child.material) ? child.material : [child.material]) {
       if (!(material instanceof THREE.MeshStandardMaterial) || !material.name.startsWith(PAINT_MATERIAL_PREFIX))
         continue;
-      if (!authoredFinish.has(material)) {
-        authoredFinish.set(material, { metalness: material.metalness, roughness: material.roughness });
-      }
-      const finish = paint.metallic ? METALLIC_FINISH : authoredFinish.get(material)!;
+      const authored = authoredFinish.get(material) ?? { metalness: material.metalness, roughness: material.roughness };
+      authoredFinish.set(material, authored);
+      const finish = paint.metallic ? METALLIC_FINISH : authored;
       material.color.set(paint.hex);
       material.metalness = finish.metalness;
       material.roughness = finish.roughness;

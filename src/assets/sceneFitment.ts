@@ -98,7 +98,7 @@ export function createSceneFitment(
           wheel.add(model);
           hideFallback();
         })
-        .catch((cause) => {
+        .catch((cause: unknown) => {
           if (!disposed && generation === cornerGeneration) onAssetError?.({ kind: "wheel", cause });
         });
     }
