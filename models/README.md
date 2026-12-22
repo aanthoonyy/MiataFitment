@@ -73,6 +73,18 @@ that same resolved appearance. Old configurations without appearance use stock
 parts and the default paint. Appearance includes body parts and paint; wheel
 design remains the existing local preference.
 
+## BN bumper cleanup
+
+`scripts/clean-bn-kit.py` repairs the fitted BN bumpers without changing their design:
+it closes the front fender seams, removes folded mounting returns, rounds the exhaust
+cutout, and puts dark liners behind the openings. Run it once after the refit script,
+which restores the untouched skins; it stops if the kit is already cleaned.
+
+```powershell
+blender -b --python scripts/clean-bn-kit.py -- build/bn-clean
+```
+
+
 ## Wings West W-Type inspired kit
 
 The front lip, rear lip and paired side skirts are newly authored interpretations
