@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import { Label } from "@/components/ui/label";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -9,6 +11,7 @@ import CarColorPicker from "./CarColorPicker";
 // One slot of bodywork. Which slot is the parent's to say; everything about
 // what is in it comes from the store.
 const BodyPartSelect = ({ slot }: { slot: BodySlot }) => {
+  const id = useId();
   const model = useFitmentStore((state) => state.model);
   const selected = useFitmentStore((state) => state.appearance.parts[slot]);
   const setBodyPart = useFitmentStore((state) => state.setBodyPart);
@@ -18,13 +21,15 @@ const BodyPartSelect = ({ slot }: { slot: BodySlot }) => {
 
   return (
     <div className="space-y-1.5">
-      <Label className="text-xs text-muted-foreground">{STRINGS.car.bodySlots[slot]}</Label>
+      <Label htmlFor={id} className="text-xs text-muted-foreground">
+        {STRINGS.car.bodySlots[slot]}
+      </Label>
       <Select
         value={selected}
         onValueChange={(value) => setBodyPart(slot, value)}
         onOpenChange={(open) => setFocusedPart(open ? slot : null)}
       >
-        <SelectTrigger className="h-9">
+        <SelectTrigger id={id} className="h-9">
           <SelectValue />
         </SelectTrigger>
         <SelectContent className="max-h-72 bg-white text-black border shadow-md">

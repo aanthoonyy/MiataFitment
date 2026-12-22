@@ -1,7 +1,8 @@
 import { Label } from "@/components/ui/label";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useFitmentStore, type CarModel } from "@/stores";
+import { isCarModel, type CarModel } from "@/constants/wheelPositions";
+import { useFitmentStore } from "@/stores";
 import { STRINGS } from "@/i18n/strings";
 import { CarCustomizationSettings } from "./CarCustomizationSettings";
 
@@ -22,10 +23,17 @@ const CarSelectionSettings = () => {
       <SettingsCard title={STRINGS.car.selectionTitle}>
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">{STRINGS.car.generation}</Label>
+            <Label htmlFor="generation" className="text-xs text-muted-foreground">
+              {STRINGS.car.generation}
+            </Label>
 
-            <Select value={model} onValueChange={(value) => setModel(value as CarModel)}>
-              <SelectTrigger className="h-9">
+            <Select
+              value={model}
+              onValueChange={(value) => {
+                if (isCarModel(value)) setModel(value);
+              }}
+            >
+              <SelectTrigger id="generation" className="h-9">
                 <SelectValue placeholder={STRINGS.car.generationPlaceholder} />
               </SelectTrigger>
 

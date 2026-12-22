@@ -109,9 +109,11 @@ const NumberField = ({ id, label, value, range, onChange, disabled, className }:
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === "ArrowUp") step(1);
     else if (event.key === "ArrowDown") step(-1);
-    else if (event.key === "Enter") return settle();
     else if (event.key === "Escape") restore();
-    else return;
+    else {
+      if (event.key === "Enter") settle();
+      return;
+    }
     event.preventDefault();
   };
 

@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 
-import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { hexToHsv, hsvToHex } from "@/utils/colorConversions";
+import { degreesToRadians, radiansToDegrees } from "@/utils/unitConversions";
 import { STRINGS } from "@/i18n/strings";
 
 // The rim of the wheel, drawn as a hue sweep with white washed out of the
@@ -16,8 +16,6 @@ const WHEEL_BACKGROUND = [
 // left to carry them: at zero every colour is #000000 and dragging back up
 // would come back grey. Near-black is still well within reach.
 const MIN_VALUE_PERCENT = 5;
-
-const DEGREES_PER_RADIAN = 180 / Math.PI;
 
 export interface ColorPreset {
   key: string;
@@ -48,7 +46,7 @@ const ColorWheelPicker = ({ label, hex, onChange, presets }: ColorWheelPickerPro
         hsvToHex({
           // Measured clockwise from the top, which is where the conic gradient
           // starts, so the colour under the pointer is the colour picked.
-          hueDeg: (Math.atan2(x, -y) * DEGREES_PER_RADIAN + 360) % 360,
+          hueDeg: (radiansToDegrees(Math.atan2(x, -y)) + 360) % 360,
           saturation: Math.min(1, Math.hypot(x, y) / radius),
           value,
         }),
@@ -75,12 +73,12 @@ const ColorWheelPicker = ({ label, hex, onChange, presets }: ColorWheelPickerPro
     [pickFromWheel],
   );
 
-  const markerAngleRad = hueDeg / DEGREES_PER_RADIAN;
+  const markerAngleRad = degreesToRadians(hueDeg);
 
   return (
     <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-2">
-        <Label className="text-xs text-muted-foreground">{label}</Label>
+        <span className="text-xs font-medium leading-none text-muted-foreground">{label}</span>
         <span className="text-[11px] font-mono text-muted-foreground">{hex.toUpperCase()}</span>
       </div>
 
@@ -124,13 +122,16 @@ const ColorWheelPicker = ({ label, hex, onChange, presets }: ColorWheelPickerPro
       </div>
 
       <div className="space-y-1.5">
-        <Label className="text-xs text-muted-foreground">{STRINGS.car.colorBrightness}</Label>
+        <div className="text-xs font-medium leading-none text-muted-foreground">{STRINGS.car.colorBrightness}</div>
         <Slider
+          aria-label={STRINGS.car.colorBrightness}
           value={[Math.round(value * 100)]}
           min={MIN_VALUE_PERCENT}
           max={100}
           step={1}
-          onValueChange={([percent]) => onChange(hsvToHex({ hueDeg, saturation, value: percent / 100 }))}
+          onValueChange={([percent = MIN_VALUE_PERCENT]) =>
+            onChange(hsvToHex({ hueDeg, saturation, value: percent / 100 }))
+          }
         />
       </div>
     </div>

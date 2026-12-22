@@ -56,7 +56,7 @@ const AlignmentSlider = ({
       min={range.min}
       max={range.max}
       step={range.step}
-      onValueChange={([next]) => onChange(next)}
+      onValueChange={([next = value]) => onChange(next)}
     />
   </Field>
 );

@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-import { Label } from "@/components/ui/label";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { useFitmentStore, useUIStore } from "@/stores";
 import {
@@ -77,7 +76,7 @@ const DesignPicker = () => {
 
   return (
     <div className="space-y-2">
-      <Label className="text-xs text-muted-foreground">{STRINGS.wheels.design}</Label>
+      <div className="text-xs font-medium leading-none text-muted-foreground">{STRINGS.wheels.design}</div>
       <button
         type="button"
         onClick={() => toggle(!open)}
