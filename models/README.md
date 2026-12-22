@@ -447,6 +447,22 @@ blender -b --python-exit-code 1 --python scripts/build-charge-speed-nb.py -- pub
 
 References: [Charge Speed's yellow car and catalogue](https://www.instagram.com/p/DRr5okwkX-D/)
 
+`scripts/build-dcuatro-nb.py` models the D'Cuatro kit for the NB1: front bumper, side skirts,
+rear half spoiler and the wing that wraps the trunk lid. Cameras fitted to the lamps and lid in
+photos of one car wearing it gave the outlines. The front keeps the stock nose down to its widest
+line, so the lamps and hood meet it as they do on the stock car; the rear and skirts sit over the
+stock parts. The wing is seated on the NB's own lid and quarter panels, with a recess around the
+stud on each side. The skirts come from one magazine photo, and no straight side view was found,
+so their depth and the front's reach are estimates. The exhaust cut-out is left out, because the
+NB has no exhaust to show.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-dcuatro-nb.py -- public
+```
+
+References: [full kit](https://www.instagram.com/p/C_qc6yhNf_5/),
+[the maker's car in primer](https://www.instagram.com/p/C-SUtAaiHmt/)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01 and Hayashi Street wheels
 
 `scripts/build-classic-wheels.py` models three period wheels. Proportions are read from

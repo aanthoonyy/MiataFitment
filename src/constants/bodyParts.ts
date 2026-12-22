@@ -256,6 +256,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/bumper-front/charge-speed.glb",
       fits: ["nb"],
     },
+    {
+      value: "dcuatro-nb",
+      label: STRINGS.car.bodyPartNames.DCuatro,
+      model: "/body/nb/bumper-front/dcuatro-nb.glb",
+      fits: ["nb"],
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -345,6 +351,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       value: "charge-speed",
       label: STRINGS.car.bodyPartNames.ChargeSpeed,
       model: "/body/nb/bumper-rear/charge-speed.glb",
+      fits: ["nb"],
+    },
+    {
+      value: "dcuatro-nb",
+      label: STRINGS.car.bodyPartNames.DCuatro,
+      model: "/body/nb/bumper-rear/dcuatro-nb.glb",
       fits: ["nb"],
     },
   ],
@@ -459,6 +471,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/skirts/charge-speed.glb",
       fits: ["nb"],
     },
+    {
+      value: "dcuatro-nb",
+      label: STRINGS.car.bodyPartNames.DCuatro,
+      model: "/body/nb/skirts/dcuatro-nb.glb",
+      fits: ["nb"],
+    },
   ],
   roof: [
     naStockPart("roof"),
@@ -530,6 +548,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/na/wing/rs-active-1.glb",
       fits: ["na"],
     },
+    {
+      value: "dcuatro-nb",
+      label: STRINGS.car.bodyPartNames.DCuatro,
+      model: "/body/nb/wing/dcuatro-nb.glb",
+      fits: ["nb"],
+    },
   ],
   headlights: [
     stockPart(),
@@ -596,6 +620,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "nue-lip",
     "trap-lip",
     "charge-speed",
+    "dcuatro-nb",
   ],
   bumperRear: [
     "bn",
@@ -611,6 +636,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "east-bear",
     "rs-active-1",
     "charge-speed",
+    "dcuatro-nb",
   ],
   skirts: [
     "bn",
@@ -626,6 +652,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "east-bear",
     "rs-active",
     "charge-speed",
+    "dcuatro-nb",
   ],
   wing: [
     "lip-1",
@@ -637,6 +664,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "rs-active-1",
     "oem-spoiler",
     "trap-wing",
+    "dcuatro-nb",
   ],
   mirrors: [
     "vitaloni-california",
