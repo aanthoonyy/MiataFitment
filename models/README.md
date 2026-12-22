@@ -435,6 +435,18 @@ python3 scripts/split-nb-body.py public
 blender -b --python-exit-code 1 --python scripts/build-nb-mirrors.py -- public
 ```
 
+`scripts/build-charge-speed-nb.py` builds Charge Speed's half-spoiler set for the NB1. The front and rear
+are thin shells over the lower half of the stock bumpers, as the real ones are; the skirts lie
+over the stock sill, which is darkened where it hangs in their shadow. Heights are measured from
+the maker's front and rear three-quarter photos, with their cameras fitted to the stock lamps.
+How far the parts stand out is an estimate, and the exhaust notch has no pipe because the car has none.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-charge-speed-nb.py -- public
+```
+
+References: [Charge Speed's yellow car and catalogue](https://www.instagram.com/p/DRr5okwkX-D/)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01 and Hayashi Street wheels
 
 `scripts/build-classic-wheels.py` models three period wheels. Proportions are read from

@@ -199,6 +199,7 @@ export const STRINGS = {
       TBOLip: "TBO Lip Inspired",
       NUELip: "NUE Lip Inspired",
       TRAPLip: "TRAP Lip Inspired",
+      ChargeSpeed: "Charge Speed Inspired",
       VitaloniCalifornia: "Vitaloni Inspired",
       VitaloniCaliforniaBlack: "Vitaloni Black Inspired",
       VitaloniCaliforniaChrome: "Vitaloni Chrome Inspired",

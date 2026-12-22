@@ -250,6 +250,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/na/bumper-front/trap-lip.glb",
       fits: ["na"],
     },
+    {
+      value: "charge-speed",
+      label: STRINGS.car.bodyPartNames.ChargeSpeed,
+      model: "/body/nb/bumper-front/charge-speed.glb",
+      fits: ["nb"],
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -334,6 +340,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       label: STRINGS.car.bodyPartNames.RSActive1,
       model: "/body/na/bumper-rear/rs-active-1.glb",
       fits: ["na"],
+    },
+    {
+      value: "charge-speed",
+      label: STRINGS.car.bodyPartNames.ChargeSpeed,
+      model: "/body/nb/bumper-rear/charge-speed.glb",
+      fits: ["nb"],
     },
   ],
   fendersFront: [
@@ -440,6 +452,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       label: STRINGS.car.bodyPartNames.RSActive,
       model: "/body/na/skirts/rs-active.glb",
       fits: ["na"],
+    },
+    {
+      value: "charge-speed",
+      label: STRINGS.car.bodyPartNames.ChargeSpeed,
+      model: "/body/nb/skirts/charge-speed.glb",
+      fits: ["nb"],
     },
   ],
   roof: [
@@ -577,6 +595,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "tbo-lip",
     "nue-lip",
     "trap-lip",
+    "charge-speed",
   ],
   bumperRear: [
     "bn",
@@ -591,6 +610,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "le-mans",
     "east-bear",
     "rs-active-1",
+    "charge-speed",
   ],
   skirts: [
     "bn",
@@ -605,6 +625,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "le-mans",
     "east-bear",
     "rs-active",
+    "charge-speed",
   ],
   wing: [
     "lip-1",
