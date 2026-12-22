@@ -84,6 +84,9 @@ which restores the untouched skins; it stops if the kit is already cleaned.
 blender -b --python scripts/clean-bn-kit.py -- build/bn-clean
 ```
 
+`scripts/fit-bn-skirts.py` fits the BN side skirts the same way: the ends follow the wheel
+arches and the panels beside the door sit flush. The untouched skirt stays in the `.blend`
+and every run starts from it, so this one is safe to repeat.
 
 ## Wings West W-Type inspired kit
 
