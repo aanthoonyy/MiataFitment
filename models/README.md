@@ -236,6 +236,25 @@ panels and two feet stand on the lid.
 blender -b --python-exit-code 1 --python scripts/build-racing-beat.py -- build/racing-beat
 ```
 
+## East Bear Master Piece kit
+
+`scripts/build-east-bear.py` builds the front bumper, side skirts and rear bumper of East Bear
+Sports' "Master Piece" kit (2007, maker closed). Cameras were fitted to the stock lamps and body
+lines in seven photos of the maker's demo cars and one owner's car. The stock turn signals stay
+where `stock.glb` has them; the stock groove is taken out between the front corners, where the
+nose runs smoothly down to a stepped brow. Like the Japanese cars, the bumpers have no side
+markers. How far the brow falls back, how far the lips turn out and the depth of the plate's
+hollow are estimates. The demo cars wear different wings, so none is included. The collections
+are `EastBearFront`, `EastBearSkirts` and `EastBearRear`.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-east-bear.py -- build/east-bear
+```
+
+References: [REV9](https://rev9autosport.com/east-bear-master-piece-side-skirts.html),
+[demo car](https://www.instagram.com/p/DMUUvQWO9dY/),
+[owner's car](https://www.instagram.com/p/C__DAmEtpd8/)
+
 ## D'Cuatro front bumper and TBO front lip
 
 `scripts/build-dcuatro.py` models the D'Cuatro (Daytona, Japan) front bumper with its

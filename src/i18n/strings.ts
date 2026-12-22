@@ -179,6 +179,7 @@ export const STRINGS = {
       Bomex2Light: "BX 2Light Inspired",
       M21001: "M2 1001 Inspired",
       RacingBeat: "RB Inspired",
+      EastBear: "EB Inspired",
       RSActive: "RSA Inspired",
       RSActive1: "RSA Type I Inspired",
       RSActive2: "RSA Type II Inspired",

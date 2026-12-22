@@ -120,6 +120,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       fits: ["na"],
     },
     {
+      value: "east-bear",
+      label: STRINGS.car.bodyPartNames.EastBear,
+      model: "/body/na/bumper-front/east-bear.glb",
+      fits: ["na"],
+    },
+    {
       value: "rs-active-1",
       label: STRINGS.car.bodyPartNames.RSActive1,
       model: "/body/na/bumper-front/rs-active-1.glb",
@@ -216,6 +222,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       fits: ["na"],
     },
     {
+      value: "east-bear",
+      label: STRINGS.car.bodyPartNames.EastBear,
+      model: "/body/na/bumper-rear/east-bear.glb",
+      fits: ["na"],
+    },
+    {
       value: "rs-active-1",
       label: STRINGS.car.bodyPartNames.RSActive1,
       model: "/body/na/bumper-rear/rs-active-1.glb",
@@ -300,6 +312,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       value: "racing-beat",
       label: STRINGS.car.bodyPartNames.RacingBeat,
       model: "/body/na/skirts/racing-beat.glb",
+      fits: ["na"],
+    },
+    {
+      value: "east-bear",
+      label: STRINGS.car.bodyPartNames.EastBear,
+      model: "/body/na/skirts/east-bear.glb",
       fits: ["na"],
     },
     {
@@ -453,6 +471,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "bomex-2light",
     "m2-1001",
     "racing-beat",
+    "east-bear",
     "rs-active-1",
     "rs-active-2",
     "rs-active-3",
@@ -469,6 +488,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "us-racing-sports",
     "bomex",
     "racing-beat",
+    "east-bear",
     "rs-active-1",
   ],
   skirts: [
@@ -480,6 +500,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "us-racing-sports",
     "bomex",
     "racing-beat",
+    "east-bear",
     "rs-active",
   ],
   wing: ["lip-1", "mazdaspeed-type-2", "us-racing-sports", "racing-beat", "rs-active-1"],
