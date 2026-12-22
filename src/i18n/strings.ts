@@ -247,6 +247,8 @@ export const STRINGS = {
     overwrite: "Overwrite",
     load: "Load",
     delete: "Delete",
+    deleteTitle: "Delete this config?",
+    deleteBlurb: "{name} will be gone for good.",
     overwriteTitle: "Overwrite existing config?",
     overwriteBlurb:
       "This will replace the saved config named {name} with your current settings.",
