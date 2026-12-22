@@ -42,6 +42,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "lip-3", label: STRINGS.car.bodyPartNames.FrontBarLip3, model: "/body/na/bumper-front/lip-3.glb", fits: ["na"] },
     { value: "pitcrew", label: STRINGS.car.bodyPartNames.FrontBarPitcrew, model: "/body/na/bumper-front/pitcrew.glb", fits: ["na"] },
     { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/bumper-front/wings-west.glb", fits: ["na"] },
+    { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/bumper-front/garage-vary-n.glb", fits: ["na"] },
     { value: "tbo-lip", label: STRINGS.car.bodyPartNames.TBOLip, model: "/body/na/bumper-front/tbo-lip.glb", fits: ["na"] },
   ],
   bumperRear: [
@@ -51,6 +52,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "pitcrew", label: STRINGS.car.bodyPartNames.RearBarPitcrew, model: "/body/na/bumper-rear/pitcrew.glb", fits: ["na"] },
     { value: "pitcrew-2", label: STRINGS.car.bodyPartNames.RearBarPitcrew2, model: "/body/na/bumper-rear/pitcrew-2.glb", fits: ["na"] },
     { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/bumper-rear/wings-west.glb", fits: ["na"] },
+    { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/bumper-rear/garage-vary-n.glb", fits: ["na"] },
   ],
   fendersFront: [
     naStockPart("fenders-front"), stockPart(WHOLE_SHELL),
@@ -74,6 +76,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "bn", label: STRINGS.car.bodyPartNames.SideskirtsBN, model: "/body/na/skirts/bn.glb", fits: ["na"] },
     { value: "fw", label: STRINGS.car.bodyPartNames.SideskirtsFW, model: "/body/na/skirts/fw.glb", fits: ["na"] },
     { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/skirts/wings-west.glb", fits: ["na"] },
+    { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/skirts/garage-vary-n.glb", fits: ["na"] },
   ],
   roof: [
     naStockPart("roof"), stockPart(WHOLE_SHELL),

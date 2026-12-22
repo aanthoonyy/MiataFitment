@@ -120,6 +120,26 @@ References:
 - [Complete kit](https://wingswest.com/products/101184-1990-1998-mazda-miata-w-typ-complete-4pc-kit-fiberglass)
 - [Side skirts](https://wingswest.com/products/101181-1990-1998-mazda-miata-w-typ-right-side-skirt-fiberglass)
 - [Rear lip](https://wingswest.com/products/101183-1990-1998-mazda-miata-w-typ-rear-lip-fiberglass)
+
+## Garage Vary Type-N inspired kit
+
+The front bumper, side steps and rear bumper are newly authored interpretations of the
+Garage Vary Type-N kit for the NA6CE/NA8C (front 4005, side steps 4087, rear 4088),
+shaped from the front and rear three-quarter product photos. They are not official
+meshes or dimensionally verified replicas. As in those photos, there are no side markers.
+The rear bumper file also carries a dark underside and an exhaust, which show through
+its open centre.
+
+The editable collections are `GarageVaryFront`, `GarageVaryRear` and `GarageVarySkirts`.
+The authored kits share the panel tools in `scripts/kit_panels.py`, and the skirts that
+have a panel at the wheels share `scripts/skirt_panels.py`. Regenerate with:
+
+```powershell
+blender -b --python scripts/build-garage-vary.py -- build/garage-vary
+```
+
+Reference: [T-N three-piece set](https://myjapandirect.com/product/garage-vary-t-n-3p-aero-set-frp-for-mazda-mx-5-miata-na-1990-1997/)
+
 ## Stock daisy wheel
 
 `scripts/build-daisy-wheel.py` models the 1990-93 14x5.5 seven-petal alloy, which the
