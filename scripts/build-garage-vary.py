@@ -25,20 +25,24 @@ FRONT_BOTTOM_Z = -21.4
 BROW_Z = -11.3
 MOUTH_DEPTH = 3.2
 
-REAR_EDGE_Z = -13.0
-POD_BOTTOM_Z = -20.8
+# Measured from the rear photo, by fitting its camera to both tail lights, the brake light and the arch.
+REAR_EDGE_Z = -12.35
+POD_BOTTOM_Z = -19.5
 POD_INNER_TOP_X, POD_INNER_BOTTOM_X = 18.5, 22.3
 # The pods stop short of the wheel, leaving the step seen in the side view.
 POD_FRONT_Y = 7.0
-POD_DEPTH = 5.0
+POD_DEPTH = 2.2
+# The pods hang well inside the bumper and lean further in as they drop, as offsets from the
+# stock plan curve at their top and bottom. Beside the wheel they lean only this share as much.
+POD_TOP_OFFSET, POD_BOTTOM_OFFSET, POD_LEAN_AT_SIDE = -1.35, -3.7, .45
 # The dark underside runs forward from the bumper's return to the stock floor, as
 # (distance ahead of the bumper face, z), so no edge hangs in view.
-UNDERSIDE_PROFILE = [(1.5, -12.6), (4, -13.0), (9, -14.6), (16, -17.0), (24, -19.2), (31, -20.2)]
+UNDERSIDE_PROFILE = [(1.5, -12.0), (4, -12.6), (9, -14.4), (16, -17.0), (24, -19.2), (31, -20.2)]
 UNDERSIDE_HALF_WIDTH = 23.0
 # Exhaust seen through the cutaway in the rear photo: an oval muffler and one tip.
 MUFFLER_CENTER, MUFFLER_LENGTH, MUFFLER_RADIUS = (9.0, 3.5, -16.4), 17.0, 2.9
 MUFFLER_SQUASH = .72
-TIP_CENTER, TIP_LENGTH, TIP_RADIUS = (15.2, -2.2, -16.4), 7.0, 1.35
+TIP_CENTER, TIP_LENGTH, TIP_RADIUS = (15.2, -.2, -16.4), 7.0, 1.35
 
 # Side step: a tall panel behind the door, and a sill with a narrow ledge under the door
 # and a lip that deepens forwards. X values are distances from the centreline.
@@ -105,12 +109,12 @@ def front_bumper(collection, materials):
 
 
 def rear_projection(across, facing, z):
-    return .12 * smoothstep((REAR_TOP_Z - z) / 1.5) - .45 * smoothstep((-z - 11.0) / 2.2)
+    return .12 * smoothstep((REAR_TOP_Z - z) / 1.5) - .75 * smoothstep((-z - 9.6) / 3.2)
 
 
 def pod_projection(across, facing, z):
-    # Tucked under the bumper's edge, then flaring gently back out to the bottom.
-    return -.8 + .75 * smoothstep((-z - 14) / 9)
+    lean = np.clip((REAR_EDGE_Z - z) / (REAR_EDGE_Z - POD_BOTTOM_Z), 0, 1.1) ** .8
+    return POD_TOP_OFFSET + (POD_BOTTOM_OFFSET - POD_TOP_OFFSET) * lean * (POD_LEAN_AT_SIDE + (1 - POD_LEAN_AT_SIDE) * facing)
 
 
 def pod_outline(plan):
