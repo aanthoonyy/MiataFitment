@@ -94,8 +94,14 @@ The front lip, rear lip and paired side skirts are newly authored interpretation
 of the NA W-Type kit, using the manufacturer's product photos as visual references.
 They are not official meshes or dimensionally verified replicas. Each component
 is a separate `Wings West W-Type Inspired` choice in the existing selectors.
-The bumper exports contain their stock upper sections and lighting; skirts retain
+The bumper exports contain their stock upper sections and running lamps; skirts retain
 the original rocker backing. Original glazing, handle and lamp materials remain.
+Side markers are rebuilt at the stock positions to follow the new valances, and the
+front openings are backed by wire mesh and a dark panel.
+
+Each panel is an outline triangulated in flat coordinates and lifted onto a smooth
+surface function sampled from the stock body. Shading normals come from that function,
+so shape changes belong in the outline or projection functions, not in the mesh.
 
 The editable collections are `WingsWestFront`, `WingsWestRear`, and
 `WingsWestSkirts` in the main authoring scene. The procedural source is
@@ -108,7 +114,7 @@ blender -b --python scripts/build-wings-west.py -- build/wings-west
 
 The manifest distinguishes these authored models from imported OBJs. The OBJ
 refitting script leaves authored collections alone. Exporting the main scene
-includes all 31 variants (28 imported and 3 authored) and 37 GLBs in total.
+includes every variant in the manifest, imported and authored, plus the stock parts.
 
 References:
 - [Complete kit](https://wingswest.com/products/101184-1990-1998-mazda-miata-w-typ-complete-4pc-kit-fiberglass)
