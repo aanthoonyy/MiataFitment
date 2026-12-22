@@ -14,7 +14,7 @@
 // Labels are the .glb filenames; rename them freely, but leave `value` alone
 // once shipped, since it's what gets persisted in the user's browser.
 export const WHEEL_DESIGNS = [
-  { value: "default", label: "Default", model: null, threePiece: false },
+  { value: "default", label: "Stock Daisy", model: "/Daisy.glb", threePiece: false },
   { value: "03s", label: "03S", model: "/03S.glb", threePiece: true },
   { value: "33gtr", label: "33GTR", model: "/33GTR.glb", threePiece: false },
   { value: "350z", label: "350Z", model: "/350Z.glb", threePiece: false },
@@ -86,13 +86,13 @@ export function isThreePiece(design: WheelDesign): boolean {
 }
 
 // The picker's picture of a design, rendered from the same .glb by
-// scripts/render-wheel-thumbnails.py. null for the built-in wheel, which has none.
+// scripts/render-wheel-thumbnails.py. null when a design has no model.
 export function wheelThumbnailPath(design: WheelDesign): string | null {
   const model = wheelModelPath(design);
   return model && model.replace(/^\/(.+)\.glb$/, "/wheel-thumbs/$1.webp");
 }
 
-// null for the built-in procedural wheel, which has no model to load.
+// null when a design has no model, which leaves the plain placeholder showing.
 export function wheelModelPath(design: WheelDesign): string | null {
   return WHEEL_DESIGNS.find((d) => d.value === design)?.model ?? null;
 }

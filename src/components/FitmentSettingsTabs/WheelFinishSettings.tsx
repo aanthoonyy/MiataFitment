@@ -62,7 +62,7 @@ const DesignThumbnail = ({ design, className }: { design: WheelDesign; className
   return src ? (
     <img src={src} alt="" loading="lazy" className={className} />
   ) : (
-    // The built-in wheel has no model to render, so it gets a plain disc.
+    // A design with no model has nothing to render, so it gets a plain disc.
     <div className={`${className} rounded-full border-4 border-muted-foreground/30`} />
   );
 };

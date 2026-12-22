@@ -111,3 +111,11 @@ References:
 - [Complete kit](https://wingswest.com/products/101184-1990-1998-mazda-miata-w-typ-complete-4pc-kit-fiberglass)
 - [Side skirts](https://wingswest.com/products/101181-1990-1998-mazda-miata-w-typ-right-side-skirt-fiberglass)
 - [Rear lip](https://wingswest.com/products/101183-1990-1998-mazda-miata-w-typ-rear-lip-fiberglass)
+## Stock daisy wheel
+
+`scripts/build-daisy-wheel.py` models the 1990-93 14x5.5 seven-petal alloy, which the
+app uses as its default wheel. Its proportions are read from photos of an original, not
+measured, and the centre cap carries no Mazda logo. It writes `models/wheels/Daisy.glb`
+and `public/Daisy.glb`; run `scripts/render-wheel-thumbnails.py -- Daisy` afterwards to
+refresh the picker's picture.
+
