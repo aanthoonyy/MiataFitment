@@ -165,6 +165,7 @@ export const STRINGS = {
       RSActive1: "RS Active Type I Inspired",
       RSActive2: "RS Active Type II Inspired",
       RSActive3: "RS Active Type III Inspired",
+      DCuatro: "D'Cuatro Inspired",
       TBOLip: "TBO Front Lip Inspired",
       "stock": "Stock",
       "FrontBarAK": "AK Style",
