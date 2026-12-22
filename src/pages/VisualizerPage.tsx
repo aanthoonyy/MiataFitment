@@ -1,4 +1,5 @@
 import { BodyLoadNotice } from "@/components/BodyLoadNotice";
+import { CarLoadingNotice } from "@/components/CarLoadingNotice";
 import { Notice } from "@/components/Notice";
 import { RakeReadout } from "@/components/RakeReadout";
 import { SupportDialog } from "@/components/SupportDialog";
@@ -41,6 +42,7 @@ const VisualizerPage = () => {
       <div id="three-container" className="absolute inset-0 z-0 overflow-hidden" />
 
       <BodyLoadNotice />
+      <CarLoadingNotice />
       <Notice />
       <RakeReadout />
       <SupportDialog />

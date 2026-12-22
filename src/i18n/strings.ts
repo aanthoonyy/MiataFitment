@@ -23,6 +23,7 @@ export const STRINGS = {
     copyShareLink: "Copy share link",
     copied: "Copied!",
     openSettings: "Open settings",
+    loadingCar: "Loading your Miata…",
   },
 
   numberField: {
