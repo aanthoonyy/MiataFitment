@@ -305,6 +305,20 @@ References:
 - [1991 Le Mans edition photos](https://supercarnostalgia.com/blog/mazda-mx5-le-mans-special-edition-for-sale-uk)
 - [Garage Hundred One "Narrow"](https://buypartsfromjapan.com/products/garage-hundred-one-narrow-front-bumper-for-mazda-miata-mx5-na)
 
+## NoPro parts
+
+`scripts/build-nopro.py` builds the 1998 S/S nose, vented rear bumper and ducktail, and the GT
+front, measured from photos by fitting each camera to the car's lights (Roadster Index posts
+DKugSuNxqc-, DMibJ40xWuY and DO095zOEd6D). The noses keep the stock turn signals and have no side
+markers, like the photo cars. The S/S skins run up over the stock molding line and dip under the
+paint there. The GT photo car is wide, so its corners are drawn in to meet the stock fenders. The
+ducktail follows the lid and carries its own brake lens, because it covers the stock one.
+Undersides, the depth inside the openings and the ducktail's front edge are estimates.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-nopro.py -- build/nopro
+```
+
 ## D'Cuatro front bumper and TBO front lip
 
 `scripts/build-dcuatro.py` models the D'Cuatro (Daytona, Japan) front bumper with its

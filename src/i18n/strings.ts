@@ -179,6 +179,8 @@ export const STRINGS = {
       Bomex2Light: "BX 2Light Inspired",
       M21001: "M2 1001 Inspired",
       RacingBeat: "RB Inspired",
+      NoProSS: "NoPro S/S Inspired",
+      NoProGT: "NoPro GT Inspired",
       LeMans: "Le Mans Inspired",
       HundredOne: "101 Narrow Inspired",
       OEMLipA: "OEM Lip A Inspired",
