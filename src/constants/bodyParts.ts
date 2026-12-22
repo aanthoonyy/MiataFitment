@@ -4,11 +4,11 @@ import type { BodyPart, BodyParts, BodySlot } from "@/types/bodyParts";
 
 export const BODY_SLOTS = [
   "bumperFront",
-  "bumperRear",
+  "skirts",
   "fendersFront",
   "flaresFront",
   "flaresRear",
-  "skirts",
+  "bumperRear",
   "roof",
   "wing",
   "headlights",
