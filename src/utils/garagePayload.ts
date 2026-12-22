@@ -1,4 +1,3 @@
-import type { SavedConfigPayload } from "@/types/garage";
 import { readFitmentConfig } from "./fitmentConfig";
 import { radiansToDegrees } from "./unitConversions";
 
@@ -23,7 +22,7 @@ function up(s?: string) {
 }
 
 // Produces one nice single-line summary for your card
-export function payloadToPreview(payload?: SavedConfigPayload): string | null {
+export function payloadToPreview(payload: unknown): string | null {
   if (!payload || typeof payload !== "object") return null;
 
   const config = readFitmentConfig(payload);

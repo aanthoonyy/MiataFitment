@@ -1,4 +1,5 @@
 import type { SavedConfig, SavedConfigPayload } from "@/types/garage";
+import { readSavedConfigs } from "@/utils/savedConfig";
 
 // Garage for visitors without an account. Lives in this browser only, so it
 // disappears with cleared site data — the UI says as much and points at sign-up.
@@ -7,8 +8,7 @@ const STORAGE_KEY = "mf-local-garage";
 function readAll(): SavedConfig[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? (parsed as SavedConfig[]) : [];
+    return raw ? readSavedConfigs(JSON.parse(raw)) : [];
   } catch {
     return [];
   }

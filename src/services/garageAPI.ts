@@ -1,11 +1,18 @@
 import { supabase } from "@/lib/supabase";
 import type { SavedConfig, SavedConfigPayload } from "@/types/garage";
+import { readSavedConfig, readSavedConfigs } from "@/utils/savedConfig";
+
+function requireSavedConfig(row: unknown): SavedConfig {
+  const config = readSavedConfig(row);
+  if (!config) throw new Error("The garage returned a row without an id");
+  return config;
+}
 
 export async function createGarageConfig(args: {
   userId: string;
   name: string;
   payload: SavedConfigPayload;
-}) {
+}): Promise<SavedConfig> {
   const { userId, name, payload } = args;
 
   const { data, error } = await supabase
@@ -20,11 +27,7 @@ export async function createGarageConfig(args: {
 
   if (error) throw error;
 
-  return {
-    id: data.id,
-    name: data.name,
-    updatedAt: data.updated_at,
-  };
+  return requireSavedConfig(data);
 }
 
 export async function listGarageConfigs(
@@ -38,18 +41,13 @@ export async function listGarageConfigs(
 
   if (error) throw error;
 
-  return (data ?? []).map((row) => ({
-    id: row.id,
-    name: row.name,
-    updatedAt: row.updated_at,
-    payload: row.payload,
-  }));
+  return readSavedConfigs(data);
 }
 
 export async function updateGarageConfig(args: {
   id: string;
   payload: SavedConfigPayload;
-}): Promise<Pick<SavedConfig, "id" | "name" | "updatedAt">> {
+}): Promise<SavedConfig> {
   const { id, payload } = args;
 
   const { data, error } = await supabase
@@ -61,11 +59,7 @@ export async function updateGarageConfig(args: {
 
   if (error) throw error;
 
-  return {
-    id: data.id,
-    name: data.name,
-    updatedAt: data.updated_at,
-  };
+  return requireSavedConfig(data);
 }
 
 export async function deleteGarageConfig(id: string) {

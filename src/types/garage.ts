@@ -12,7 +12,8 @@ export type SavedConfig = {
   id: string;
   name: string;
   updatedAt: string;
-  payload?: SavedConfigPayload;
+  /** As stored, by any version of the app. readFitmentConfig makes sense of it. */
+  payload?: unknown;
 };
 
 export type GarageProps = {

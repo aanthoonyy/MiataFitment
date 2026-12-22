@@ -256,6 +256,7 @@ export const STRINGS = {
     title: "Garage",
     blurb: "Save up to {maxSaves} configurations. Load them anytime.",
     usage: "{count}/{maxSaves} used",
+    untitled: "Untitled",
     empty: "No saved configs yet. Save one above and it’ll show up here.",
     nameLabel: "Name this config",
     namePlaceholder: 'e.g. "Track 15x8 +25 205/50"',
