@@ -78,15 +78,18 @@ SKIRT_SPACING = (.7, .2)
 SKIRT_ARCH_LAP = .08
 
 TAIL_EDGE_Y, TAIL_CURVE = -3.7, .0095
-BASE_HALF_WIDTH = 20.9
+BASE_HALF_WIDTH = 21.1
 BASE_FRONT_REACH, BASE_OVERHANG, BASE_LIP_RISE = 4.6, .7, 1.0
-UPRIGHT_X, UPRIGHT_THICKNESS = 22.1, 1.0
-# Side profile of an upright as (y, z), leaning back over the tail.
-UPRIGHT_PROFILE = [(3.0, 5.2), (-1.2, 5.3), (-3.6, 6.6), (-4.9, 8.4), (-5.4, 11.6), (-.1, 11.8), (.5, 9.6), (1.5, 7.2)]
+# Uprights and blade are measured from two owner photos, from above the tail and from the side, by
+# fitting each camera to the tail lights. The feet stand on the body just outside the lid.
+UPRIGHT_X, UPRIGHT_THICKNESS = 21.65, 1.0
+# Side profile of an upright as (y, z): its foot is let into the body along the lower edge, and
+# behind that it sweeps up and back over the tail.
+UPRIGHT_PROFILE = [(4.7, 5.6), (1.5, 4.75), (.5, 4.3), (-.4, 5.6), (-2.6, 8.3), (-3.6, 10.0), (-3.9, 13.0), (1.3, 13.0), (2.3, 9.6), (3.4, 7.2)]
 # How far the foot of an upright curves in to meet the base.
-UPRIGHT_TUCK = 1.1
-BLADE_CENTER_Y, BLADE_CENTER_Z = -2.75, 10.7
-BLADE_CHORD, BLADE_THICKNESS, BLADE_PITCH_DEG = 4.7, .55, 6
+UPRIGHT_TUCK = .3
+BLADE_CENTER_Y, BLADE_CENTER_Z = -1.4, 11.75
+BLADE_CHORD, BLADE_THICKNESS, BLADE_PITCH_DEG = 4.8, .55, 6
 
 
 def front_curve(knots, softness):
@@ -321,7 +324,7 @@ def upright(name, collection, side, material):
 
     def place(offset, loop):
         heights = loop[:, 1]
-        lean = UPRIGHT_TUCK * (1 - smoothstep((heights - 4.6) / 3.2)) - .35 * smoothstep((heights - 7) / 4.5)
+        lean = UPRIGHT_TUCK * (1 - smoothstep((heights - 4.6) / 3.2)) - .2 * smoothstep((heights - 7) / 4.5)
         return np.column_stack([side * (UPRIGHT_X - lean) + offset, loop])
 
     loft(name, collection, [(offset, inset(profile, trim)) for offset, trim in edge], place, material)
