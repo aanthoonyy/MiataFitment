@@ -45,6 +45,9 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/bumper-front/garage-vary-n.glb", fits: ["na"] },
     { value: "mazdaspeed-type-2", label: STRINGS.car.bodyPartNames.MazdaspeedType2, model: "/body/na/bumper-front/mazdaspeed-type-2.glb", fits: ["na"] },
     { value: "us-racing-sports", label: STRINGS.car.bodyPartNames.USRacingSports, model: "/body/na/bumper-front/us-racing-sports.glb", fits: ["na"] },
+    { value: "rs-active-1", label: STRINGS.car.bodyPartNames.RSActive1, model: "/body/na/bumper-front/rs-active-1.glb", fits: ["na"] },
+    { value: "rs-active-2", label: STRINGS.car.bodyPartNames.RSActive2, model: "/body/na/bumper-front/rs-active-2.glb", fits: ["na"] },
+    { value: "rs-active-3", label: STRINGS.car.bodyPartNames.RSActive3, model: "/body/na/bumper-front/rs-active-3.glb", fits: ["na"] },
     { value: "tbo-lip", label: STRINGS.car.bodyPartNames.TBOLip, model: "/body/na/bumper-front/tbo-lip.glb", fits: ["na"] },
   ],
   bumperRear: [
@@ -56,6 +59,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/bumper-rear/wings-west.glb", fits: ["na"] },
     { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/bumper-rear/garage-vary-n.glb", fits: ["na"] },
     { value: "us-racing-sports", label: STRINGS.car.bodyPartNames.USRacingSports, model: "/body/na/bumper-rear/us-racing-sports.glb", fits: ["na"] },
+    { value: "rs-active-1", label: STRINGS.car.bodyPartNames.RSActive1, model: "/body/na/bumper-rear/rs-active-1.glb", fits: ["na"] },
   ],
   fendersFront: [
     naStockPart("fenders-front"), stockPart(WHOLE_SHELL),
@@ -82,6 +86,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/skirts/garage-vary-n.glb", fits: ["na"] },
     { value: "mazdaspeed-type-2", label: STRINGS.car.bodyPartNames.MazdaspeedType2, model: "/body/na/skirts/mazdaspeed-type-2.glb", fits: ["na"] },
     { value: "us-racing-sports", label: STRINGS.car.bodyPartNames.USRacingSports, model: "/body/na/skirts/us-racing-sports.glb", fits: ["na"] },
+    { value: "rs-active", label: STRINGS.car.bodyPartNames.RSActive, model: "/body/na/skirts/rs-active.glb", fits: ["na"] },
   ],
   roof: [
     naStockPart("roof"), stockPart(WHOLE_SHELL),
@@ -95,6 +100,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "lip-1", label: STRINGS.car.bodyPartNames.SpoilerLip1, model: "/body/na/wing/lip-1.glb", fits: ["na"] },
     { value: "mazdaspeed-type-2", label: STRINGS.car.bodyPartNames.MazdaspeedType2, model: "/body/na/wing/mazdaspeed-type-2.glb", fits: ["na"] },
     { value: "us-racing-sports", label: STRINGS.car.bodyPartNames.USRacingSports, model: "/body/na/wing/us-racing-sports.glb", fits: ["na"] },
+    { value: "rs-active-1", label: STRINGS.car.bodyPartNames.RSActive1, model: "/body/na/wing/rs-active-1.glb", fits: ["na"] },
   ],
   headlights: [
     stockPart(),

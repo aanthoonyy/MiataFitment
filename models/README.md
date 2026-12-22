@@ -161,6 +161,13 @@ long scoop, seen in some photos, is the NB part.
 Run either as `blender -b --python scripts/<script> -- <output folder>`; runs into the
 same folder build on each other, then copy the result over the repository.
 
+## RS Active parts
+
+`scripts/build-rs-active.py` models front spoilers Type I (plain), II (square lamps) and
+III (round lamps), the Type I rear bumper and rear spoiler, and the side steps the maker
+sold for every type. Sources disagree on which front is II and which is III; this follows
+the maker's 2016 list. Type II is read from a single photo. The exhaust tip is filler.
+
 ## D'Cuatro front bumper and TBO front lip
 
 `scripts/build-dcuatro.py` models the D'Cuatro (Daytona, Japan) front bumper with its
