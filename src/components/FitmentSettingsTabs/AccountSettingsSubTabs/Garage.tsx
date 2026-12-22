@@ -27,6 +27,7 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
   const wheelDesign = useFitmentStore((s) => s.wheelDesign);
 
   const configs = useGarageStore((s) => s.configs);
+  const saving = useGarageStore((s) => s.saving);
   const saveName = useGarageStore((s) => s.saveName);
   const saveOpen = useGarageStore((s) => s.saveDialogOpen);
   const setSaveName = useGarageStore((s) => s.setSaveName);
@@ -96,7 +97,7 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
         saveName={saveName}
         setSaveName={setSaveName}
         helperText={saveHelperText}
-        canSave={canSaveName}
+        canSave={canSaveName && !saving}
         nameTaken={nameTaken}
         isAtLimit={isAtLimit}
         saveOpen={saveOpen}

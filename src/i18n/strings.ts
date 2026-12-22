@@ -39,6 +39,9 @@ export const STRINGS = {
     loadedBuild: "Loaded {name}",
     fitmentReset: "Fitment reset to stock",
     copyFailed: "Couldn’t copy the link. Your browser blocked it.",
+    garageLoadFailed: "Couldn’t load your garage. Check your connection and try again.",
+    garageSaveFailed: "Couldn’t save that build. Check your connection and try again.",
+    garageDeleteFailed: "Couldn’t delete that build. Check your connection and try again.",
   },
 
   settings: {

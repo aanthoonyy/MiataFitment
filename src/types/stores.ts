@@ -58,6 +58,7 @@ export interface GarageStore {
     saveName: string;
     saveDialogOpen: boolean;
     loading: boolean;
+    saving: boolean;
     maxSaves: number;
     userId: string | null;
 

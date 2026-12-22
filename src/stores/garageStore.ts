@@ -11,7 +11,9 @@ import {
   listLocalConfigs,
   updateLocalConfig,
 } from "@/services/localGarage";
+import { STRINGS } from "@/i18n/strings";
 import type { GarageStore } from "@/types/stores";
+import { useUIStore } from "./uiStore";
 
 // Short enough to allow a terse name, long enough that a stray keystroke is
 // not saved as a config.
@@ -45,12 +47,22 @@ export const selectSaveHelperText = (state: GarageStore) => {
   return "Tip: include wheel/tire/alignment in the name.";
 };
 
+function reportFailure(message: string, cause: unknown) {
+  console.error(message, cause);
+  useUIStore.getState().setNotice({ message });
+}
+
+// Only the newest load may fill the garage, so one that finishes after signing
+// in or out cannot show somebody else's builds.
+let latestLoad = 0;
+
 export const useGarageStore = create<GarageStore>((set, get) => ({
   configs: [],
   saveName: "",
   saveDialogOpen: false,
   loading: false,
-  maxSaves: 5,
+  saving: false,
+  maxSaves: DEFAULT_MAX_SAVES,
   // Whose garage is showing; null is the signed-out, this-browser-only garage.
   userId: null,
 
@@ -59,14 +71,16 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
   setMaxSaves: (max) => set({ maxSaves: max }),
 
   fetchConfigs: async (userId) => {
-    set({ loading: true, userId });
+    const load = ++latestLoad;
+    const isSameGarage = get().userId === userId;
+    set({ loading: true, userId, configs: isSameGarage ? get().configs : [] });
     try {
       const rows = userId ? await listGarageConfigs(userId) : await listLocalConfigs();
-      set({ configs: rows });
+      if (load === latestLoad) set({ configs: rows });
     } catch (e) {
-      console.error("Failed to load garage configs", e);
+      if (load === latestLoad) reportFailure(STRINGS.notices.garageLoadFailed, e);
     } finally {
-      set({ loading: false });
+      if (load === latestLoad) set({ loading: false });
     }
   },
 
@@ -77,11 +91,14 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
     if (!trimmedName || trimmedName.length < MIN_CONFIG_NAME_LENGTH) return;
     if (selectNameTaken(state)) return;
     if (selectIsAtLimit(state)) return;
+    if (state.saving) return;
 
+    set({ saving: true });
     try {
       const saved = userId
         ? await createGarageConfig({ userId, name: trimmedName, payload })
         : await createLocalConfig({ name: trimmedName, payload });
+      if (get().userId !== userId) return;
 
       set((s) => ({
         configs: [{ ...saved, payload }, ...s.configs],
@@ -89,7 +106,9 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
 
       get().resetSaveDialog();
     } catch (e) {
-      console.error("Garage save failed", { userId, name }, e);
+      reportFailure(STRINGS.notices.garageSaveFailed, e);
+    } finally {
+      set({ saving: false });
     }
   },
 
@@ -109,7 +128,7 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
 
       get().resetSaveDialog();
     } catch (e) {
-      console.error("Garage overwrite failed", { configId }, e);
+      reportFailure(STRINGS.notices.garageSaveFailed, e);
     }
   },
 
@@ -120,7 +139,7 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
         configs: state.configs.filter((c) => c.id !== configId),
       }));
     } catch (e) {
-      console.error("Garage delete failed", { configId }, e);
+      reportFailure(STRINGS.notices.garageDeleteFailed, e);
     }
   },
 
