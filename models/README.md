@@ -93,7 +93,7 @@ and every run starts from it, so this one is safe to repeat.
 The front lip, rear lip and paired side skirts are newly authored interpretations
 of the NA W-Type kit, using the manufacturer's product photos as visual references.
 They are not official meshes or dimensionally verified replicas. Each component
-is a separate `Wings West W-Type Inspired` choice in the existing selectors.
+is a separate `WW Inspired` choice in the existing selectors.
 The bumper exports contain their stock upper sections and running lamps; skirts retain
 the original rocker backing. Original glazing, handle and lamp materials remain.
 Side markers are rebuilt at the stock positions to follow the new valances, and the
