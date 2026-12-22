@@ -183,3 +183,10 @@ and `scripts/clean-wheel-faces.py` repairs faces, centre caps and over-long hard
 Each writes only its own parts, which were then joined into one file per wheel.
 Running the splitter again overwrites that work, so both passes have to follow it.
 The originals in `models/wheels/` are unchanged.
+
+## Door mirrors
+
+The stock mirrors were part of the fixed shell. `scripts/split-na-stock-mirrors.py` moved
+them, face for face, into `Stock • mirrors`, so the shell plus `mirrors/stock.glb` is the
+original body. The door skin is whole underneath. The NC, which borrows the NA shell, loads
+the same stock file. The script stops if the mirrors are already out.

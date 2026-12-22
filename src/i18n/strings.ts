@@ -209,6 +209,7 @@ export const STRINGS = {
       wing: "Spoiler",
       headlights: "Headlights",
       rack: "Boot Rack",
+      mirrors: "Mirrors",
     },
     bodyLoadFailed: "Couldn’t load the selected bodywork.",
     bodyLoadFailedPrevious: "Couldn’t load the selected bodywork. Previous bodywork is still shown.",

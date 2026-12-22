@@ -3,7 +3,7 @@ import { STRINGS } from "@/i18n/strings";
 
 export const BODY_SLOTS = [
   "bumperFront", "bumperRear", "fendersFront", "flaresFront", "flaresRear",
-  "skirts", "roof", "wing", "headlights", "rack",
+  "skirts", "roof", "wing", "headlights", "rack", "mirrors",
 ] as const;
 
 export type BodySlot = (typeof BODY_SLOTS)[number];
@@ -110,6 +110,9 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   rack: [
     stockPart(),
     { value: "luggage", label: STRINGS.car.bodyPartNames.Rack, model: "/body/na/rack/luggage.glb", fits: ["na"] },
+  ],
+  mirrors: [
+    naStockPart("mirrors"), stockPart(WHOLE_SHELL),
   ],
 };
 

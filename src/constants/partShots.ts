@@ -30,5 +30,6 @@ export const PART_SHOTS: Record<FocusTarget, PartShot> = {
   wing: { focus: [0.85, 0.3, 0], azimuthDeg: -60, elevationDeg: 20, distanceFt: 11 },
   headlights: { focus: [-0.75, 0.1, 0.3], azimuthDeg: 55, elevationDeg: 12, distanceFt: 10 },
   rack: { focus: [0.75, 0.4, 0], azimuthDeg: -45, elevationDeg: 30, distanceFt: 11 },
+  mirrors: { focus: [-0.03, 0.3, 1], azimuthDeg: 40, elevationDeg: 12, distanceFt: 7 },
   wheels: { focus: [-0.55, -0.4, 0.9], azimuthDeg: 25, elevationDeg: 4, distanceFt: 9 },
 };
