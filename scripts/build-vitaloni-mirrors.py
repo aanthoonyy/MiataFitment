@@ -14,17 +14,16 @@ import math
 import sys
 from pathlib import Path
 
-import bmesh
-import bpy
 import numpy as np
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit_panels import build_kit, reference  # noqa: E402
+from mirror_parts import (  # noqa: E402
+    AROUND, GASKET_THICKNESS, DoorMount, add_part, eased, join_parts, loft, mirror_materials, ring,
+)
 
-AROUND = 40
 STEPS_PER_STATION = 3
-SHARP_ANGLE_DEG = 38
 
 # Stations from rim to arm end: outer and inner plan points (a, f), half height, and the
 # superellipse powers of the outer and inner halves. The inner half squares up first, which
@@ -74,14 +73,11 @@ HINGE_BEVEL = .05
 HINGE_TOE = .1
 HINGE_SCREW_RADIUS, HINGE_SLOT_HALF_WIDTH = .2, .03
 FIXING_SCREW_U, FIXING_SCREW_RADIUS = .5, .15
-GASKET_MARGIN, GASKET_THICKNESS = .05, .09
-# How far the gasket reaches past the skin, so its edge never shows a gap.
-GASKET_SINK = .03
+GASKET_MARGIN = .05
 
 # Over the stock mirror's fixing holes, directly below the belt moulding, where the NA
 # owners' photos show the foot.
-MOUNT_Y, MOUNT_Z = 75.0, 3.85
-DOOR_PROBE = .55
+MOUNT_Y = 75.0
 # The door leans back about 50 degrees here; the hinge lets the arm down to this rise,
 # read from a photo of an NA taken straight from the front.
 ARM_RISE_DEG = 30.0
@@ -95,127 +91,18 @@ VARIANTS = [
 ]
 
 
-def finish(name, color, metallic, roughness):
-    material = bpy.data.materials.get(name) or bpy.data.materials.new(name)
-    material.use_nodes = True
-    shader = material.node_tree.nodes['Principled BSDF']
-    shader.inputs['Base Color'].default_value = (*color, 1)
-    shader.inputs['Metallic'].default_value = metallic
-    shader.inputs['Roughness'].default_value = roughness
-    return material
-
-
-def mirror_materials(materials):
-    return {
-        **materials,
-        'black': finish('Miata_Mirror_BlackPlastic', (.012, .012, .013), 0, .42),
-        'polished': finish('Miata_Mirror_Chrome', (.78, .78, .8), 1, .09),
-        'steel': finish('Miata_Mirror_Screw', (.35, .35, .36), 1, .35),
-        'glass': bpy.data.materials['Miata_Mirror_Glass'],
-    }
-
-
-def ring(half_width, half_height, outer_power=2, inner_power=2):
-    """A closed superellipse as (across, up) pairs; its two halves may differ in power."""
-    angles = np.linspace(0, 2 * math.pi, AROUND, endpoint=False)
-    across, up = np.cos(angles), np.sin(angles)
-    power = np.where(across > 0, inner_power, outer_power)
-    return np.stack([
-        np.sign(across) * np.abs(across) ** (2 / power) * half_width,
-        np.sign(up) * np.abs(up) ** (2 / power) * half_height,
-    ], axis=1)
-
-
-def eased(table, steps):
-    """Catmull-Rom interpolation down the rows of a station table."""
-    padded = np.vstack([2 * table[0] - table[1], table, 2 * table[-1] - table[-2]])
-    rows = []
-    for before, start, end, after in zip(padded, padded[1:], padded[2:], padded[3:]):
-        for t in np.arange(steps) / steps:
-            rows.append(.5 * (2 * start + (end - before) * t + (2 * before - 5 * start + 4 * end - after) * t ** 2
-                              + (3 * start - before - 3 * end + after) * t ** 3))
-    return np.array(rows + [table[-1]])
-
-
-def loft(rings, cap_start=False, cap_end=False):
-    """Points and faces through equal-length closed rings."""
-    size = len(rings[0])
-    faces = [
-        (start + i, start + (i + 1) % size, start + size + (i + 1) % size, start + size + i)
-        for start in range(0, size * (len(rings) - 1), size) for i in range(size)
-    ]
-    if cap_start:
-        faces.append(tuple(range(size))[::-1])
-    if cap_end:
-        faces.append(tuple(range(size * (len(rings) - 1), size * len(rings))))
-    return np.vstack(rings), faces
-
-
-class Mount:
-    """Where one mirror sits: places foot and housing points on the +X door, then mirrors them."""
+class VitaloniMount(DoorMount):
+    """The door mount, plus the tilted housing hanging on its hinge."""
 
     def __init__(self, side, door):
-        self.side = side
-        self.door = door
-        point = self._skin(MOUNT_Z)
-        slope = self._skin(MOUNT_Z + DOOR_PROBE) - self._skin(MOUNT_Z - DOOR_PROBE)
-        self.up = np.array(slope) / np.linalg.norm(slope)
-        self.out = np.cross((0, 1, 0), self.up)
-        # A flat foot on a crowned door: its middle clears the skin by the whole gasket.
-        self.origin = np.array(point) + self.out * GASKET_THICKNESS - np.array((0, FOOT_LENGTH / 2, 0))
+        super().__init__(side, door, MOUNT_Y, FOOT_LENGTH)
         self.lean_rad = math.atan2(self.out[2], self.out[0]) - math.radians(ARM_RISE_DEG)
-
-    def _skin(self, z):
-        hit, *_ = self.door.ray_cast(Vector((60, MOUNT_Y, z)), Vector((-1, 0, 0)), 60)
-        return hit
-
-    def world(self, u, v, w):
-        points = self.origin + np.outer(u, (0, 1, 0)) + np.outer(v, self.up) + np.outer(w, self.out)
-        return points * (self.side, 1, 1)
-
-    def on_skin(self, u, v):
-        """Foot plan points dropped along the foot's normal onto the door."""
-        points = self.world(u, v, np.full(len(u), 1.0)) * (self.side, 1, 1)
-        inward = Vector(-self.out)
-        dropped = [self.door.ray_cast(Vector(point), inward, 4)[0] for point in points]
-        return (np.array(dropped) - self.out * GASKET_SINK) * (self.side, 1, 1)
 
     def housing(self, a, f, c):
         plan = np.stack([a, f], axis=1) - FOOT_REAR_AT
         u, w = plan @ FOOT_FORWARD, plan @ FOOT_OUTWARD - HINGE_HEIGHT
         cos, sin = math.cos(self.lean_rad), math.sin(self.lean_rad)
         return self.world(u, c * cos - w * sin, HINGE_HEIGHT + w * cos + c * sin)
-
-
-def add_part(name, collection, points, faces, material, facing=None):
-    """A smooth mesh with creases kept sharp; open sheets are turned towards `facing`."""
-    data = bpy.data.meshes.new(name)
-    data.from_pydata(points.tolist(), [], faces)
-    data.materials.append(material)
-    bm = bmesh.new()
-    bm.from_mesh(data)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0005)
-    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=.0005)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    if facing is not None and sum(face.normal.dot(Vector(facing)) * face.calc_area() for face in bm.faces) < 0:
-        bmesh.ops.reverse_faces(bm, faces=bm.faces)
-    bmesh.ops.triangulate(bm, faces=[face for face in bm.faces if len(face.verts) > 4])
-    bm.to_mesh(data)
-    bm.free()
-    data.polygons.foreach_set('use_smooth', [True] * len(data.polygons))
-    data.set_sharp_from_angle(angle=math.radians(SHARP_ANGLE_DEG))
-    obj = bpy.data.objects.new(name, data)
-    collection.objects.link(obj)
-    obj['fitted'] = True
-    obj['authored'] = True
-
-
-def join_parts(collection):
-    """One mesh for the pair, so the app draws it once per material instead of once per piece."""
-    pieces = list(collection.objects)
-    pieces[0].name = pieces[0].data.name = collection.name
-    with bpy.context.temp_override(active_object=pieces[0], object=pieces[0], selected_editable_objects=pieces):
-        bpy.ops.object.join()
 
 
 def rim_ring(mount, inset, forward):
@@ -348,7 +235,7 @@ def mirrors_builder(finish_key):
         door = reference(['NA • Fixed shell'])
         for side, letter in ((-1, 'L'), (1, 'R')):
             name = f'{collection.name}_{letter}'
-            mount = Mount(side, door)
+            mount = VitaloniMount(side, door)
             build_housing(name, collection, mount, finish_key, materials)
             build_glass(name, collection, mount, materials)
             build_foot(name, collection, mount, materials)
