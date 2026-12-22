@@ -236,6 +236,26 @@ panels and two feet stand on the lid.
 blender -b --python-exit-code 1 --python scripts/build-racing-beat.py -- build/racing-beat
 ```
 
+## VeilSide, Goda and RS Aizawa parts
+
+`scripts/crease_panels.py` holds what these three share: skins with real openings, crisp creases, and
+the stock nose's surface carried across its lamp holes.
+
+`scripts/build-veilside.py` builds the VeilSide Combat Model front, side steps, rear under spoiler
+and trunk spoiler. The front replaces the whole nose: the stock lamps move below the old groove,
+sitting as deep in the new skin as in the stock one. No photo shows the middle of the rear spoiler
+clearly, so the plain valance and tail pipe there are estimates.
+
+`scripts/build-goda.py` builds Goda Bankin's front and `scripts/build-rs-aizawa.py` RS Aizawa's,
+with its nose duct. Both keep the stock lamps. The Aizawa car's splitter and overfenders are left
+out, so its front meets the stock fenders.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-veilside.py -- build/veilside
+blender -b --python-exit-code 1 --python scripts/build-goda.py -- build/goda
+blender -b --python-exit-code 1 --python scripts/build-rs-aizawa.py -- build/rs-aizawa
+```
+
 ## East Bear Master Piece kit
 
 `scripts/build-east-bear.py` builds the front bumper, side skirts and rear bumper of East Bear
