@@ -13,6 +13,14 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      output: {
+        // Libraries change far less often than the app, so a deploy leaves them cached.
+        manualChunks: {
+          three: ["three"],
+          supabase: ["@supabase/supabase-js"],
+          react: ["react", "react-dom", "react-router-dom"],
+        },
+      },
       onwarn(warning, warn) {
         if (warning.code === "TS6133") return
         warn(warning)

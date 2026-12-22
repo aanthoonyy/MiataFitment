@@ -1,13 +1,17 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./provider/AuthProvider";
 
 import VisualizerPage from "@/pages/VisualizerPage";
-import LoginPage from "@/components/LoginPage";
-import ResetPasswordPage from "@/pages/ResetPasswordPage";
+
+// Most visits never sign in, so these arrive only when opened.
+const LoginPage = lazy(() => import("@/components/LoginPage"));
+const ResetPasswordPage = lazy(() => import("@/pages/ResetPasswordPage"));
 
 const App = () => {
   return (
     <AuthProvider>
+      <Suspense fallback={<div className="aero-sky fixed inset-0" />}>
       <Routes>
         <Route path="/" element={<VisualizerPage />} />
         {/* Old share links point here; keep their query string. */}
@@ -16,6 +20,7 @@ const App = () => {
         <Route path="reset-password" element={<ResetPasswordPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </AuthProvider>
   );
 };
