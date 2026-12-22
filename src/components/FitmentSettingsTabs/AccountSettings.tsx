@@ -1,4 +1,3 @@
-import React from "react";
 import { Link as RouterLink } from "react-router-dom";
 import type { User } from "@supabase/supabase-js";
 
@@ -6,15 +5,16 @@ import { Button } from "@/components/ui/button";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { useAuth } from "@/hooks/useAuth";
 import { STRINGS, t } from "@/i18n/strings";
+import { displayNameOf } from "@/utils/displayName";
 import { Garage } from "./AccountSettingsSubTabs/Garage";
-import UserSettings from "./AccountSettingsSubTabs/UserSettings";
+import { UserSettings } from "./AccountSettingsSubTabs/UserSettings";
 
 interface AccountSettingsProps {
   user: User | null;
 }
 
 // Garage tab: the guest note sits here because saved configs are what it's about.
-export const GarageSettings: React.FC<AccountSettingsProps> = ({ user }) => (
+export const GarageSettings = ({ user }: AccountSettingsProps) => (
   <div className="space-y-4">
     {user ? null : <GuestNotice />}
     <Garage userId={user?.id ?? null} />
@@ -22,17 +22,12 @@ export const GarageSettings: React.FC<AccountSettingsProps> = ({ user }) => (
 );
 
 // Settings tab: who is signed in, then preferences.
-export const PreferenceSettings: React.FC<AccountSettingsProps> = ({ user }) => (
+export const PreferenceSettings = ({ user }: AccountSettingsProps) => (
   <div className="space-y-4">
     {user ? <SignedInCard user={user} /> : <SignedOutCard />}
     <UserSettings />
   </div>
 );
-
-function displayNameOf(user: User) {
-  const metadataName = user.user_metadata?.displayName;
-  return (typeof metadataName === "string" ? metadataName : undefined) || user.email || STRINGS.account.fallbackName;
-}
 
 const SignedInCard = ({ user }: { user: User }) => {
   const { signOut } = useAuth();

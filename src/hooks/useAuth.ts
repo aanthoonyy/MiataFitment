@@ -5,7 +5,7 @@ export const AuthContext = createContext<AuthContextType>({
   user: null,
   session: null,
   loading: true,
-  signOut: async () => {},
+  signOut: () => Promise.resolve(),
 });
 
 export const useAuth = () => useContext(AuthContext);

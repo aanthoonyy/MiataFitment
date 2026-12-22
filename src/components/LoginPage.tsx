@@ -1,217 +1,146 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { AuthLayout, AuthMessage, AUTH_INPUT, AUTH_LABEL, AUTH_PRIMARY_BUTTON } from "@/components/AuthLayout";
-import { STRINGS, t } from "@/i18n/strings";
 
-import { supabase } from "@/lib/supabase";
-import { useAuth } from "@/hooks/useAuth";
-
+import { AuthField } from "@/components/AuthField";
+import { AuthLayout, AuthMessage, AUTH_PRIMARY_BUTTON } from "@/components/AuthLayout";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useAuth } from "@/hooks/useAuth";
+import { useAuthAction } from "@/hooks/useAuthAction";
+import { STRINGS, t } from "@/i18n/strings";
+import { sendPasswordReset, signIn, signUp } from "@/services/authAPI";
+import { displayNameOf } from "@/utils/displayName";
 
-export default function LoginPage() {
+type Mode = "login" | "signup" | "reset";
+
+interface ModeLinkProps {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+}
+
+function ModeLink({ label, disabled, onClick }: ModeLinkProps) {
+  return (
+    <Button
+      type="button"
+      variant="link"
+      className="h-auto w-full justify-start px-0 text-sm text-muted-foreground"
+      disabled={disabled}
+      onClick={onClick}
+    >
+      {label}
+    </Button>
+  );
+}
+
+export function LoginPage() {
   // "Create account" links arrive with ?mode=signup.
   const [searchParams] = useSearchParams();
-  const [mode, setMode] = useState<"login" | "signup" | "reset">(
-    searchParams.get("mode") === "signup" ? "signup" : "login",
-  );
+  const [mode, setMode] = useState<Mode>(searchParams.get("mode") === "signup" ? "signup" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
-
-  const [message, setMessage] = useState("");
-  const [messageType, setMessageType] = useState<"success" | "error">("success");
-  const [loading, setLoading] = useState(false);
+  const { status, loading, run, clearStatus } = useAuthAction();
 
   const { user } = useAuth();
   const navigate = useNavigate();
 
+  // Signing in arrives from Supabase, whichever tab or form it happened in.
   useEffect(() => {
     if (user) navigate("/");
   }, [user, navigate]);
 
-  const heading = STRINGS.auth.headings[mode];
-  const subheading = STRINGS.auth.subheadings[mode];
+  const needsPassword = mode !== "reset";
+  const needsName = mode === "signup";
+  const canSubmit = Boolean(email && (password || !needsPassword) && (displayName || !needsName));
 
-  const canSubmit = useMemo(() => {
-    if (mode === "login") return email.length > 0 && password.length > 0;
-    if (mode === "signup") return email.length > 0 && password.length > 0 && displayName.length > 0;
-    return email.length > 0;
-  }, [mode, email, password, displayName]);
-
-  const toggleMode = () => {
-    setMode((m) => (m === "login" ? "signup" : "login"));
-    setMessage("");
+  const switchTo = (next: Mode) => {
+    setMode(next);
+    clearStatus();
   };
 
-  const handleSignUp = async () => {
-    setLoading(true);
-    setMessage("");
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { data: { displayName } },
+  const createAccount = async () => {
+    const isCreated = await run(async () => {
+      await signUp(email, password, displayName);
+      return STRINGS.auth.accountCreated;
     });
-    setLoading(false);
-
-    if (error) {
-      setMessageType("error");
-      setMessage(t(STRINGS.auth.errorDetail, { message: error.message }));
-    } else {
-      setMessageType("success");
-      setMessage(STRINGS.auth.accountCreated);
-      setMode("login");
-      setPassword("");
-    }
+    if (!isCreated) return;
+    setMode("login");
+    setPassword("");
   };
 
-  const handleSignIn = async () => {
-    setLoading(true);
-    setMessage("");
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    setLoading(false);
-
-    if (error) {
-      setMessageType("error");
-      setMessage(t(STRINGS.auth.errorDetail, { message: error.message }));
-    } else {
-      const meta = (data.user?.user_metadata ?? {}) as { displayName?: string };
-      const name = meta.displayName || data.user?.email || STRINGS.account.fallbackName;
-      setMessageType("success");
-      setMessage(t(STRINGS.auth.loggedInAs, { name }));
-    }
+  const submitters: Record<Mode, () => Promise<unknown>> = {
+    login: () => run(async () => t(STRINGS.auth.loggedInAs, { name: displayNameOf(await signIn(email, password)) })),
+    signup: createAccount,
+    reset: () =>
+      run(async () => {
+        await sendPasswordReset(email);
+        return STRINGS.auth.resetEmailSent;
+      }),
   };
 
-  const handleResetPassword = async () => {
-    setLoading(true);
-    setMessage("");
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `https://miatafitment.com/reset-password`,
-    });
-    setLoading(false);
-
-    if (error) {
-      setMessageType("error");
-      setMessage(t(STRINGS.auth.errorDetail, { message: error.message }));
-    } else {
-      setMessageType("success");
-      setMessage(STRINGS.auth.resetEmailSent);
-    }
-  };
-
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (mode === "login") void handleSignIn();
-    else if (mode === "signup") void handleSignUp();
-    else void handleResetPassword();
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    void submitters[mode]();
   };
 
   return (
-    <AuthLayout heading={heading} subheading={subheading}>
-      <form onSubmit={onSubmit} className="space-y-4">
-        <div className="space-y-1.5">
-          <Label htmlFor="email" className={AUTH_LABEL}>
-            {STRINGS.auth.email}
-          </Label>
-          <Input
-            id="email"
-            className={AUTH_INPUT}
-            type="email"
-            autoComplete="email"
-            autoFocus
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+    <AuthLayout heading={STRINGS.auth.headings[mode]} subheading={STRINGS.auth.subheadings[mode]}>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <AuthField
+          id="email"
+          label={STRINGS.auth.email}
+          type="email"
+          autoComplete="email"
+          autoFocus
+          value={email}
+          onChange={setEmail}
+          disabled={loading}
+        />
+
+        {needsName ? (
+          <AuthField
+            id="displayName"
+            label={STRINGS.auth.displayName}
+            autoComplete="name"
+            value={displayName}
+            onChange={setDisplayName}
             disabled={loading}
           />
-        </div>
+        ) : null}
 
-        {mode === "signup" && (
-          <div className="space-y-1.5">
-            <Label htmlFor="displayName" className={AUTH_LABEL}>
-              {STRINGS.auth.displayName}
-            </Label>
-            <Input
-              id="displayName"
-              className={AUTH_INPUT}
-              autoComplete="name"
-              required
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-              disabled={loading}
-            />
-          </div>
-        )}
-
-        {(mode === "login" || mode === "signup") && (
-          <div className="space-y-1.5">
-            <Label htmlFor="password" className={AUTH_LABEL}>
-              {STRINGS.auth.password}
-            </Label>
-            <Input
-              id="password"
-              className={AUTH_INPUT}
-              type="password"
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={loading}
-            />
-          </div>
-        )}
+        {needsPassword ? (
+          <AuthField
+            id="password"
+            label={STRINGS.auth.password}
+            type="password"
+            autoComplete={mode === "login" ? "current-password" : "new-password"}
+            value={password}
+            onChange={setPassword}
+            disabled={loading}
+          />
+        ) : null}
 
         <Button type="submit" className={`w-full ${AUTH_PRIMARY_BUTTON}`} disabled={loading || !canSubmit}>
           {STRINGS.auth.submit[mode]}
         </Button>
 
         <div className="space-y-1">
-          {mode === "login" && (
-            <Button
-              type="button"
-              variant="link"
-              className="h-auto w-full justify-start px-0 text-sm text-muted-foreground"
-              disabled={loading}
-              onClick={() => {
-                setMode("reset");
-                setMessage("");
-              }}
-            >
-              {STRINGS.auth.forgotPassword}
-            </Button>
-          )}
+          {mode === "login" ? (
+            <ModeLink label={STRINGS.auth.forgotPassword} disabled={loading} onClick={() => switchTo("reset")} />
+          ) : null}
 
-          <Button
-            type="button"
-            variant="link"
-            className="h-auto w-full justify-start px-0 text-sm text-muted-foreground"
+          <ModeLink
+            label={mode === "login" ? STRINGS.auth.needAccount : STRINGS.auth.haveAccount}
             disabled={loading}
-            onClick={toggleMode}
-          >
-            {mode === "login" ? STRINGS.auth.needAccount : STRINGS.auth.haveAccount}
-          </Button>
+            onClick={() => switchTo(mode === "login" ? "signup" : "login")}
+          />
 
-          {mode === "reset" && (
-            <Button
-              type="button"
-              variant="link"
-              className="h-auto w-full justify-start px-0 text-sm text-muted-foreground"
-              disabled={loading}
-              onClick={() => {
-                setMode("login");
-                setMessage("");
-              }}
-            >
-              {STRINGS.auth.backToSignIn}
-            </Button>
-          )}
+          {mode === "reset" ? (
+            <ModeLink label={STRINGS.auth.backToSignIn} disabled={loading} onClick={() => switchTo("login")} />
+          ) : null}
         </div>
 
-        <AuthMessage message={message} type={messageType} />
+        <AuthMessage message={status?.text ?? ""} type={status?.type ?? "success"} />
       </form>
     </AuthLayout>
   );

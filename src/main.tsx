@@ -5,8 +5,10 @@ import { AuthProvider } from "./provider/AuthProvider";
 import VisualizerPage from "@/pages/VisualizerPage";
 
 // Most visits never sign in, so these arrive only when opened.
-const LoginPage = lazy(() => import("@/components/LoginPage"));
-const ResetPasswordPage = lazy(() => import("@/pages/ResetPasswordPage"));
+const LoginPage = lazy(async () => ({ default: (await import("@/components/LoginPage")).LoginPage }));
+const ResetPasswordPage = lazy(async () => ({
+  default: (await import("@/pages/ResetPasswordPage")).ResetPasswordPage,
+}));
 
 const App = () => {
   return (
