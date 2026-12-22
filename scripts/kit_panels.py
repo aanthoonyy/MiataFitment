@@ -285,6 +285,12 @@ def reference(collection_names):
     return BVHTree.FromPolygons(points, faces)
 
 
+def body_skin():
+    """The skirts, front fenders and fixed shell of whichever car is open; the NB's fenders are part of its shell."""
+    names = ('Stock • skirts', 'Stock • fenders-front', 'NA • Fixed shell', 'NB • Fixed shell')
+    return reference([name for name in names if name in bpy.data.collections])
+
+
 def bumper_plan(slot, z, forward, arch_y):
     """The stock bumper's plan curve, as a function of distance from the centreline."""
     stock = reference(['Stock • ' + slot])
@@ -338,7 +344,7 @@ def trapezoid(center, half_top, half_bottom, half_height, softness):
 
 def rocker_surface():
     """The stock body side as a smooth x(y, z), without its door seams and gaps."""
-    body = reference(['Stock • skirts', 'Stock • fenders-front', 'NA • Fixed shell'])
+    body = body_skin()
     ys, zs = np.arange(41.5, 103.01, .5), np.arange(ROCKER_TUCK_Z, -5.4, .4)
     depths = np.zeros((len(ys), len(zs)))
     for i, y in enumerate(ys):
@@ -367,7 +373,7 @@ def arch_edges():
     The arches lean and curve, so a skirt has to end along these lines: a straight
     vertical end leaves a wedge of body showing beside the tire.
     """
-    body = reference(['Stock • skirts', 'Stock • fenders-front', 'NA • Fixed shell'])
+    body = body_skin()
     zs = np.arange(ARCH_BOTTOM_Z, ARCH_TOP_Z + .01, .5)
 
     def last_skin(z, step):

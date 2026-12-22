@@ -10,7 +10,7 @@ import math
 import numpy as np
 from mathutils import Vector
 
-from kit_panels import ARCH_BOTTOM_Z, ARCH_TOP_Z, Edge, add_mesh, arch_edges, gaussian_smooth, panel, reference, rounded_loop
+from kit_panels import ARCH_BOTTOM_Z, ARCH_TOP_Z, Edge, add_mesh, arch_edges, body_skin, gaussian_smooth, panel, rounded_loop
 
 # (y, z) just below the groove that runs along the body at bumper height, front and rear.
 BODY_LINE = ((40.0, -7.55), (106.0, -8.1))
@@ -122,7 +122,7 @@ def smooth_arches():
 
 def body_side(arches):
     """The stock body side as a smooth x(y, z) out to both arches, without its shut lines."""
-    body = reference(['Stock • skirts', 'Stock • fenders-front', 'NA • Fixed shell'])
+    body = body_skin()
     rear, front = arches
     ys = np.arange(36.0, 111.01, BODY_STEP_Y)
     depths = np.empty((len(ys), len(BODY_SAMPLE_Z)))
