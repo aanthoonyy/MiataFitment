@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { Settings } from "@/types/settings";
 import type { CarModel, WheelPosition } from "@/constants/wheelPositions";
-import rollingDiameter from "../common/rollingDiameter";
+import { rollingDiameter } from "../common/rollingDiameter";
 import { axleSettings } from "@/utils/axleSettings";
 import { calculateWheelPosition } from "../common/wheelPositionCalculator";
 import { mountCarcass } from "./carcass";

@@ -11,7 +11,7 @@ import {
 } from "@/constants/wheelFinish";
 import { isThreePiece, WHEEL_DESIGNS, wheelThumbnailPath, type WheelDesign } from "@/constants/wheelDesigns";
 import { STRINGS } from "@/i18n/strings";
-import ColorWheelPicker from "./ColorWheelPicker";
+import { ColorWheelPicker } from "./ColorWheelPicker";
 
 const PRESETS = WHEEL_COLOR_PRESETS.map((preset) => ({
   ...preset,
@@ -49,7 +49,7 @@ function Segmented<T extends string>({
   );
 }
 
-const DesignThumbnail = ({ design, className }: { design: WheelDesign; className: string }) => {
+function DesignThumbnail({ design, className }: { design: WheelDesign; className: string }) {
   const src = wheelThumbnailPath(design);
   return src ? (
     <img src={src} alt="" loading="lazy" className={className} />
@@ -57,11 +57,11 @@ const DesignThumbnail = ({ design, className }: { design: WheelDesign; className
     // A design with no model has nothing to render, so it gets a plain disc.
     <div className={`${className} rounded-full border-4 border-muted-foreground/30`} />
   );
-};
+}
 
 // The current design, with a grid of every design to pick from behind it.
 // Pictures rather than a list, since names like "E05" say nothing on their own.
-const DesignPicker = () => {
+function DesignPicker() {
   const wheelDesign = useFitmentStore((state) => state.wheelDesign);
   const setWheelDesign = useFitmentStore((state) => state.setWheelDesign);
   const setFocusedPart = useUIStore((state) => state.setFocusedPart);
@@ -88,7 +88,7 @@ const DesignPicker = () => {
         <span className="text-xs text-muted-foreground">{STRINGS.wheels.changeDesign}</span>
       </button>
 
-      {open && (
+      {open ? (
         <div className="grid max-h-72 grid-cols-4 gap-1.5 overflow-y-auto rounded-md border p-1.5">
           {WHEEL_DESIGNS.map((design) => (
             <button
@@ -106,18 +106,18 @@ const DesignPicker = () => {
             >
               <DesignThumbnail design={design.value} className="aspect-square w-full" />
               <span className="w-full truncate text-center text-[10px]">{design.label}</span>
-              {design.threePiece && (
+              {design.threePiece ? (
                 <span className="absolute right-0.5 top-0.5 rounded bg-foreground/80 px-1 text-[8px] text-background">
                   {STRINGS.wheels.threePiece}
                 </span>
-              )}
+              ) : null}
             </button>
           ))}
         </div>
-      )}
+      ) : null}
     </div>
   );
-};
+}
 
 function describeFinish(finish: WheelPartFinish): string {
   const preset = PRESETS.find((p) => p.hex === finish.hex.toLowerCase());
@@ -126,7 +126,7 @@ function describeFinish(finish: WheelPartFinish): string {
 
 // One colourable part: a summary row, which opens onto presets, the surface,
 // and the colour wheel.
-const PartRow = ({
+function PartRow({
   part,
   label,
   open,
@@ -136,7 +136,7 @@ const PartRow = ({
   label: string;
   open: boolean;
   onToggle: () => void;
-}) => {
+}) {
   const finish = useFitmentStore((state) => state.appearance.wheels[part]);
   const setWheelPartFinish = useFitmentStore((state) => state.setWheelPartFinish);
 
@@ -154,7 +154,7 @@ const PartRow = ({
         <span className={`text-muted-foreground transition ${open ? "rotate-90" : ""}`}>›</span>
       </button>
 
-      {open && (
+      {open ? (
         <div className="space-y-3 border-t p-2.5">
           <div className="grid grid-cols-7 gap-1.5">
             {PRESETS.map((preset) => (
@@ -187,12 +187,12 @@ const PartRow = ({
             presets={[]}
           />
         </div>
-      )}
+      ) : null}
     </div>
   );
-};
+}
 
-const WheelFinishSettings = () => {
+export function WheelFinishSettings() {
   const threePiece = useFitmentStore((state) => isThreePiece(state.wheelDesign));
   const [openPart, setOpenPart] = useState<WheelPartRole | null>(null);
 
@@ -219,6 +219,4 @@ const WheelFinishSettings = () => {
       </div>
     </SettingsCard>
   );
-};
-
-export default WheelFinishSettings;
+}

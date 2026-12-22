@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
 import { ErrorBoundary, PageCrash } from "@/components/ErrorBoundary";
-import App from "./main";
+import { App } from "./main";
 
 const container = document.getElementById("root");
 

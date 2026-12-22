@@ -31,7 +31,7 @@ interface NumberFieldProps {
  * and "1", neither of which is a wheel width, so nothing is committed until
  * "10". Where a half-typed number is itself a real size, it waits a moment.
  */
-const NumberField = ({ id, label, value, range, onChange, disabled, className }: NumberFieldProps) => {
+function NumberField({ id, label, value, range, onChange, disabled, className }: NumberFieldProps) {
   // null while nobody is typing, when the box simply shows the value.
   const [draft, setDraft] = React.useState<string | null>(null);
   const [wasClamped, setWasClamped] = React.useState(false);
@@ -155,7 +155,7 @@ const NumberField = ({ id, label, value, range, onChange, disabled, className }:
         />
 
         {/* Phone number pads have no minus key. */}
-        {range.min < 0 && (
+        {range.min < 0 ? (
           <button
             type="button"
             tabIndex={-1}
@@ -166,7 +166,7 @@ const NumberField = ({ id, label, value, range, onChange, disabled, className }:
           >
             ±
           </button>
-        )}
+        ) : null}
 
         <button
           type="button"
@@ -180,13 +180,13 @@ const NumberField = ({ id, label, value, range, onChange, disabled, className }:
         </button>
       </div>
 
-      {wasClamped && (
+      {wasClamped ? (
         <p id={hintId} role="status" className="mt-1 text-[11px] text-brand-darker">
           {t(STRINGS.numberField.limits, { min: range.min, max: range.max })}
         </p>
-      )}
+      ) : null}
     </div>
   );
-};
+}
 
 export { NumberField };

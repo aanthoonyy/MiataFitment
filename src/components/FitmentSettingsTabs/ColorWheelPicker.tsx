@@ -30,7 +30,7 @@ interface ColorWheelPickerProps {
   presets: readonly ColorPreset[];
 }
 
-const ColorWheelPicker = ({ label, hex, onChange, presets }: ColorWheelPickerProps) => {
+export function ColorWheelPicker({ label, hex, onChange, presets }: ColorWheelPickerProps) {
   const { hueDeg, saturation, value } = hexToHsv(hex);
 
   // Anywhere on the wheel is a hue and a saturation; brightness is the
@@ -136,6 +136,4 @@ const ColorWheelPicker = ({ label, hex, onChange, presets }: ColorWheelPickerPro
       </div>
     </div>
   );
-};
-
-export default ColorWheelPicker;
+}

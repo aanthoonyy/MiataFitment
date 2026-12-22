@@ -24,10 +24,10 @@ export function Notice() {
       aria-live="polite"
       className="pointer-events-none fixed inset-x-3 top-20 z-[70] flex justify-center"
     >
-      {notice && (
+      {notice ? (
         <div className="aero-glass pointer-events-auto flex items-center gap-3 rounded-full py-2 pl-4 pr-2 text-sm font-semibold text-ink">
           <span>{notice.message}</span>
-          {notice.undo && (
+          {notice.undo ? (
             <button
               type="button"
               className="aero-gloss h-8 rounded-full px-3 text-sm font-bold"
@@ -38,7 +38,7 @@ export function Notice() {
             >
               {STRINGS.notices.undo}
             </button>
-          )}
+          ) : null}
           <button
             type="button"
             className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/80"
@@ -48,7 +48,7 @@ export function Notice() {
             <X className="h-4 w-4" />
           </button>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

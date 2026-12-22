@@ -3,7 +3,7 @@ import { Label } from "@/components/ui/label";
 import { CAR_COLOR_PRESETS } from "@/constants/carColors";
 import { useFitmentStore } from "@/stores";
 import { STRINGS } from "@/i18n/strings";
-import ColorWheelPicker from "./ColorWheelPicker";
+import { ColorWheelPicker } from "./ColorWheelPicker";
 
 const METALLIC_CHECKBOX_ID = "car-metallic";
 
@@ -12,7 +12,7 @@ const PRESETS = CAR_COLOR_PRESETS.map((preset) => ({
   label: STRINGS.car.colors[preset.key],
 }));
 
-const CarColorPicker = () => {
+export function CarColorPicker() {
   const carColor = useFitmentStore((state) => state.appearance.paint.hex);
   const setCarColor = useFitmentStore((state) => state.setCarColor);
   const carMetallic = useFitmentStore((state) => state.appearance.paint.metallic);
@@ -34,6 +34,4 @@ const CarColorPicker = () => {
       </div>
     </div>
   );
-};
-
-export default CarColorPicker;
+}

@@ -14,7 +14,7 @@ const GENERATIONS: readonly { value: CarModel; selectable: boolean }[] = [
   { value: "nd", selectable: true },
 ];
 
-const CarSelectionSettings = () => {
+export function CarSelectionSettings() {
   const model = useFitmentStore((state) => state.model);
   const setModel = useFitmentStore((state) => state.setModel);
 
@@ -54,6 +54,4 @@ const CarSelectionSettings = () => {
       <CarCustomizationSettings />
     </div>
   );
-};
-
-export default CarSelectionSettings;
+}

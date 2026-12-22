@@ -2,7 +2,7 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./provider/AuthProvider";
 
-import VisualizerPage from "@/pages/VisualizerPage";
+import { VisualizerPage } from "@/pages/VisualizerPage";
 
 // Most visits never sign in, so these arrive only when opened.
 const LoginPage = lazy(async () => ({ default: (await import("@/components/LoginPage")).LoginPage }));
@@ -10,7 +10,7 @@ const ResetPasswordPage = lazy(async () => ({
   default: (await import("@/pages/ResetPasswordPage")).ResetPasswordPage,
 }));
 
-const App = () => {
+export function App() {
   return (
     <AuthProvider>
       <Suspense fallback={<div className="aero-sky fixed inset-0" />}>
@@ -25,6 +25,4 @@ const App = () => {
       </Suspense>
     </AuthProvider>
   );
-};
-
-export default App;
+}

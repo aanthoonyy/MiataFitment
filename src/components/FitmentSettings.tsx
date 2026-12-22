@@ -11,10 +11,10 @@ import type { SettingsTab } from "@/types/stores";
 import { STRINGS } from "@/i18n/strings";
 import { useUserSettingsStore } from "@/stores/userSettingsStore";
 
-import AlignmentSettings from "@/components/FitmentSettingsTabs/AlignmentSettings";
-import WheelSettings from "@/components/FitmentSettingsTabs/WheelSettings";
-import TireSettings from "@/components/FitmentSettingsTabs/TireSettings";
-import CarSelectionSettings from "@/components/FitmentSettingsTabs/CarSelectionSettings";
+import { AlignmentSettings } from "@/components/FitmentSettingsTabs/AlignmentSettings";
+import { WheelSettings } from "@/components/FitmentSettingsTabs/WheelSettings";
+import { TireSettings } from "@/components/FitmentSettingsTabs/TireSettings";
+import { CarSelectionSettings } from "@/components/FitmentSettingsTabs/CarSelectionSettings";
 import { GarageSettings, PreferenceSettings } from "@/components/FitmentSettingsTabs/AccountSettings";
 
 const TABS: readonly { value: SettingsTab; label: string }[] = [
@@ -26,7 +26,7 @@ const TABS: readonly { value: SettingsTab; label: string }[] = [
   { value: "settings", label: STRINGS.settings.tabs.settings },
 ];
 
-const FitmentSettings = () => {
+export function FitmentSettings() {
   const activeTab = useUIStore((state) => state.activeTab);
   const setActiveTab = useUIStore((state) => state.setActiveTab);
 
@@ -113,6 +113,4 @@ const FitmentSettings = () => {
       </Tabs>
     </div>
   );
-};
-
-export default FitmentSettings;
+}

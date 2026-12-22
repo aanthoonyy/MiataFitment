@@ -6,8 +6,8 @@ import { SupportDialog } from "@/components/SupportDialog";
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import Header from "@/components/Header";
-import FitmentSettings from "@/components/FitmentSettings";
+import { Header } from "@/components/Header";
+import { FitmentSettings } from "@/components/FitmentSettings";
 import { useUIStore } from "@/stores";
 import { useFitmentStore } from "@/stores/fitmentStore";
 import { useThreeScene } from "@/hooks/useThreeScene";
@@ -15,7 +15,7 @@ import { STRINGS } from "@/i18n/strings";
 import { replaceBuild } from "@/stores/replaceBuild";
 import { parseShareParams } from "@/utils/shareableUrl";
 
-const VisualizerPage = () => {
+export function VisualizerPage() {
   const isSettingsOpen = useUIStore((s) => s.isSettingsOpen);
   const loadConfig = useFitmentStore((s) => s.loadConfig);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -66,6 +66,4 @@ const VisualizerPage = () => {
       </aside>
     </div>
   );
-};
-
-export default VisualizerPage;
+}

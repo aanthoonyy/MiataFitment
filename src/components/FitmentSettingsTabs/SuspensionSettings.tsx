@@ -32,7 +32,7 @@ const INCH_DECIMALS = 2;
 
 const snapToStep = (value: number, step: number) => Math.round(value / step) * step;
 
-const AlignmentSlider = ({
+function AlignmentSlider({
   id,
   label,
   valueText,
@@ -46,22 +46,24 @@ const AlignmentSlider = ({
   value: number;
   range: Range;
   onChange: (value: number) => void;
-}) => (
-  <Field id={id} label={label} valueText={valueText} className="space-y-2">
-    <Slider
-      id={id}
-      aria-label={label}
-      aria-valuetext={valueText}
-      value={[value]}
-      min={range.min}
-      max={range.max}
-      step={range.step}
-      onValueChange={([next = value]) => onChange(next)}
-    />
-  </Field>
-);
+}) {
+  return (
+    <Field id={id} label={label} valueText={valueText} className="space-y-2">
+      <Slider
+        id={id}
+        aria-label={label}
+        aria-valuetext={valueText}
+        value={[value]}
+        min={range.min}
+        max={range.max}
+        step={range.step}
+        onValueChange={([next = value]) => onChange(next)}
+      />
+    </Field>
+  );
+}
 
-const SuspensionSettings = ({ title, axle }: SuspensionSettingsProps) => {
+export function SuspensionSettings({ title, axle }: SuspensionSettingsProps) {
   const keys = ALIGNMENT_KEYS[axle];
   const model = useFitmentStore((state) => state.model);
   const [rideHeightFt, setRideHeight] = useSetting(keys.rideHeightFt);
@@ -130,6 +132,4 @@ const SuspensionSettings = ({ title, axle }: SuspensionSettingsProps) => {
       </div>
     </SettingsCard>
   );
-};
-
-export default SuspensionSettings;
+}

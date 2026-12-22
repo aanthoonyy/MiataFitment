@@ -7,10 +7,10 @@ import {
   WHEEL_OFFSET_RANGE_MM,
   WHEEL_SPACER_RANGE_MM,
 } from "@/constants/settingRanges";
-import AxleNumberFields, { type AxleFieldSpec } from "./AxleNumberFields";
-import MatchFrontToggle from "./MatchFrontToggle";
-import ResetFitmentButton from "./ResetFitmentButton";
-import WheelFinishSettings from "./WheelFinishSettings";
+import { AxleNumberFields, type AxleFieldSpec } from "./AxleNumberFields";
+import { MatchFrontToggle } from "./MatchFrontToggle";
+import { ResetFitmentButton } from "./ResetFitmentButton";
+import { WheelFinishSettings } from "./WheelFinishSettings";
 import { STRINGS } from "@/i18n/strings";
 
 const WHEEL_FIELDS: readonly AxleFieldSpec[] = [
@@ -44,7 +44,7 @@ const WHEEL_FIELDS: readonly AxleFieldSpec[] = [
   },
 ];
 
-const WheelSettings = () => {
+export function WheelSettings() {
   const matchWheels = useFitmentStore((state) => state.matchWheels);
   const setMatchWheels = useFitmentStore((state) => state.setMatchWheels);
 
@@ -75,6 +75,4 @@ const WheelSettings = () => {
       <ResetFitmentButton />
     </>
   );
-};
-
-export default WheelSettings;
+}

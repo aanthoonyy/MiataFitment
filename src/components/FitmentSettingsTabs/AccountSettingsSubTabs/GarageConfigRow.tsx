@@ -3,16 +3,20 @@ import type { SavedConfig } from "@/types/garage";
 import { payloadToPreview } from "@/utils/garagePayload";
 import { STRINGS } from "@/i18n/strings";
 
-export function ConfigRow(props: { config: SavedConfig; onLoad: () => void; onDelete: () => void }) {
-  const { config: c, onLoad, onDelete } = props;
+interface ConfigRowProps {
+  config: SavedConfig;
+  onLoad: () => void;
+  onDelete: () => void;
+}
 
-  const derivedPreview = payloadToPreview(c.payload);
+export function ConfigRow({ config, onLoad, onDelete }: ConfigRowProps) {
+  const derivedPreview = payloadToPreview(config.payload);
 
   return (
     <div className="flex flex-col rounded-xl border border-zinc-200 bg-white">
       <div className="p-3">
         <div className="flex items-center gap-2">
-          <div className="truncate text-sm font-medium">{c.name}</div>
+          <div className="truncate text-sm font-medium">{config.name}</div>
         </div>
 
         {derivedPreview ? (

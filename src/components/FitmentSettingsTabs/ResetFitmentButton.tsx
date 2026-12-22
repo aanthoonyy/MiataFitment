@@ -5,7 +5,7 @@ import { STRINGS } from "@/i18n/strings";
 import { useFitmentStore } from "@/stores";
 import { replaceBuild } from "@/stores/replaceBuild";
 
-const ResetFitmentButton = () => {
+export function ResetFitmentButton() {
   const resetSettings = useFitmentStore((state) => state.resetSettings);
 
   return (
@@ -18,6 +18,4 @@ const ResetFitmentButton = () => {
       {STRINGS.settings.resetFitment}
     </Button>
   );
-};
-
-export default ResetFitmentButton;
+}

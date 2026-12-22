@@ -8,13 +8,13 @@ interface MatchFrontToggleProps {
   onChange: (checked: boolean) => void;
 }
 
-const MatchFrontToggle = ({ id, checked, onChange }: MatchFrontToggleProps) => (
-  <div className="flex items-center gap-2">
-    <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(value === true)} />
-    <Label htmlFor={id} className="text-xs text-muted-foreground">
-      {STRINGS.wheels.matchFront}
-    </Label>
-  </div>
-);
-
-export default MatchFrontToggle;
+export function MatchFrontToggle({ id, checked, onChange }: MatchFrontToggleProps) {
+  return (
+    <div className="flex items-center gap-2">
+      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(value === true)} />
+      <Label htmlFor={id} className="text-xs text-muted-foreground">
+        {STRINGS.wheels.matchFront}
+      </Label>
+    </div>
+  );
+}

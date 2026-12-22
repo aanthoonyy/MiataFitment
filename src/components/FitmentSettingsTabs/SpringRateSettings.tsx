@@ -20,7 +20,7 @@ function closestPreset(springRateLbIn: number): SpringPreset {
   );
 }
 
-const SpringRateSettings = () => {
+export function SpringRateSettings() {
   const [springRateLbIn, setSpringRateLbIn] = useSetting("springRateLbIn");
 
   const selected = closestPreset(springRateLbIn);
@@ -67,6 +67,4 @@ const SpringRateSettings = () => {
       </div>
     </SettingsCard>
   );
-};
-
-export default SpringRateSettings;
+}

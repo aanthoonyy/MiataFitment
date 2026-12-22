@@ -18,7 +18,7 @@ import { SaveConfigRow } from "./GarageSaveConfigRow";
 import { readFitmentConfig } from "@/utils/fitmentConfig";
 import { replaceBuild } from "@/stores/replaceBuild";
 
-export const Garage: React.FC<GarageProps> = ({ userId }) => {
+export function Garage({ userId }: GarageProps) {
   const loadConfig = useFitmentStore((s) => s.loadConfig);
 
   const configs = useGarageStore((s) => s.configs);
@@ -96,4 +96,4 @@ export const Garage: React.FC<GarageProps> = ({ userId }) => {
       )}
     </SettingsCard>
   );
-};
+}

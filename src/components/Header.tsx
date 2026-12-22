@@ -13,7 +13,7 @@ const COPIED_FEEDBACK_MS = 2000;
 const ICON_BUTTON =
   "flex h-9 items-center justify-center gap-1.5 rounded-full px-3 text-ink transition-colors hover:bg-white/80 [&_svg]:h-4 [&_svg]:w-4";
 
-const Header = () => {
+export function Header() {
   const isSettingsOpen = useUIStore((s) => s.isSettingsOpen);
   const toggleSettings = useUIStore((s) => s.toggleSettings);
   const setSupportOpen = useUIStore((s) => s.setSupportOpen);
@@ -60,7 +60,7 @@ const Header = () => {
           aria-label={STRINGS.visualizer.copyShareLink}
         >
           {copied ? <Check /> : <Share2 />}
-          {copied && <span className="text-sm font-semibold">{STRINGS.visualizer.copied}</span>}
+          {copied ? <span className="text-sm font-semibold">{STRINGS.visualizer.copied}</span> : null}
         </button>
 
         <button
@@ -76,6 +76,4 @@ const Header = () => {
       </div>
     </div>
   );
-};
-
-export default Header;
+}

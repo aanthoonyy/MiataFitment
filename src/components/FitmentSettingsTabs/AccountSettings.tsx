@@ -14,22 +14,26 @@ interface AccountSettingsProps {
 }
 
 // Garage tab: the guest note sits here because saved configs are what it's about.
-export const GarageSettings = ({ user }: AccountSettingsProps) => (
-  <div className="space-y-4">
-    {user ? null : <GuestNotice />}
-    <Garage userId={user?.id ?? null} />
-  </div>
-);
+export function GarageSettings({ user }: AccountSettingsProps) {
+  return (
+    <div className="space-y-4">
+      {user ? null : <GuestNotice />}
+      <Garage userId={user?.id ?? null} />
+    </div>
+  );
+}
 
 // Settings tab: who is signed in, then preferences.
-export const PreferenceSettings = ({ user }: AccountSettingsProps) => (
-  <div className="space-y-4">
-    {user ? <SignedInCard user={user} /> : <SignedOutCard />}
-    <UserSettings />
-  </div>
-);
+export function PreferenceSettings({ user }: AccountSettingsProps) {
+  return (
+    <div className="space-y-4">
+      {user ? <SignedInCard user={user} /> : <SignedOutCard />}
+      <UserSettings />
+    </div>
+  );
+}
 
-const SignedInCard = ({ user }: { user: User }) => {
+function SignedInCard({ user }: { user: User }) {
   const { signOut } = useAuth();
 
   return (
@@ -42,30 +46,36 @@ const SignedInCard = ({ user }: { user: User }) => {
       </div>
     </SettingsCard>
   );
-};
+}
 
-const AuthButtons = () => (
-  <div className="flex gap-2">
-    <Button asChild size="sm" className="aero-gloss rounded-full font-bold">
-      <RouterLink to="/login?mode=signup">{STRINGS.account.createAccount}</RouterLink>
-    </Button>
-    <Button asChild size="sm" variant="outline" className="rounded-full">
-      <RouterLink to="/login">{STRINGS.account.signIn}</RouterLink>
-    </Button>
-  </div>
-);
+function AuthButtons() {
+  return (
+    <div className="flex gap-2">
+      <Button asChild size="sm" className="aero-gloss rounded-full font-bold">
+        <RouterLink to="/login?mode=signup">{STRINGS.account.createAccount}</RouterLink>
+      </Button>
+      <Button asChild size="sm" variant="outline" className="rounded-full">
+        <RouterLink to="/login">{STRINGS.account.signIn}</RouterLink>
+      </Button>
+    </div>
+  );
+}
 
-const SignedOutCard = () => (
-  <SettingsCard title={STRINGS.account.title}>
-    <p className="mb-3 text-sm text-muted-foreground">{STRINGS.account.signedOut}</p>
-    <AuthButtons />
-  </SettingsCard>
-);
+function SignedOutCard() {
+  return (
+    <SettingsCard title={STRINGS.account.title}>
+      <p className="mb-3 text-sm text-muted-foreground">{STRINGS.account.signedOut}</p>
+      <AuthButtons />
+    </SettingsCard>
+  );
+}
 
 // Signed-out visitors keep everything in this browser; say so, and offer the fix.
-const GuestNotice = () => (
-  <SettingsCard title={STRINGS.account.guestNoticeTitle} className="bg-gradient-to-b from-white/90 to-sky/60">
-    <p className="mb-3 text-xs text-muted-foreground">{STRINGS.account.guestNotice}</p>
-    <AuthButtons />
-  </SettingsCard>
-);
+function GuestNotice() {
+  return (
+    <SettingsCard title={STRINGS.account.guestNoticeTitle} className="bg-gradient-to-b from-white/90 to-sky/60">
+      <p className="mb-3 text-xs text-muted-foreground">{STRINGS.account.guestNotice}</p>
+      <AuthButtons />
+    </SettingsCard>
+  );
+}

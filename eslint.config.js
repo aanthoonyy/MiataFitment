@@ -8,7 +8,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 
-// Stage 1: everything that should block a commit today. See DRAFT-STANDARD.md for the why.
+// CONVENTIONS.md says why; this file is the part a tool can check.
 
 // CONVENTIONS.md rules that no off-the-shelf rule covers. The numbers are its sections.
 export const HOUSE_RULES = [
@@ -46,6 +46,14 @@ export const HOUSE_RULES = [
     selector:
       "JSXAttribute[name.name=/^(alt|title|label|placeholder|aria-label|aria-description)$/] > Literal[value=/[A-Za-z]/]",
     message: "§6: text people read comes from STRINGS.",
+  },
+  {
+    selector: ":matches(JSXElement, JSXFragment) > JSXExpressionContainer > LogicalExpression[operator='&&']",
+    message: "§19: use `condition ? <Thing /> : null`. A falsy 0 on the left of && is drawn on the page.",
+  },
+  {
+    selector: "ExportDefaultDeclaration",
+    message: "§19: export by name, so a component is called the same thing everywhere.",
   },
 ];
 
@@ -106,6 +114,9 @@ export default [
       "@typescript-eslint/no-misused-promises": "error",
       "@typescript-eslint/switch-exhaustiveness-check": ["error", { considerDefaultExhaustiveForUnions: false }],
       eqeqeq: ["error", "always"],
+      "no-nested-ternary": "error",
+      "react/function-component-definition": ["error", { namedComponents: "function-declaration" }],
+      "react/no-unstable-nested-components": ["error", { allowAsProps: true }],
 
       // House style
       "@typescript-eslint/consistent-type-imports": "error",

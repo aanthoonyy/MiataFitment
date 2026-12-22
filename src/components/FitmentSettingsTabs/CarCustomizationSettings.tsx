@@ -6,11 +6,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { bodyPartsFor, slotsWithChoices, type BodySlot } from "@/constants/bodyParts";
 import { useFitmentStore, useUIStore } from "@/stores";
 import { STRINGS } from "@/i18n/strings";
-import CarColorPicker from "./CarColorPicker";
+import { CarColorPicker } from "./CarColorPicker";
 
 // One slot of bodywork. Which slot is the parent's to say; everything about
 // what is in it comes from the store.
-const BodyPartSelect = ({ slot }: { slot: BodySlot }) => {
+function BodyPartSelect({ slot }: { slot: BodySlot }) {
   const id = useId();
   const model = useFitmentStore((state) => state.model);
   const selected = useFitmentStore((state) => state.appearance.parts[slot]);
@@ -42,7 +42,7 @@ const BodyPartSelect = ({ slot }: { slot: BodySlot }) => {
       </Select>
     </div>
   );
-};
+}
 
 export function CarCustomizationSettings() {
   const model = useFitmentStore((state) => state.model);
