@@ -90,6 +90,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       fits: ["na"],
     },
     {
+      value: "racing-beat",
+      label: STRINGS.car.bodyPartNames.RacingBeat,
+      model: "/body/na/bumper-front/racing-beat.glb",
+      fits: ["na"],
+    },
+    {
       value: "rs-active-1",
       label: STRINGS.car.bodyPartNames.RSActive1,
       model: "/body/na/bumper-front/rs-active-1.glb",
@@ -153,6 +159,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       value: "us-racing-sports",
       label: STRINGS.car.bodyPartNames.USRacingSports,
       model: "/body/na/bumper-rear/us-racing-sports.glb",
+      fits: ["na"],
+    },
+    {
+      value: "racing-beat",
+      label: STRINGS.car.bodyPartNames.RacingBeat,
+      model: "/body/na/bumper-rear/racing-beat.glb",
       fits: ["na"],
     },
     {
@@ -225,6 +237,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       fits: ["na"],
     },
     {
+      value: "racing-beat",
+      label: STRINGS.car.bodyPartNames.RacingBeat,
+      model: "/body/na/skirts/racing-beat.glb",
+      fits: ["na"],
+    },
+    {
       value: "rs-active",
       label: STRINGS.car.bodyPartNames.RSActive,
       model: "/body/na/skirts/rs-active.glb",
@@ -262,6 +280,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       value: "us-racing-sports",
       label: STRINGS.car.bodyPartNames.USRacingSports,
       model: "/body/na/wing/us-racing-sports.glb",
+      fits: ["na"],
+    },
+    {
+      value: "racing-beat",
+      label: STRINGS.car.bodyPartNames.RacingBeat,
+      model: "/body/na/wing/racing-beat.glb",
       fits: ["na"],
     },
     {
@@ -328,15 +352,16 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "garage-vary-n",
     "mazdaspeed-type-2",
     "us-racing-sports",
+    "racing-beat",
     "rs-active-1",
     "rs-active-2",
     "rs-active-3",
     "dcuatro",
     "tbo-lip",
   ],
-  bumperRear: ["bn", "wings-west", "garage-vary-n", "us-racing-sports", "rs-active-1"],
-  skirts: ["bn", "wings-west", "garage-vary-n", "mazdaspeed-type-2", "us-racing-sports", "rs-active"],
-  wing: ["lip-1", "mazdaspeed-type-2", "us-racing-sports", "rs-active-1"],
+  bumperRear: ["bn", "wings-west", "garage-vary-n", "us-racing-sports", "racing-beat", "rs-active-1"],
+  skirts: ["bn", "wings-west", "garage-vary-n", "mazdaspeed-type-2", "us-racing-sports", "racing-beat", "rs-active"],
+  wing: ["lip-1", "mazdaspeed-type-2", "us-racing-sports", "racing-beat", "rs-active-1"],
   mirrors: ["vitaloni-california", "vitaloni-california-black", "vitaloni-california-chrome"],
 };
 

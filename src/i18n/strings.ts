@@ -173,6 +173,7 @@ export const STRINGS = {
       GarageVaryN: "Garage Vary Type-N Inspired",
       MazdaspeedType2: "Mazdaspeed A-Spec Type II Inspired",
       USRacingSports: "US Racing Sports Inspired",
+      RacingBeat: "Racing Beat Inspired",
       RSActive: "RS Active Inspired",
       RSActive1: "RS Active Type I Inspired",
       RSActive2: "RS Active Type II Inspired",
