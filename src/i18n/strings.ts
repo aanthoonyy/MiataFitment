@@ -177,6 +177,7 @@ export const STRINGS = {
       Bomex: "Bomex Inspired",
       BomexBigMouth: "Bomex Big Mouth Inspired",
       Bomex2Light: "Bomex 2Light Inspired",
+      M21001: "M2 1001 Inspired",
       RacingBeat: "Racing Beat Inspired",
       RSActive: "RS Active Inspired",
       RSActive1: "RS Active Type I Inspired",

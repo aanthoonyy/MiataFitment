@@ -108,6 +108,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       fits: ["na"],
     },
     {
+      value: "m2-1001",
+      label: STRINGS.car.bodyPartNames.M21001,
+      model: "/body/na/bumper-front/m2-1001.glb",
+      fits: ["na"],
+    },
+    {
       value: "racing-beat",
       label: STRINGS.car.bodyPartNames.RacingBeat,
       model: "/body/na/bumper-front/racing-beat.glb",
@@ -397,6 +403,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "us-racing-sports",
     "bomex-big-mouth",
     "bomex-2light",
+    "m2-1001",
     "racing-beat",
     "rs-active-1",
     "rs-active-2",
