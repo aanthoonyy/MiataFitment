@@ -3,6 +3,8 @@ import type { Session, User } from "@supabase/supabase-js";
 
 import { supabase } from "@/lib/supabase";
 import { AuthContext } from "@/hooks/useAuth";
+import { STRINGS } from "@/i18n/strings";
+import { useUIStore } from "@/stores";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -27,7 +29,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signOut = async () => {
-    await supabase.auth.signOut();
+    // Offline, this keeps the session and hands back an error instead of throwing.
+    const { error } = await supabase.auth.signOut();
+    if (error) useUIStore.getState().setNotice({ message: STRINGS.notices.signOutFailed });
   };
 
   return (
