@@ -2,6 +2,8 @@ import { create } from "zustand";
 import type { UIStore } from "@/types/stores";
 
 export const useUIStore = create<UIStore>((set) => ({
+  notice: null,
+  setNotice: (notice) => set({ notice }),
   bodyLoadStatus: { phase: "idle", hasBody: false },
   bodyRetryRequest: 0,
   setBodyLoadStatus: (status) => set({ bodyLoadStatus: status }),

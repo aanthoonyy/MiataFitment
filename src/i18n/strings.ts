@@ -32,6 +32,10 @@ export const STRINGS = {
     limits: "Goes from {min} to {max}",
   },
 
+  notices: {
+    undo: "Undo",
+  },
+
   settings: {
     title: "Settings",
     tabs: {

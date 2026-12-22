@@ -78,7 +78,15 @@ export interface GarageStore {
 // it, and a type this small is not worth an import cycle.
 export type SettingsTab = "alignment" | "wheels" | "tires" | "car" | "garage" | "settings";
 
+/** A passing message; `undo` puts back whatever it is reporting. */
+export interface UINotice {
+    message: string;
+    undo?: () => void;
+}
+
 export interface UIStore {
+    notice: UINotice | null;
+    setNotice: (notice: UINotice | null) => void;
     bodyLoadStatus: BodyLoadStatus;
     bodyRetryRequest: number;
     setBodyLoadStatus: (status: BodyLoadStatus) => void;
