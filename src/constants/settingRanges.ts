@@ -1,4 +1,5 @@
 import type { Settings } from "@/types/settings";
+import { CAMBER_RANGE, CASTER_RANGE, RIDE_HEIGHT_RANGE, TOE_RANGE } from "@/utils/suspensionGeometry";
 
 export interface SettingRange {
   min: number;
@@ -15,7 +16,18 @@ export const WHEEL_SPACER_RANGE_MM: SettingRange = { min: 0, max: 50, step: 1 };
 export const TIRE_WIDTH_RANGE_MM: SettingRange = { min: 125, max: 315, step: 10 };
 export const TIRE_ASPECT_RANGE_PERCENT: SettingRange = { min: 20, max: 80, step: 5 };
 
-export const SETTING_RANGES: Partial<Record<keyof Settings, SettingRange>> = {
+// Softest to stiffest preset. Zero or less never settles, and far more overflows the bounce.
+export const SPRING_RATE_RANGE_LB_IN: SettingRange = { min: 100, max: 20000, step: 1 };
+
+export const SETTING_RANGES: Record<keyof Settings, SettingRange> = {
+  frontCamberDeg: CAMBER_RANGE,
+  rearCamberDeg: CAMBER_RANGE,
+  frontCasterDeg: CASTER_RANGE,
+  frontToeRad: TOE_RANGE,
+  rearToeRad: TOE_RANGE,
+  rideHeightFrontFt: RIDE_HEIGHT_RANGE,
+  rideHeightRearFt: RIDE_HEIGHT_RANGE,
+  springRateLbIn: SPRING_RATE_RANGE_LB_IN,
   frontWheelWidthIn: WHEEL_WIDTH_RANGE_IN,
   rearWheelWidthIn: WHEEL_WIDTH_RANGE_IN,
   frontWheelDiameterIn: WHEEL_DIAMETER_RANGE_IN,

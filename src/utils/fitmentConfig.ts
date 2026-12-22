@@ -25,8 +25,7 @@ function completeSettings(input: unknown): Settings {
   const settings = { ...DEFAULT_SETTINGS };
   for (const key of SETTINGS_KEYS) {
     const value = finiteNumber(raw[key]) ?? DEFAULT_SETTINGS[key];
-    const range = SETTING_RANGES[key];
-    settings[key] = range ? clampToRange(value, range) : value;
+    settings[key] = clampToRange(value, SETTING_RANGES[key]);
   }
   return settings;
 }
