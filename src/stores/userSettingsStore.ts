@@ -3,6 +3,8 @@ import { persist } from "zustand/middleware";
 import { getUserSettings, saveUserSettings } from "@/services/userSettingsAPI";
 import type { UserSettingsStore } from "@/types/stores";
 
+// Counts loads and changes, so a slow load cannot undo a newer choice.
+let latestRequest = 0;
 
 export const useUserSettingsStore = create<UserSettingsStore>()(
   persist(
@@ -15,11 +17,12 @@ export const useUserSettingsStore = create<UserSettingsStore>()(
       fetchSettings: async (userId) => {
         if (!userId) return;
 
+        const request = ++latestRequest;
         set({ loading: true, error: null });
 
         try {
           const row = await getUserSettings(userId);
-          if (row) {
+          if (row && request === latestRequest) {
             set({ metric: row.metric });
           }
         } catch (e) {
@@ -31,6 +34,7 @@ export const useUserSettingsStore = create<UserSettingsStore>()(
       },
 
       setMetric: async (value, userId) => {
+        const request = ++latestRequest;
         const prev = get().metric;
         set({ metric: value });
 
@@ -41,7 +45,7 @@ export const useUserSettingsStore = create<UserSettingsStore>()(
         try {
           await saveUserSettings({ userId, metric: value });
         } catch (e) {
-          set({ metric: prev, error: e });
+          set(request === latestRequest ? { metric: prev, error: e } : { error: e });
           console.error("Failed to save user settings", e);
         } finally {
           set({ saving: false });
