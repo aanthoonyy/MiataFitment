@@ -119,3 +119,11 @@ measured, and the centre cap carries no Mazda logo. It writes `models/wheels/Dai
 and `public/Daisy.glb`; run `scripts/render-wheel-thumbnails.py -- Daisy` afterwards to
 refresh the picker's picture.
 
+## Wheel cleanup
+
+The wheels in `public/` are `scripts/split-wheel-parts.py` output with two later passes:
+`scripts/round-wheel-rims.py` rebuilds the 24 and 30-sided lips and barrels as round ones,
+and `scripts/clean-wheel-faces.py` repairs faces, centre caps and over-long hardware.
+Each writes only its own parts, which were then joined into one file per wheel.
+Running the splitter again overwrites that work, so both passes have to follow it.
+The originals in `models/wheels/` are unchanged.
