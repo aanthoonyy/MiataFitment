@@ -525,6 +525,29 @@ References: [blue 2003](https://www.hagerty.com/marketplace/auction/2003-mazda-m
 [green 2001](https://www.hagerty.com/marketplace/auction/2001-mazda-miata/61e9b061-1dfd-4663-8538-e5fb905f9af0),
 [silver 1999 NB1](https://www.hagerty.com/marketplace/auction/1999-mazda-mx-5-miata/3ecfd077-e9e1-4489-a608-89b095694462)
 
+`scripts/build-autoexe-nb.py` builds AutoExe's NB1 front, with its fog lamps in round pods, and
+its side skirts. Everything comes from one brochure photo of the maker's car, so depths are
+estimates. The skirts' upper edges follow this body's door, which reaches lower than the real one
+does in that photo. The car's rear wing is left out: the photo shows only its front edge and one end.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-autoexe-nb.py -- public
+```
+
+Reference: [AutoExe's red demo car](https://www.instagram.com/p/DN51yaCjojU/)
+
+`scripts/build-feed-nb.py` builds FEED's AFFLUX front spoiler for the NB1, a half spoiler over
+the lower part of the stock bumper. Two photos of one car were fitted to the stock lamps, badge
+and mouth. How far it stands out is an estimate, because both photos look from the car's right
+front. That car has a second, upper slot on its right side only, and so does this part.
+`scripts/nb_half_spoiler.py` holds the skin that this and the AutoExe front share.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-feed-nb.py -- public
+```
+
+Reference: [FEED's white Type R car](https://www.instagram.com/p/DK8I0IuSoIG/)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
 `scripts/build-classic-wheels.py` models four period wheels. Proportions are read from

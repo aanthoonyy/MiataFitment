@@ -290,6 +290,18 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/bumper-front/integral-kobe-nb.glb",
       fits: ["nb"],
     },
+    {
+      value: "autoexe",
+      label: STRINGS.car.bodyPartNames.AutoExe,
+      model: "/body/nb/bumper-front/autoexe.glb",
+      fits: ["nb"],
+    },
+    {
+      value: "feed",
+      label: STRINGS.car.bodyPartNames.Feed,
+      model: "/body/nb/bumper-front/feed.glb",
+      fits: ["nb"],
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -541,6 +553,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/skirts/integral-kobe-nb.glb",
       fits: NB_SHELL,
     },
+    {
+      value: "autoexe",
+      label: STRINGS.car.bodyPartNames.AutoExe,
+      model: "/body/nb/skirts/autoexe.glb",
+      fits: NB_SHELL,
+    },
   ],
   roof: [
     naStockPart("roof"),
@@ -689,6 +707,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "garage-vary-n-nb",
     "mazdaspeed-a-spec-nb",
     "integral-kobe-nb",
+    "autoexe",
+    "feed",
   ],
   bumperRear: [
     "bn",
@@ -727,6 +747,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "garage-vary-n-nb",
     "mazdaspeed-a-spec-nb",
     "integral-kobe-nb",
+    "autoexe",
   ],
   wing: [
     "lip-1",

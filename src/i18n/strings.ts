@@ -200,6 +200,8 @@ export const STRINGS = {
       TBOLip: "TBO Lip Inspired",
       NUELip: "NUE Lip Inspired",
       TRAPLip: "TRAP Lip Inspired",
+      Feed: "FEED Inspired",
+      AutoExe: "AutoExe Inspired",
       ChargeSpeed: "Charge Speed Inspired",
       MazdaspeedASpec: "MS A-Spec Inspired",
       IntegralKobe: "IK Inspired",
