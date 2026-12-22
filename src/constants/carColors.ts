@@ -14,8 +14,6 @@ export const CAR_COLOR_PRESETS = [
   { key: "silverStone", hex: "#b6babd" },
 ] as const;
 
-export type CarColorPreset = (typeof CAR_COLOR_PRESETS)[number]["key"];
-
 export const DEFAULT_CAR_COLOR = "#b31818";
 export const DEFAULT_CAR_METALLIC = false;
 

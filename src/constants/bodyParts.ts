@@ -324,10 +324,6 @@ const SHELL_MODELS: Record<CarModel, string> = {
   nd: "/nd_render.glb",
 };
 
-export const DEFAULT_BODY_PARTS: BodyParts = Object.fromEntries(
-  BODY_SLOTS.map((slot) => [slot, STOCK_BODY_PART]),
-) as BodyParts;
-
 export function shellModelPath(model: CarModel): string {
   return SHELL_MODELS[model];
 }

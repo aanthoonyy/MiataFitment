@@ -41,8 +41,6 @@ export const sideOf = (corner: WheelPosition): Side => CORNER_LAYOUT[corner].sid
 
 export const isFront = (corner: WheelPosition): boolean => axleOf(corner) === "front";
 
-export const isRear = (corner: WheelPosition): boolean => axleOf(corner) === "rear";
-
 export const isLeft = (corner: WheelPosition): boolean => sideOf(corner) === "left";
 
 export const CAR_MODELS = ["na", "nb", "nc", "nd"] as const;
