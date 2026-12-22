@@ -114,7 +114,9 @@ export const useThreeScene = () => {
       part === "wheels" ? fitmentRef.current?.frontWheelCentre() ?? null : null;
     let returnTimer = 0;
     const unsubscribeFocus = useUIStore.subscribe((state, previous) => {
-      const leftCustomisation = !state.isSettingsOpen || state.activeTab !== "car";
+      const part = state.focusedPart ?? previous.focusedPart;
+      const editingTab = part === "wheels" ? "wheels" : "car";
+      const leftCustomisation = !state.isSettingsOpen || state.activeTab !== editingTab;
       // Clearing re-enters this listener, which glides back straight away.
       if (leftCustomisation && state.focusedPart) return state.setFocusedPart(null);
       if (state.focusedPart === previous.focusedPart) return;
