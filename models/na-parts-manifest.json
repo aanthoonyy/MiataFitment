@@ -2199,8 +2199,8 @@
     "materials": [
       "Miata_Mirror_BlackPlastic",
       "Miata_Mirror_Glass",
-      "Miata_Mirror_GlossBlack",
       "Miata_Mirror_Screw",
+      "Miata_Paint_ClassicRed",
       "Miata_Seal_Rubber"
     ]
   },
@@ -2263,8 +2263,8 @@
     "materials": [
       "Miata_Mirror_BlackPlastic",
       "Miata_Mirror_BlueGlass",
-      "Miata_Mirror_Carbon",
       "Miata_Mirror_Screw",
+      "Miata_Paint_ClassicRed",
       "Miata_Seal_Rubber"
     ]
   },
@@ -2327,8 +2327,8 @@
     "materials": [
       "Miata_Mirror_BlackPlastic",
       "Miata_Mirror_Glass",
-      "Miata_Mirror_PowderBlack",
       "Miata_Mirror_Screw",
+      "Miata_Paint_ClassicRed",
       "Miata_Seal_Rubber"
     ]
   },
@@ -2360,6 +2360,7 @@
       "Miata_Mirror_BlackPlastic",
       "Miata_Mirror_Glass",
       "Miata_Mirror_MatteBlack",
+      "Miata_Paint_ClassicRed",
       "Miata_Seal_Rubber"
     ]
   }
