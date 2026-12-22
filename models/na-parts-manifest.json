@@ -954,6 +954,101 @@
     }
   },
   {
+    "source": "VitaloniCalifornia",
+    "authored": true,
+    "generator": "build-vitaloni-mirrors.py",
+    "slot": "mirrors",
+    "value": "vitaloni-california",
+    "label": "Vitaloni Californian Inspired",
+    "path": "/body/na/mirrors/vitaloni-california.glb",
+    "bounds_inches": [
+      [
+        -36.82447052001953,
+        36.82447052001953
+      ],
+      [
+        69.40372467041016,
+        76.87999725341797
+      ],
+      [
+        3.3749094009399414,
+        8.130182266235352
+      ]
+    ],
+    "vertices": 4722,
+    "faces": 4750,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_Glass",
+      "Miata_Mirror_Screw",
+      "Miata_Paint_ClassicRed",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "VitaloniCaliforniaBlack",
+    "authored": true,
+    "generator": "build-vitaloni-mirrors.py",
+    "slot": "mirrors",
+    "value": "vitaloni-california-black",
+    "label": "Vitaloni Californian Black Inspired",
+    "path": "/body/na/mirrors/vitaloni-california-black.glb",
+    "bounds_inches": [
+      [
+        -36.82447052001953,
+        36.82447052001953
+      ],
+      [
+        69.40372467041016,
+        76.87999725341797
+      ],
+      [
+        3.3749094009399414,
+        8.130182266235352
+      ]
+    ],
+    "vertices": 4722,
+    "faces": 4750,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_Glass",
+      "Miata_Mirror_Screw",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "VitaloniCaliforniaChrome",
+    "authored": true,
+    "generator": "build-vitaloni-mirrors.py",
+    "slot": "mirrors",
+    "value": "vitaloni-california-chrome",
+    "label": "Vitaloni Californian Chrome Inspired",
+    "path": "/body/na/mirrors/vitaloni-california-chrome.glb",
+    "bounds_inches": [
+      [
+        -36.82447052001953,
+        36.82447052001953
+      ],
+      [
+        69.40372467041016,
+        76.87999725341797
+      ],
+      [
+        3.3749094009399414,
+        8.130182266235352
+      ]
+    ],
+    "vertices": 4722,
+    "faces": 4750,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_Chrome",
+      "Miata_Mirror_Glass",
+      "Miata_Mirror_Screw",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
     "source": "TboLip",
     "authored": true,
     "generator": "scripts/build-tbo-lip.py",
@@ -987,13 +1082,13 @@
     ]
   },
   {
-    "source": "MazdaspeedFront",
+    "source": "DcuatroFront",
     "authored": true,
-    "generator": "scripts/build-mazdaspeed.py",
+    "generator": "scripts/build-dcuatro.py",
     "slot": "bumper-front",
-    "value": "mazdaspeed-type-2",
-    "label": "Mazdaspeed A-Spec Type II Inspired",
-    "path": "/body/na/bumper-front/mazdaspeed-type-2.glb",
+    "value": "dcuatro",
+    "label": "D'Cuatro Inspired",
+    "path": "/body/na/bumper-front/dcuatro.glb",
     "bounds_inches": [
       [
         -32.250389099121094,
@@ -1001,107 +1096,50 @@
       ],
       [
         130.14425659179688,
-        151.68043518066406
+        151.3341522216797
       ],
       [
-        -20.5812931060791,
+        -20.512325286865234,
         -0.08519744873046875
       ]
     ],
-    "vertices": 22899,
-    "faces": 35259,
+    "vertices": 22594,
+    "faces": 30342,
     "materials": [
-      "Miata_Lens_Amber",
+      "Miata_Lens_Driving",
       "Miata_Lens_Running",
       "Miata_Mirror_Glass.001",
       "Miata_Paint_ClassicRed",
       "Miata_Paint_ClassicRed.005",
       "Miata_Paint_ClassicRed.006",
+      "Miata_Reflector_Chrome",
       "Miata_Seal_Rubber"
     ]
   },
   {
-    "source": "MazdaspeedSkirts",
+    "source": "GarageVaryFront",
     "authored": true,
-    "generator": "scripts/build-mazdaspeed.py",
-    "slot": "skirts",
-    "value": "mazdaspeed-type-2",
-    "label": "Mazdaspeed A-Spec Type II Inspired",
-    "path": "/body/na/skirts/mazdaspeed-type-2.glb",
-    "bounds_inches": [
-      [
-        -33.79309844970703,
-        33.79309844970703
-      ],
-      [
-        38.31429672241211,
-        107.71186065673828
-      ],
-      [
-        -22.03741455078125,
-        -6.284537315368652
-      ]
-    ],
-    "vertices": 15521,
-    "faces": 21873,
-    "materials": [
-      "Miata_Mirror_Glass",
-      "Miata_Paint_ClassicRed"
-    ]
-  },
-  {
-    "source": "MazdaspeedWing",
-    "authored": true,
-    "generator": "scripts/build-mazdaspeed.py",
-    "slot": "wing",
-    "value": "mazdaspeed-type-2",
-    "label": "Mazdaspeed A-Spec Type II Inspired",
-    "path": "/body/na/wing/mazdaspeed-type-2.glb",
-    "bounds_inches": [
-      [
-        -22.950000762939453,
-        22.950000762939453
-      ],
-      [
-        -5.272403717041016,
-        5.15777063369751
-      ],
-      [
-        4.2265625,
-        11.759622573852539
-      ]
-    ],
-    "vertices": 5879,
-    "faces": 6691,
-    "materials": [
-      "Miata_Paint_ClassicRed",
-      "Miata_Trim_Aluminium"
-    ]
-  },
-  {
-    "source": "USRacingFront",
-    "authored": true,
-    "generator": "scripts/build-us-racing-sports.py",
+    "generator": "scripts/build-garage-vary.py",
     "slot": "bumper-front",
-    "value": "us-racing-sports",
-    "label": "US Racing Sports Inspired",
-    "path": "/body/na/bumper-front/us-racing-sports.glb",
+    "value": "garage-vary-n",
+    "label": "Garage Vary Type-N Inspired",
+    "path": "/body/na/bumper-front/garage-vary-n.glb",
     "bounds_inches": [
       [
-        -32.250389099121094,
-        32.250389099121094
+        -32.47008514404297,
+        32.47008514404297
       ],
       [
         130.14425659179688,
-        151.394775390625
+        152.7054443359375
       ],
       [
-        -19.888593673706055,
+        -21.585174560546875,
         -0.08519744873046875
       ]
     ],
-    "vertices": 22337,
-    "faces": 33413,
+    "vertices": 17758,
+    "faces": 25169,
     "materials": [
       "Miata_Lens_Running",
       "Miata_Mirror_Glass.001",
@@ -1112,92 +1150,67 @@
     ]
   },
   {
-    "source": "USRacingRear",
+    "source": "GarageVaryRear",
     "authored": true,
-    "generator": "scripts/build-us-racing-sports.py",
+    "generator": "scripts/build-garage-vary.py",
     "slot": "bumper-rear",
-    "value": "us-racing-sports",
-    "label": "US Racing Sports Inspired",
-    "path": "/body/na/bumper-rear/us-racing-sports.glb",
+    "value": "garage-vary-n",
+    "label": "Garage Vary Type-N Inspired",
+    "path": "/body/na/bumper-rear/garage-vary-n.glb",
     "bounds_inches": [
       [
         -32.44169998168945,
         32.44169998168945
       ],
       [
-        -9.392966270446777,
-        16.272663116455078
+        -8.992010116577148,
+        22.127033233642578
       ],
       [
-        -20.760000228881836,
+        -20.200000762939453,
         -4.839515686035156
       ]
     ],
-    "vertices": 15919,
-    "faces": 24740,
+    "vertices": 11182,
+    "faces": 13761,
     "materials": [
       "Miata_Mirror_Glass.001",
       "Miata_Paint_ClassicRed",
       "Miata_Paint_ClassicRed.004",
       "Miata_Paint_ClassicRed.006",
-      "Miata_Seal_Rubber"
+      "Miata_Reflector_Chrome",
+      "Miata_Seal_Rubber",
+      "Miata_Trim_Mesh"
     ]
   },
   {
-    "source": "USRacingSkirts",
+    "source": "GarageVarySkirts",
     "authored": true,
-    "generator": "scripts/build-us-racing-sports.py",
+    "generator": "scripts/build-garage-vary.py",
     "slot": "skirts",
-    "value": "us-racing-sports",
-    "label": "US Racing Sports Inspired",
-    "path": "/body/na/skirts/us-racing-sports.glb",
+    "value": "garage-vary-n",
+    "label": "Garage Vary Type-N Inspired",
+    "path": "/body/na/skirts/garage-vary-n.glb",
     "bounds_inches": [
       [
-        -33.95030975341797,
-        33.95030975341797
+        -33.79309844970703,
+        33.79309844970703
       ],
       [
-        38.31429672241211,
+        38.24874496459961,
         107.71186065673828
       ],
       [
-        -21.420156478881836,
+        -21.100000381469727,
         -6.284537315368652
       ]
     ],
-    "vertices": 18531,
-    "faces": 27689,
+    "vertices": 18801,
+    "faces": 29474,
     "materials": [
       "Miata_Mirror_Glass",
-      "Miata_Paint_ClassicRed"
-    ]
-  },
-  {
-    "source": "USRacingTrunk",
-    "authored": true,
-    "generator": "scripts/build-us-racing-sports.py",
-    "slot": "wing",
-    "value": "us-racing-sports",
-    "label": "US Racing Sports Inspired",
-    "path": "/body/na/wing/us-racing-sports.glb",
-    "bounds_inches": [
-      [
-        -20.763681411743164,
-        20.763744354248047
-      ],
-      [
-        -5.974961280822754,
-        8.102294921875
-      ],
-      [
-        3.5648305416107178,
-        7.977499008178711
-      ]
-    ],
-    "vertices": 5881,
-    "faces": 8754,
-    "materials": [
-      "Miata_Paint_ClassicRed"
+      "Miata_Paint_ClassicRed",
+      "Miata_Seal_Rubber"
     ]
   },
   {
@@ -1243,20 +1256,20 @@
     "path": "/body/na/bumper-rear/rs-active-1.glb",
     "bounds_inches": [
       [
-        -32.76670455932617,
-        32.76618194580078
+        -32.44169998168945,
+        32.44169998168945
       ],
       [
-        -8.972834587097168,
+        -8.922859191894531,
         16.272663116455078
       ],
       [
-        -19.959999084472656,
+        -19.399999618530273,
         -4.839515686035156
       ]
     ],
-    "vertices": 11007,
-    "faces": 15984,
+    "vertices": 10875,
+    "faces": 15750,
     "materials": [
       "Miata_Mirror_Glass.001",
       "Miata_Paint_ClassicRed",
@@ -1394,138 +1407,6 @@
     ]
   },
   {
-    "source": "DcuatroFront",
-    "authored": true,
-    "generator": "scripts/build-dcuatro.py",
-    "slot": "bumper-front",
-    "value": "dcuatro",
-    "label": "D'Cuatro Inspired",
-    "path": "/body/na/bumper-front/dcuatro.glb",
-    "bounds_inches": [
-      [
-        -32.250389099121094,
-        32.250389099121094
-      ],
-      [
-        130.14425659179688,
-        151.3341522216797
-      ],
-      [
-        -20.512325286865234,
-        -0.08519744873046875
-      ]
-    ],
-    "vertices": 22594,
-    "faces": 30342,
-    "materials": [
-      "Miata_Lens_Driving",
-      "Miata_Lens_Running",
-      "Miata_Mirror_Glass.001",
-      "Miata_Paint_ClassicRed",
-      "Miata_Paint_ClassicRed.005",
-      "Miata_Paint_ClassicRed.006",
-      "Miata_Reflector_Chrome",
-      "Miata_Seal_Rubber"
-    ]
-  },
-  {
-    "source": "GarageVaryFront",
-    "authored": true,
-    "generator": "scripts/build-garage-vary.py",
-    "slot": "bumper-front",
-    "value": "garage-vary-n",
-    "label": "Garage Vary Type-N Inspired",
-    "path": "/body/na/bumper-front/garage-vary-n.glb",
-    "bounds_inches": [
-      [
-        -32.47008514404297,
-        32.47008514404297
-      ],
-      [
-        130.14425659179688,
-        152.7054443359375
-      ],
-      [
-        -21.585174560546875,
-        -0.08519744873046875
-      ]
-    ],
-    "vertices": 17758,
-    "faces": 25169,
-    "materials": [
-      "Miata_Lens_Running",
-      "Miata_Mirror_Glass.001",
-      "Miata_Paint_ClassicRed",
-      "Miata_Paint_ClassicRed.005",
-      "Miata_Paint_ClassicRed.006",
-      "Miata_Seal_Rubber"
-    ]
-  },
-  {
-    "source": "GarageVaryRear",
-    "authored": true,
-    "generator": "scripts/build-garage-vary.py",
-    "slot": "bumper-rear",
-    "value": "garage-vary-n",
-    "label": "Garage Vary Type-N Inspired",
-    "path": "/body/na/bumper-rear/garage-vary-n.glb",
-    "bounds_inches": [
-      [
-        -32.44169998168945,
-        32.44169998168945
-      ],
-      [
-        -8.991918563842773,
-        22.127033233642578
-      ],
-      [
-        -20.974035263061523,
-        -4.839515686035156
-      ]
-    ],
-    "vertices": 11542,
-    "faces": 14411,
-    "materials": [
-      "Miata_Mirror_Glass.001",
-      "Miata_Paint_ClassicRed",
-      "Miata_Paint_ClassicRed.004",
-      "Miata_Paint_ClassicRed.006",
-      "Miata_Reflector_Chrome",
-      "Miata_Seal_Rubber",
-      "Miata_Trim_Mesh"
-    ]
-  },
-  {
-    "source": "GarageVarySkirts",
-    "authored": true,
-    "generator": "scripts/build-garage-vary.py",
-    "slot": "skirts",
-    "value": "garage-vary-n",
-    "label": "Garage Vary Type-N Inspired",
-    "path": "/body/na/skirts/garage-vary-n.glb",
-    "bounds_inches": [
-      [
-        -33.79309844970703,
-        33.79309844970703
-      ],
-      [
-        38.24874496459961,
-        107.71186065673828
-      ],
-      [
-        -21.100000381469727,
-        -6.284537315368652
-      ]
-    ],
-    "vertices": 18801,
-    "faces": 29474,
-    "materials": [
-      "Miata_Mirror_Glass",
-      "Miata_Paint_ClassicRed",
-      "Miata_Seal_Rubber"
-    ]
-  },
-  {
     "source": "WingsWestFront",
     "authored": true,
     "generator": "scripts/build-wings-west.py",
@@ -1574,16 +1455,16 @@
         32.44169998168945
       ],
       [
-        -9.271977424621582,
+        -8.872880935668945,
         16.272663116455078
       ],
       [
-        -20.137386322021484,
+        -18.849843978881836,
         -4.839515686035156
       ]
     ],
-    "vertices": 9887,
-    "faces": 13819,
+    "vertices": 10814,
+    "faces": 15745,
     "materials": [
       "Miata_Lens_TailRed",
       "Miata_Mirror_Glass.001",
@@ -1623,98 +1504,672 @@
     ]
   },
   {
-    "source": "VitaloniCalifornia",
+    "source": "USRacingFront",
     "authored": true,
-    "generator": "build-vitaloni-mirrors.py",
-    "slot": "mirrors",
-    "value": "vitaloni-california",
-    "label": "Vitaloni Californian Inspired",
-    "path": "/body/na/mirrors/vitaloni-california.glb",
+    "generator": "scripts/build-us-racing-sports.py",
+    "slot": "bumper-front",
+    "value": "us-racing-sports",
+    "label": "US Racing Sports Inspired",
+    "path": "/body/na/bumper-front/us-racing-sports.glb",
     "bounds_inches": [
       [
-        -36.82447052001953,
-        36.82447052001953
+        -32.250389099121094,
+        32.250389099121094
       ],
       [
-        69.40372467041016,
-        76.87999725341797
+        130.14425659179688,
+        151.394775390625
       ],
       [
-        3.3749094009399414,
-        8.130182266235352
+        -19.888593673706055,
+        -0.08519744873046875
       ]
     ],
-    "vertices": 4722,
-    "faces": 4750,
+    "vertices": 22337,
+    "faces": 33413,
     "materials": [
-      "Miata_Mirror_BlackPlastic",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "USRacingRear",
+    "authored": true,
+    "generator": "scripts/build-us-racing-sports.py",
+    "slot": "bumper-rear",
+    "value": "us-racing-sports",
+    "label": "US Racing Sports Inspired",
+    "path": "/body/na/bumper-rear/us-racing-sports.glb",
+    "bounds_inches": [
+      [
+        -32.44169998168945,
+        32.44169998168945
+      ],
+      [
+        -8.922966003417969,
+        16.272663116455078
+      ],
+      [
+        -17.453962326049805,
+        -4.839515686035156
+      ]
+    ],
+    "vertices": 14961,
+    "faces": 22977,
+    "materials": [
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.004",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "USRacingSkirts",
+    "authored": true,
+    "generator": "scripts/build-us-racing-sports.py",
+    "slot": "skirts",
+    "value": "us-racing-sports",
+    "label": "US Racing Sports Inspired",
+    "path": "/body/na/skirts/us-racing-sports.glb",
+    "bounds_inches": [
+      [
+        -33.95030975341797,
+        33.95030975341797
+      ],
+      [
+        38.31429672241211,
+        107.71186065673828
+      ],
+      [
+        -21.420156478881836,
+        -6.284537315368652
+      ]
+    ],
+    "vertices": 18531,
+    "faces": 27689,
+    "materials": [
       "Miata_Mirror_Glass",
-      "Miata_Mirror_Screw",
+      "Miata_Paint_ClassicRed"
+    ]
+  },
+  {
+    "source": "USRacingTrunk",
+    "authored": true,
+    "generator": "scripts/build-us-racing-sports.py",
+    "slot": "wing",
+    "value": "us-racing-sports",
+    "label": "US Racing Sports Inspired",
+    "path": "/body/na/wing/us-racing-sports.glb",
+    "bounds_inches": [
+      [
+        -20.763378143310547,
+        20.76428985595703
+      ],
+      [
+        -5.974961280822754,
+        8.120266914367676
+      ],
+      [
+        3.5648303031921387,
+        7.9759602546691895
+      ]
+    ],
+    "vertices": 5881,
+    "faces": 8754,
+    "materials": [
+      "Miata_Paint_ClassicRed"
+    ]
+  },
+  {
+    "source": "MazdaspeedFront",
+    "authored": true,
+    "generator": "scripts/build-mazdaspeed.py",
+    "slot": "bumper-front",
+    "value": "mazdaspeed-type-2",
+    "label": "Mazdaspeed A-Spec Type II Inspired",
+    "path": "/body/na/bumper-front/mazdaspeed-type-2.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.68043518066406
+      ],
+      [
+        -20.5812931060791,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 22899,
+    "faces": 35259,
+    "materials": [
+      "Miata_Lens_Amber",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "MazdaspeedSkirts",
+    "authored": true,
+    "generator": "scripts/build-mazdaspeed.py",
+    "slot": "skirts",
+    "value": "mazdaspeed-type-2",
+    "label": "Mazdaspeed A-Spec Type II Inspired",
+    "path": "/body/na/skirts/mazdaspeed-type-2.glb",
+    "bounds_inches": [
+      [
+        -33.79309844970703,
+        33.79309844970703
+      ],
+      [
+        38.31429672241211,
+        107.71186065673828
+      ],
+      [
+        -22.03741455078125,
+        -6.284537315368652
+      ]
+    ],
+    "vertices": 15521,
+    "faces": 21873,
+    "materials": [
+      "Miata_Mirror_Glass",
+      "Miata_Paint_ClassicRed"
+    ]
+  },
+  {
+    "source": "MazdaspeedWing",
+    "authored": true,
+    "generator": "scripts/build-mazdaspeed.py",
+    "slot": "wing",
+    "value": "mazdaspeed-type-2",
+    "label": "Mazdaspeed A-Spec Type II Inspired",
+    "path": "/body/na/wing/mazdaspeed-type-2.glb",
+    "bounds_inches": [
+      [
+        -22.350000381469727,
+        22.350000381469727
+      ],
+      [
+        -4.643317222595215,
+        5.213935852050781
+      ],
+      [
+        4.202400207519531,
+        13.0
+      ]
+    ],
+    "vertices": 6251,
+    "faces": 7118,
+    "materials": [
+      "Miata_Paint_ClassicRed",
+      "Miata_Trim_Aluminium"
+    ]
+  },
+  {
+    "source": "RacingBeatFront",
+    "authored": true,
+    "generator": "scripts/build-racing-beat.py",
+    "slot": "bumper-front",
+    "value": "racing-beat",
+    "label": "Racing Beat Inspired",
+    "path": "/body/na/bumper-front/racing-beat.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.3578338623047
+      ],
+      [
+        -21.098634719848633,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 27819,
+    "faces": 36809,
+    "materials": [
+      "Miata_Lens_Amber",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "RacingBeatSkirts",
+    "authored": true,
+    "generator": "scripts/build-racing-beat.py",
+    "slot": "skirts",
+    "value": "racing-beat",
+    "label": "Racing Beat Inspired",
+    "path": "/body/na/skirts/racing-beat.glb",
+    "bounds_inches": [
+      [
+        -34.08610153198242,
+        34.08610153198242
+      ],
+      [
+        38.300079345703125,
+        107.71186065673828
+      ],
+      [
+        -21.100000381469727,
+        -6.284537315368652
+      ]
+    ],
+    "vertices": 21671,
+    "faces": 32975,
+    "materials": [
+      "Miata_Mirror_Glass",
       "Miata_Paint_ClassicRed",
       "Miata_Seal_Rubber"
     ]
   },
   {
-    "source": "VitaloniCaliforniaBlack",
+    "source": "RacingBeatRear",
     "authored": true,
-    "generator": "build-vitaloni-mirrors.py",
-    "slot": "mirrors",
-    "value": "vitaloni-california-black",
-    "label": "Vitaloni Californian Black Inspired",
-    "path": "/body/na/mirrors/vitaloni-california-black.glb",
+    "generator": "scripts/build-racing-beat.py",
+    "slot": "bumper-rear",
+    "value": "racing-beat",
+    "label": "Racing Beat Inspired",
+    "path": "/body/na/bumper-rear/racing-beat.glb",
     "bounds_inches": [
       [
-        -36.82447052001953,
-        36.82447052001953
+        -32.44169998168945,
+        32.44169998168945
       ],
       [
-        69.40372467041016,
-        76.87999725341797
+        -8.86153793334961,
+        16.272663116455078
       ],
       [
-        3.3749094009399414,
-        8.130182266235352
+        -19.200000762939453,
+        -4.839515686035156
       ]
     ],
-    "vertices": 4722,
-    "faces": 4750,
+    "vertices": 12708,
+    "faces": 17679,
     "materials": [
-      "Miata_Mirror_BlackPlastic",
-      "Miata_Mirror_Glass",
-      "Miata_Mirror_Screw",
+      "Miata_Lens_TailRed",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.004",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Reflector_Chrome",
       "Miata_Seal_Rubber"
     ]
   },
   {
-    "source": "VitaloniCaliforniaChrome",
+    "source": "RacingBeatWing",
     "authored": true,
-    "generator": "build-vitaloni-mirrors.py",
-    "slot": "mirrors",
-    "value": "vitaloni-california-chrome",
-    "label": "Vitaloni Californian Chrome Inspired",
-    "path": "/body/na/mirrors/vitaloni-california-chrome.glb",
+    "generator": "scripts/build-racing-beat.py",
+    "slot": "wing",
+    "value": "racing-beat",
+    "label": "Racing Beat Inspired",
+    "path": "/body/na/wing/racing-beat.glb",
     "bounds_inches": [
       [
-        -36.82447052001953,
-        36.82447052001953
+        -26.109941482543945,
+        26.109941482543945
       ],
       [
-        69.40372467041016,
-        76.87999725341797
+        -5.400000095367432,
+        8.083982467651367
       ],
       [
-        3.3749094009399414,
-        8.130182266235352
+        4.61452054977417,
+        8.31871509552002
       ]
     ],
-    "vertices": 4722,
-    "faces": 4750,
+    "vertices": 6658,
+    "faces": 6512,
     "materials": [
-      "Miata_Mirror_BlackPlastic",
-      "Miata_Mirror_Chrome",
-      "Miata_Mirror_Glass",
-      "Miata_Mirror_Screw",
+      "Miata_Paint_ClassicRed"
+    ]
+  },
+  {
+    "source": "GarageVary1Front",
+    "authored": true,
+    "generator": "scripts/build-garage-vary-type-1.py",
+    "slot": "bumper-front",
+    "value": "garage-vary-1",
+    "label": "Garage Vary Type I Inspired",
+    "path": "/body/na/bumper-front/garage-vary-1.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.31976318359375
+      ],
+      [
+        -22.094810485839844,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 20572,
+    "faces": 27834,
+    "materials": [
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
       "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "GarageVary1Rear",
+    "authored": true,
+    "generator": "scripts/build-garage-vary-type-1.py",
+    "slot": "bumper-rear",
+    "value": "garage-vary-1",
+    "label": "Garage Vary Type I Inspired",
+    "path": "/body/na/bumper-rear/garage-vary-1.glb",
+    "bounds_inches": [
+      [
+        -32.44169998168945,
+        32.44169998168945
+      ],
+      [
+        -8.907305717468262,
+        16.272663116455078
+      ],
+      [
+        -20.30238151550293,
+        -4.839515686035156
+      ]
+    ],
+    "vertices": 13617,
+    "faces": 17807,
+    "materials": [
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.004",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Reflector_Chrome",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "GarageVary1Skirts",
+    "authored": true,
+    "generator": "scripts/build-garage-vary-type-1.py",
+    "slot": "skirts",
+    "value": "garage-vary-1",
+    "label": "Garage Vary Type I Inspired",
+    "path": "/body/na/skirts/garage-vary-1.glb",
+    "bounds_inches": [
+      [
+        -34.10737609863281,
+        34.10737609863281
+      ],
+      [
+        38.23875427246094,
+        107.71186065673828
+      ],
+      [
+        -21.546537399291992,
+        -6.284537315368652
+      ]
+    ],
+    "vertices": 21553,
+    "faces": 33249,
+    "materials": [
+      "Miata_Mirror_Glass",
+      "Miata_Paint_ClassicRed",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "BomexBigMouth",
+    "authored": true,
+    "generator": "scripts/build-bomex.py",
+    "slot": "bumper-front",
+    "value": "bomex-big-mouth",
+    "label": "Bomex Big Mouth Inspired",
+    "path": "/body/na/bumper-front/bomex-big-mouth.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.33470153808594
+      ],
+      [
+        -21.249902725219727,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 30972,
+    "faces": 39947,
+    "materials": [
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "BomexSkirts",
+    "authored": true,
+    "generator": "scripts/build-bomex.py",
+    "slot": "skirts",
+    "value": "bomex",
+    "label": "Bomex Inspired",
+    "path": "/body/na/skirts/bomex.glb",
+    "bounds_inches": [
+      [
+        -34.11061477661133,
+        34.11061477661133
+      ],
+      [
+        38.300567626953125,
+        107.71186065673828
+      ],
+      [
+        -21.27110481262207,
+        -6.284537315368652
+      ]
+    ],
+    "vertices": 21481,
+    "faces": 34133,
+    "materials": [
+      "Miata_Mirror_Glass",
+      "Miata_Paint_ClassicRed",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "BomexRear",
+    "authored": true,
+    "generator": "scripts/build-bomex.py",
+    "slot": "bumper-rear",
+    "value": "bomex",
+    "label": "Bomex Inspired",
+    "path": "/body/na/bumper-rear/bomex.glb",
+    "bounds_inches": [
+      [
+        -32.44169998168945,
+        32.44169998168945
+      ],
+      [
+        -8.999617576599121,
+        16.272663116455078
+      ],
+      [
+        -19.326345443725586,
+        -4.839515686035156
+      ]
+    ],
+    "vertices": 13554,
+    "faces": 19784,
+    "materials": [
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.004",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Reflector_Chrome",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "Bomex2Light",
+    "authored": true,
+    "generator": "scripts/build-bomex.py",
+    "slot": "bumper-front",
+    "value": "bomex-2light",
+    "label": "Bomex 2Light Inspired",
+    "path": "/body/na/bumper-front/bomex-2light.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.3347930908203
+      ],
+      [
+        -21.292478561401367,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 33634,
+    "faces": 43594,
+    "materials": [
+      "Miata_Lens_Driving",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Reflector_Chrome",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "M21001",
+    "authored": true,
+    "generator": "scripts/build-m2-1001.py",
+    "slot": "bumper-front",
+    "value": "m2-1001",
+    "label": "M2 1001 Inspired",
+    "path": "/body/na/bumper-front/m2-1001.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.40121459960938
+      ],
+      [
+        -21.0482177734375,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 32288,
+    "faces": 46628,
+    "materials": [
+      "Miata_Lens_Driving",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Reflector_Chrome",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "NueLip",
+    "authored": true,
+    "generator": "scripts/build-street-lips.py",
+    "slot": "bumper-front",
+    "value": "nue-lip",
+    "label": "NUE Front Lip Inspired",
+    "path": "/body/na/bumper-front/nue-lip.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.37994384765625
+      ],
+      [
+        -20.95669174194336,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 23367,
+    "faces": 36999,
+    "materials": [
+      "Miata_Lens_Amber",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006"
+    ]
+  },
+  {
+    "source": "TrapLip",
+    "authored": true,
+    "generator": "scripts/build-street-lips.py",
+    "slot": "bumper-front",
+    "value": "trap-lip",
+    "label": "TRAP Front Lip Inspired",
+    "path": "/body/na/bumper-front/trap-lip.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.37994384765625
+      ],
+      [
+        -22.027490615844727,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 20589,
+    "faces": 31662,
+    "materials": [
+      "Miata_Lens_Amber",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Reflector_Chrome"
     ]
   }
 ]

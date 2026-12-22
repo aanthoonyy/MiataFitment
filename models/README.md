@@ -140,6 +140,23 @@ blender -b --python scripts/build-garage-vary.py -- build/garage-vary
 
 Reference: [T-N three-piece set](https://myjapandirect.com/product/garage-vary-t-n-3p-aero-set-frp-for-mazda-mx-5-miata-na-1990-1997/)
 
+## Garage Vary Type I inspired kit
+
+`scripts/build-garage-vary-type-1.py` models the T-1 front bumper (4001), T-1 side steps and
+the Stylish rear bumper (4010) the maker shows with them, for the NA6CE/NA8C. Cameras were
+fitted to the maker's and owners' photos, and points seen in several of them triangulated, so
+outlines and heights follow the photos closely; the depth of the mouth's tray and the side
+step's groove are estimates. The stock nose and its lamps are kept, and there is no side
+marker. The tail pipe is filler. The collections are `GarageVary1Front`, `GarageVary1Rear`
+and `GarageVary1Skirts`.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-garage-vary-type-1.py -- build/garage-vary-1
+```
+
+References: [front](https://vary.co.jp/?pid=100237343), [side steps](https://vary.co.jp/?pid=100237366),
+[rear](https://vary.co.jp/?pid=100237370)
+
 ## Stock daisy wheel
 
 `scripts/build-daisy-wheel.py` models the 1990-93 14x5.5 seven-petal alloy, which the
@@ -168,12 +185,80 @@ III (round lamps), the Type I rear bumper and rear spoiler, and the side steps t
 sold for every type. Sources disagree on which front is II and which is III; this follows
 the maker's 2016 list. Type II is read from a single photo. The exhaust tip is filler.
 
+## Bomex inspired kit
+
+`scripts/build-bomex.py` models the Bomex (Saitama, Japan) Big Mouth and 2Light front bumpers,
+the side steps and the rear under spoiler. Cameras were fitted to owners' photos by the stock
+lamps and body lines, and points seen in several photos were triangulated. Both fronts keep the
+stock nose and turn signals and, like every car found, have no side markers. The 2Light's round
+lamps sit where three photos put them, but their insides are a guess. The under spoiler is a
+thin skin stuck on below the stock rear bumper's crease line. It was built from one photo of
+the right rear, so its middle and its hidden sidelights follow a Japanese car; the tail pipe is
+filler. The collections are `BomexBigMouth`, `Bomex2Light`, `BomexSkirts` and `BomexRear`.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-bomex.py -- build/bomex
+```
+
+References: [Big Mouth](https://minkara.carview.co.jp/userid/690631/car/588502/9971194/parts.aspx),
+[2Light](https://minkara.carview.co.jp/userid/529735/car/460873/9219905/parts.aspx),
+[2Light, black car](https://miatafied.com/projects/posts/exterior/miata-na-aftermarket-front-bumper-gallery/)
+
+## M2 1001 inspired front
+
+`scripts/build-m2-1001.py` models the front of the M2 1001 "Cafe Racer" (1991, 300 cars): a
+smile shaped mouth between two big round fog lamps, below the stock nose and turn signals. Six
+photos of genuine cars were fitted to the stock lamps and body lines. The fog lamps' size, place
+and depth come from both sides of all six; the mouth's hollow and the crease behind the lamps
+come from bare photos of Garage Hundred One's reprint. The rim has the seat for the clear cover,
+but the cover itself is left out. There are no side markers, as on the real car. The collection
+is `M21001`.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-m2-1001.py -- build/m2-1001
+```
+
+References: [1991 press car](https://web.motormagazine.co.jp/_ct/17354586),
+[owner's car](https://gazoo.com/ilovecars/lifestyle/im24toyama/24/03/01/roadster/),
+[S&S Hayashi](https://cars.ss-hayashi.jp/m2/),
+[reprint](https://buypartsfromjapan.com/products/garage-hundred-one-m2-1001-front-bumper-for-mazda-miata-mx5-na)
+
+## Racing Beat Type II kit
+
+`scripts/build-racing-beat.py` builds the nose, rear bumper, lower side skirts and Type I rear
+wing, measured from the maker's photos by fitting each camera to the car's lights. The nose
+keeps the stock turn signals where `stock.glb` has them and rebuilds the side markers in its own
+skin. The rear bumper keeps the stock ledge and sidelight position; it ends higher than the stock
+one, so a dark sheet closes the view to the car's floor. The wing's ends rest on the quarter
+panels and two feet stand on the lid.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-racing-beat.py -- build/racing-beat
+```
+
 ## D'Cuatro front bumper and TBO front lip
 
 `scripts/build-dcuatro.py` models the D'Cuatro (Daytona, Japan) front bumper with its
 large round lamps. `scripts/build-tbo-lip.py` models TBO's lip on a copy of the stock
 bumper, dropping the few stock faces it hides. No side view of either was found, so
 their profiles are estimates.
+
+## NUE and TRAP front lips
+
+`scripts/build-street-lips.py` models two lips sold for the NA and shown on its stock bumper,
+which stays whole here, lamps included. NUE's is a deep apron from arch to arch with an open
+scoop under the mouth; TRAP's is a thin blade riveted below the mouth, built as the 100 mm
+size. Cameras fitted to the stock lamps in the seller's photos gave the outlines, drop and
+reach; TRAP's four cars differ by about an inch, so its reach is an average. The rounding
+where NUE's scoop meets its sides is estimated. The collections are `NueLip` and `TrapLip`.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-street-lips.py -- build/street-lips
+```
+
+References: [NUE](https://rev9autosport.com/nue-front-lip-3254.html),
+[TRAP](https://rev9autosport.com/trap-front-lip.html),
+[both on cars](https://miatafied.com/projects/posts/exterior/miata-na-aftermarket-front-bumper-gallery/)
 
 ## Wheel cleanup
 
@@ -215,3 +300,25 @@ and `scripts/clean-wheel-faces.py` repairs faces, centre caps and over-long hard
 Each writes only its own parts, which were then joined into one file per wheel.
 Running the splitter again overwrites that work, so both passes have to follow it.
 The originals in `models/wheels/` are unchanged.
+
+## Trunk lid repair
+
+`scripts/remove-na-trunk-remnant.py` removes a leftover spoiler underside from the NA shell.
+It rose through the trunk lid as a ragged line on the stock car and under every wing. It
+writes the repaired scene, manifest and `na_render.glb`, and stops if the piece is already
+gone. Run it before the kit scripts when starting from an older scene:
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/remove-na-trunk-remnant.py -- build/trunk
+```
+
+## Stock nose lamps
+
+The scene's stock running lamps had been moved for the BN bumper, which sank the lamps of every
+kit that copies the stock nose. `scripts/repair-na-stock-nose.py` puts them back where
+`stock.glb` has them and lowers a stray point beside the hood. Run it before the kit scripts
+when starting from an older scene, then rebuild the kit fronts:
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/repair-na-stock-nose.py -- build/nose
+```
