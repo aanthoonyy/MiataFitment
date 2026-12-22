@@ -260,15 +260,6 @@ References: [NUE](https://rev9autosport.com/nue-front-lip-3254.html),
 [TRAP](https://rev9autosport.com/trap-front-lip.html),
 [both on cars](https://miatafied.com/projects/posts/exterior/miata-na-aftermarket-front-bumper-gallery/)
 
-## Wheel cleanup
-
-The wheels in `public/` are `scripts/split-wheel-parts.py` output with two later passes:
-`scripts/round-wheel-rims.py` rebuilds the 24 and 30-sided lips and barrels as round ones,
-and `scripts/clean-wheel-faces.py` repairs faces, centre caps and over-long hardware.
-Each writes only its own parts, which were then joined into one file per wheel.
-Running the splitter again overwrites that work, so both passes have to follow it.
-The originals in `models/wheels/` are unchanged.
-
 ## Door mirrors
 
 The stock mirrors were part of the fixed shell. `scripts/split-na-stock-mirrors.py` moved
@@ -299,7 +290,8 @@ Car Make Corn's V2, Jass Classic Racing and Vitaloni Baby Turbo mirrors. The Run
 Corn's are chrome; the others take the body colour, with black feet on the APR and Baby Turbo.
 The Baby Turbo's glass and base follow Moss's size sheet and the APR's glass its published
 5.5 inch width. Everything else is read from product photos and photos of the mirrors on NA
-doors. `scripts/mirror_parts.py` holds the lofts, finishes and door mount shared with the Vitaloni Californian.
+doors. `scripts/mirror_parts.py` holds the lofts, finishes and door mount shared with the
+Vitaloni Californian.
 
 ```powershell
 blender -b --python-exit-code 1 --python scripts/build-na-mirrors.py -- build/mirrors
