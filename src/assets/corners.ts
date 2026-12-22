@@ -22,6 +22,19 @@ export interface Corners {
     }[];
 }
 
+// The settings that change the shape of a wheel or tire. Everything else only
+// moves the corners, which placeCorners does without rebuilding them.
+const SHAPE_KEYS: readonly (keyof Settings)[] = [
+    "frontWheelWidthIn", "rearWheelWidthIn",
+    "frontWheelDiameterIn", "rearWheelDiameterIn",
+    "frontWheelOffsetMm", "rearWheelOffsetMm",
+    "frontTireWidthMm", "rearTireWidthMm",
+    "frontTireAspectRatio", "rearTireAspectRatio",
+];
+
+export const sameCornerShapes = (a: Settings, b: Settings) =>
+    SHAPE_KEYS.every((key) => a[key] === b[key]);
+
 export function buildCorners(
     settings: Settings,
     model: CarModel,

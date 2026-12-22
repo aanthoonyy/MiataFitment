@@ -12,7 +12,7 @@ import { calculateWheelPosition } from "./common/wheelPositionCalculator";
 import { axleSettings } from "./common/axleSettings";
 import { inchesToFeet, mmToFeet } from "@/utils/unitConversions";
 import type { ShellEdges, WheelFace, WheelModel, WheelPart } from "@/types/wheels";
-import { borrowMaterial, disposeObject } from "./common/disposeObject";
+import { borrowGeometry, borrowMaterial, disposeObject } from "./common/disposeObject";
 import { wheelPartMaterial } from "./common/wheelMaterials";
 import { RIM_FLANGE_HEIGHT_IN, RIM_FLANGE_WIDTH_IN } from "@/constants/rimFlange";
 import { SHELL_MESH_NAMES, WHEEL_PART_MESH_NAMES } from "@/constants/wheelFinish";
@@ -158,6 +158,13 @@ function normalizeWheelModel(scene: THREE.Object3D, path: string, threePiece: bo
         for (const part of parts) part.geometry.applyMatrix4(flip);
     }
 
+    for (const { geometry, isShell } of parts) {
+        if (isShell) continue;
+        geometry.computeVertexNormals();
+        geometry.computeBoundingBox();
+        borrowGeometry(geometry);
+    }
+
     return { parts, width, face: measureFace(parts), edges: measureShellEdges(parts, width) };
 }
 
@@ -298,6 +305,34 @@ function alongKnots(knots: [number, number][], depth: number): number {
     return toStart + ((depth - fromStart) / (fromEnd - fromStart)) * (toEnd - toStart);
 }
 
+// The face only ever changes size and depth, so every corner and every size shares
+// one geometry and the mesh does the scaling.
+function placeFace(part: WheelPart, radiusFt: number, frontFt: number): THREE.Mesh {
+    const face = new THREE.Mesh(part.geometry, part.material);
+    face.scale.setScalar(radiusFt);
+    face.position.y = frontFt;
+    return face;
+}
+
+function stretchShell(part: WheelPart, knots: [number, number][], radiusFt: number, halfWidthFt: number): THREE.Mesh {
+    const geometry = part.geometry.clone();
+    const position = geometry.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < position.count; i++) {
+        position.setXYZ(
+            i,
+            position.getX(i) * radiusFt,
+            halfWidthFt - alongKnots(knots, -position.getY(i) * radiusFt),
+            position.getZ(i) * radiusFt,
+        );
+    }
+    // The stretch is uneven, so the baked normals no longer match the surface.
+    // Hard edges survive because the export splits vertices there.
+    geometry.computeVertexNormals();
+    // The clone brought along the unfitted model's bounds.
+    geometry.computeBoundingBox();
+    return new THREE.Mesh(geometry, part.material);
+}
+
 // Scales the face and its hardware evenly, so spokes and bolts keep the shape
 // they were drawn with, and takes up width and dish in the lip and barrel.
 function fitWheelModel(
@@ -314,27 +349,9 @@ function fitWheelModel(
 
     const group = new THREE.Group();
     for (const part of wheelModel.parts) {
-        const geometry = part.geometry.clone();
-        const position = geometry.attributes.position as THREE.BufferAttribute;
-
-        for (let i = 0; i < position.count; i++) {
-            const drawnDepth = -position.getY(i) * radiusFt;
-            const depth = part.isShell ? alongKnots(knots, drawnDepth) : drawnDepth + shiftFt;
-            position.setXYZ(
-                i,
-                position.getX(i) * radiusFt,
-                halfWidthFt - depth,
-                position.getZ(i) * radiusFt,
-            );
-        }
-
-        position.needsUpdate = true;
-        // The shell's stretch is uneven, so its baked normals no longer match the
-        // surface. Hard edges survive because the export splits vertices there.
-        geometry.computeVertexNormals();
-        // The clone brought along the unfitted model's bounds.
-        geometry.computeBoundingBox();
-        group.add(new THREE.Mesh(geometry, part.material));
+        group.add(part.isShell
+            ? stretchShell(part, knots, radiusFt, halfWidthFt)
+            : placeFace(part, radiusFt, halfWidthFt - shiftFt));
     }
 
     const shell = wheelModel.parts.find((part) => part.isShell);

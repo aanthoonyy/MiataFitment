@@ -3,7 +3,7 @@ import * as THREE from "three";
 
 import { createCarBody } from "./body";
 import type { CarAppearance } from "@/utils/carAppearance";
-import { buildCorners, placeCorners, type Corners } from "./corners";
+import { buildCorners, placeCorners, sameCornerShapes, type Corners } from "./corners";
 import { disposeObject } from "./common/disposeObject";
 import { applyWheelFinish } from "./common/wheelMaterials";
 import { createGround } from "./ground";
@@ -106,7 +106,8 @@ export function createSceneFitment(
       assertOpen();
       const carChanged = !snapshot || next.model !== snapshot.model;
       const cornersChanged = carChanged || !snapshot ||
-        next.settings !== snapshot.settings || next.wheelDesign !== snapshot.wheelDesign;
+        !sameCornerShapes(next.settings, snapshot.settings) || next.wheelDesign !== snapshot.wheelDesign;
+      const cornersMoved = !snapshot || next.settings !== snapshot.settings;
       snapshot = next;
 
       body.replaceAppearance(next.model, next.appearance);
@@ -117,6 +118,10 @@ export function createSceneFitment(
         for (const object of [...corners.wheels, ...corners.tires]) car.add(object);
         applyPose();
         installWheels(corners);
+      } else if (cornersMoved && corners) {
+        // Mid-bounce the pose only turns the wheels, so move them first.
+        placeCorners(corners, next.settings, next.model);
+        applyPose();
       }
     },
     showBounce(nextBodyDropIn) {

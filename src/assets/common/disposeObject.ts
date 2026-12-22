@@ -3,11 +3,16 @@ import * as THREE from "three";
 // A loaded wheel design is shared by every fitted corner. Its materials and
 // textures belong to the design cache, not to a corner being rebuilt.
 const borrowedMaterials = new WeakSet<THREE.Material>();
+const borrowedGeometries = new WeakSet<THREE.BufferGeometry>();
 
 export function borrowMaterial(material: THREE.Material | THREE.Material[]): void {
   for (const item of Array.isArray(material) ? material : [material]) {
     borrowedMaterials.add(item);
   }
+}
+
+export function borrowGeometry(geometry: THREE.BufferGeometry): void {
+  borrowedGeometries.add(geometry);
 }
 
 export function disposeObject(object: THREE.Object3D): void {
@@ -18,7 +23,7 @@ export function disposeObject(object: THREE.Object3D): void {
   object.traverse((child) => {
     const mesh = child as THREE.Mesh;
     if (!mesh.isMesh) return;
-    geometries.add(mesh.geometry);
+    if (!borrowedGeometries.has(mesh.geometry)) geometries.add(mesh.geometry);
     for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
       if (borrowedMaterials.has(material)) continue;
       materials.add(material);
