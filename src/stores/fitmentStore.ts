@@ -37,6 +37,9 @@ function mirrorToRear(
   return mirrored;
 }
 
+const isMatched = (settings: Settings, pairs: readonly SettingPair[]) =>
+  pairs.every(([front, rear]) => settings[front] === settings[rear]);
+
 // Applied on every write rather than from an effect watching the front values,
 // so the rear can never be briefly out of step with the front.
 function applyMatching(
@@ -99,12 +102,11 @@ export const useFitmentStore = create<FitmentStore>()(
         set((state) => ({
           model: config.model,
           appearance: readCarAppearance(config.model, config.appearance),
-          settings: applyMatching(
-            config.settings,
-            state.matchWheels,
-            state.matchTires,
-          ),
+          settings: config.settings,
           wheelDesign: config.wheelDesign ?? state.wheelDesign,
+          // A staggered build unticks "match front" rather than being flattened by it.
+          matchWheels: state.matchWheels && isMatched(config.settings, MATCHED_WHEEL_KEYS),
+          matchTires: state.matchTires && isMatched(config.settings, MATCHED_TIRE_KEYS),
         })),
 
       setMatchWheels: (match) =>
