@@ -1,18 +1,20 @@
 import * as THREE from "three";
 import { useCallback, useEffect, useRef } from "react";
 
-import { createSceneFitment, type SceneFitment } from "@/assets/sceneFitment";
+import { createSceneFitment } from "@/assets/sceneFitment";
 import { aimAtCentre, makeCamera } from "@/assets/cameraMaker";
 import { render } from "@/assets/renderer";
 import { setUpLighting } from "@/assets/lighting";
 import { createBubbles } from "@/assets/bubbles";
 import { createCameraFlight } from "@/assets/cameraFlight";
 import { leashPivot } from "@/assets/pivotLeash";
-import { PART_SHOTS, type FocusTarget } from "@/constants/partShots";
+import { PART_SHOTS } from "@/constants/partShots";
 import { centreInUncoveredArea } from "@/assets/viewOffset";
 import { useFitmentStore, useUIStore } from "@/stores";
 import type { BounceState } from "@/types/bounce";
 import { createBounceState, isBounceSettled, stepBounce } from "@/utils/bounceSimulation";
+import type { SceneFitment } from "@/types/scene";
+import type { FocusTarget } from "@/types/partShots";
 
 // Transparent so the CSS sky behind the canvas shows through.
 const SCENE_BACKGROUND_COLOR = "#ffffff";

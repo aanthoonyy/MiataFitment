@@ -4,6 +4,7 @@ import { Slider } from "@/components/ui/slider";
 import { hexToHsv, hsvToHex } from "@/utils/colorConversions";
 import { degreesToRadians, radiansToDegrees } from "@/utils/unitConversions";
 import { STRINGS } from "@/i18n/strings";
+import type { ColorWheelPickerProps } from "@/types/props/settings";
 
 // The rim of the wheel, drawn as a hue sweep with white washed out of the
 // centre so the radius reads as saturation.
@@ -16,19 +17,6 @@ const WHEEL_BACKGROUND = [
 // left to carry them: at zero every colour is #000000 and dragging back up
 // would come back grey. Near-black is still well within reach.
 const MIN_VALUE_PERCENT = 5;
-
-export interface ColorPreset {
-  key: string;
-  hex: string;
-  label: string;
-}
-
-interface ColorWheelPickerProps {
-  label: string;
-  hex: string;
-  onChange: (hex: string) => void;
-  presets: readonly ColorPreset[];
-}
 
 export function ColorWheelPicker({ label, hex, onChange, presets }: ColorWheelPickerProps) {
   const { hueDeg, saturation, value } = hexToHsv(hex);

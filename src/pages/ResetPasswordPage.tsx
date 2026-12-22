@@ -15,6 +15,7 @@ import {
   signOut,
   updatePassword,
 } from "@/services/authAPI";
+import type { RecoveryLinkState } from "@/types/auth";
 
 // Supabase enforces a six character minimum; checked here too so the user
 // finds out before the round trip.
@@ -22,8 +23,6 @@ const MIN_PASSWORD_LENGTH = 6;
 
 // Long enough to read the success message before the redirect fires.
 const REDIRECT_DELAY_MS = 1200;
-
-type LinkState = { phase: "checking" } | { phase: "valid" } | { phase: "invalid"; reason: string };
 
 async function redeemCodeInUrl(): Promise<void> {
   const url = new URL(window.location.href);
@@ -37,8 +36,8 @@ async function redeemCodeInUrl(): Promise<void> {
 }
 
 /** Whether the emailed link that opened this page has produced a session to change the password with. */
-function useRecoveryLink(): LinkState {
-  const [link, setLink] = useState<LinkState>({ phase: "checking" });
+function useRecoveryLink(): RecoveryLinkState {
+  const [link, setLink] = useState<RecoveryLinkState>({ phase: "checking" });
   const { session, loading } = useAuth();
 
   // A failure needs no message of its own: without a session the link reads as expired.
@@ -50,14 +49,14 @@ function useRecoveryLink(): LinkState {
   useEffect(() => {
     if (loading) return;
 
-    const check = async (): Promise<LinkState> => {
+    const check = async (): Promise<RecoveryLinkState> => {
       if (!OPENED_FROM_RECOVERY_LINK) return { phase: "invalid", reason: STRINGS.resetPassword.invalidSession };
       if (session ?? (await currentSession())) return { phase: "valid" };
       return { phase: "invalid", reason: STRINGS.resetPassword.expiredLink };
     };
 
     check()
-      .catch((): LinkState => ({ phase: "invalid", reason: STRINGS.resetPassword.expiredLink }))
+      .catch((): RecoveryLinkState => ({ phase: "invalid", reason: STRINGS.resetPassword.expiredLink }))
       .then(setLink, () => undefined);
   }, [loading, session]);
 

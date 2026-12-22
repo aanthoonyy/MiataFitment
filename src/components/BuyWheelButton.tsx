@@ -2,28 +2,7 @@ import { ExternalLink, ShoppingCart } from "lucide-react";
 import { Button } from "./ui/button";
 import { trackButtonClick } from "@/services/analyticsAPI";
 import { STRINGS } from "@/i18n/strings";
-
-type WheelSettings = {
-  width: number;
-  offset: number;
-  diameter: number;
-};
-
-type TireSettings = {
-  frontWidth: number;
-  frontRatio: number;
-  frontDiameter: number;
-  rearWidth: number;
-  rearRatio: number;
-  rearDiameter: number;
-  zipCode?: string;
-  performance?: string;
-};
-
-type BuyButtonProps =
-  | { type: "wheel"; wheel: WheelSettings; label?: string }
-  | { type: "tire"; tire: TireSettings; label?: string }
-  | { type: "suspension"; label?: string };
+import type { BuyButtonProps } from "@/types/shop";
 
 function formatWheelWidth(width: number) {
   return width.toFixed(1).replace(".", "_");

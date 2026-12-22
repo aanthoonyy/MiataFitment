@@ -1,8 +1,5 @@
 import { supabase } from "@/lib/supabase";
-
-export type UserSettings = {
-  metric: boolean;
-};
+import type { UserSettings } from "@/types/settings";
 
 const readMetric = (row: { metric: unknown }): boolean => row.metric === true;
 

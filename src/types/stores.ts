@@ -1,13 +1,13 @@
 import type { BodyLoadStatus } from "./bodyLoad";
-import type { CarAppearance } from "@/utils/carAppearance";
-import type { BodyParts, BodySlot } from "@/constants/bodyParts";
-import type { FocusTarget } from "@/constants/partShots";
+
 import type { Settings } from "./settings";
 import type { Rake } from "./rake";
 import type { SavedConfig, SavedConfigPayload } from "./garage";
-import type { CarModel } from "@/constants/wheelPositions";
-import type { WheelDesign } from "@/constants/wheelDesigns";
-import type { WheelPartFinish, WheelPartRole } from "@/constants/wheelFinish";
+import type { CarAppearance, WheelPartFinish, WheelPartRole } from "@/types/appearance";
+import type { BodyParts, BodySlot } from "@/types/bodyParts";
+import type { FocusTarget } from "@/types/partShots";
+import type { CarModel } from "@/types/car";
+import type { WheelDesign } from "@/types/wheels";
 
 // The complete model, fitment settings, and body appearance saved and shared.
 export interface FitmentConfig {

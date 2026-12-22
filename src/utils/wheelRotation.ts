@@ -1,10 +1,6 @@
-import { isLeft as isLeftCorner, type WheelPosition } from "@/constants/wheelPositions";
+import { isLeft as isLeftCorner } from "@/constants/wheelPositions";
 import { degreesToRadians } from "./unitConversions";
-
-export interface WheelRotation {
-  xRad: number;
-  zRad: number;
-}
+import type { WheelPosition, WheelRotation } from "@/types/car";
 
 // A wheel is modelled lying on its side, so a quarter turn stands it up.
 const UPRIGHT_RAD = Math.PI / 2;

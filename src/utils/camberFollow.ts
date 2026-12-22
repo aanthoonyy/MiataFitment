@@ -1,12 +1,9 @@
 import { ALIGNMENT_KEYS } from "@/constants/alignmentKeys";
-import { AXLES, type Axle, type CarModel } from "@/constants/wheelPositions";
+import { AXLES } from "@/constants/wheelPositions";
 import type { Settings } from "@/types/settings";
 import { CAMBER_RANGE, camberFromRideHeight } from "./suspensionGeometry";
-
-interface Stance {
-  model: CarModel;
-  settings: Settings;
-}
+import type { Axle } from "@/types/car";
+import type { Stance } from "@/types/settings";
 
 const unadjustedCamber = ({ model, settings }: Stance, axle: Axle): number =>
   camberFromRideHeight(model, axle, settings[ALIGNMENT_KEYS[axle].rideHeightFt]);

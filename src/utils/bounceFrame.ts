@@ -1,8 +1,9 @@
 import { axleSettings } from "@/utils/axleSettings";
 import { camberFromHubToFender, hubToFenderAtRest } from "./suspensionGeometry";
-import { wheelRotation, type WheelRotation } from "./wheelRotation";
-import { axleOf, type CarModel, type WheelPosition } from "@/constants/wheelPositions";
+import { wheelRotation } from "./wheelRotation";
+import { axleOf } from "@/constants/wheelPositions";
 import type { Settings } from "@/types/settings";
+import type { CarModel, WheelPosition, WheelRotation } from "@/types/car";
 
 // Compressing the suspension closes up hub-to-fender, and hub-to-fender drives
 // camberDeg, so a corner gains camberDeg as the body drops. Only the change is

@@ -2,21 +2,20 @@ import type { BodyLoadStatus } from "@/types/bodyLoad";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { BODY_SLOTS, bodyPartModelPath, shellModelPath } from "@/constants/bodyParts";
-import type { CarModel } from "@/constants/wheelPositions";
-import type { CarPaint } from "@/constants/carColors";
-import type { CarAppearance } from "@/utils/carAppearance";
+
 import { shellFit } from "@/constants/chassisSpecs";
 import { STOCK_RIDE_HEIGHT } from "@/utils/suspensionGeometry";
 import { inchesToFeet } from "@/utils/unitConversions";
 import { disposeObject } from "../common/disposeObject";
+import type { CarModel } from "@/types/car";
+import type { CarAppearance, CarPaint } from "@/types/appearance";
+import type { LoadedPart } from "@/types/scene";
 
 const PAINT_MATERIAL_PREFIX = "Miata_Paint_";
 const CHASSIS_ROTATION_Y_RAD = Math.PI / 2;
 // Approximate metal flake without losing the diffuse base colour.
 const METALLIC_FINISH = { metalness: 0.7, roughness: 0.25 };
 const authoredFinish = new WeakMap<THREE.Material, { metalness: number; roughness: number }>();
-
-type LoadedPart = { path: string; object: THREE.Object3D };
 
 function paintModel(object: THREE.Object3D, paint: CarPaint) {
   object.traverse((child) => {

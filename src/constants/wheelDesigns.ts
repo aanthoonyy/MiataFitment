@@ -1,3 +1,5 @@
+import type { WheelDesign } from "@/types/wheels";
+
 // Wheel designs are a visual choice layered on top of the fitment geometry:
 // every design occupies the same space the default one does, so nothing about
 // sizing, positioning or the bounce simulation changes when you switch.
@@ -76,8 +78,6 @@ export const WHEEL_DESIGNS = [
   { value: "xt7", label: "XT7", model: "/XT7.glb", threePiece: false },
   { value: "yayoi", label: "Yayoi", model: "/Yayoi.glb", threePiece: false },
 ] as const;
-
-export type WheelDesign = (typeof WHEEL_DESIGNS)[number]["value"];
 
 export const DEFAULT_WHEEL_DESIGN: WheelDesign = "default";
 

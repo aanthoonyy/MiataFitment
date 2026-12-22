@@ -1,14 +1,9 @@
+import type { Hsv } from "@/types/color";
+
 // The picker works in HSV because that is the shape of a colour wheel: hue
 // around the rim, saturation out from a white centre, and value on its own
 // slider. Everything else -- the store, what it persists, and Three.js --
 // speaks hex, so these are the only two conversions needed.
-
-export interface Hsv {
-  hueDeg: number;
-  // Both 0..1.
-  saturation: number;
-  value: number;
-}
 
 function toHexPair(channel: number): string {
   return Math.round(channel * 255)

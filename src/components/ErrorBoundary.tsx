@@ -1,12 +1,8 @@
-import { Component, type ErrorInfo, type ReactNode } from "react";
+import { Component, type ErrorInfo } from "react";
 
 import { Button } from "@/components/ui/button";
 import { STRINGS } from "@/i18n/strings";
-
-interface ErrorBoundaryProps {
-  children: ReactNode;
-  fallback: (retry: () => void) => ReactNode;
-}
+import type { ErrorBoundaryProps } from "@/types/props/app";
 
 // React can only catch a render error from a class, so this is the one we have.
 export class ErrorBoundary extends Component<ErrorBoundaryProps, { hasFailed: boolean }> {

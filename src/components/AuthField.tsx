@@ -1,12 +1,7 @@
 import { AUTH_INPUT, AUTH_LABEL } from "@/components/AuthLayout";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-
-interface AuthFieldProps extends Omit<React.ComponentProps<"input">, "onChange" | "ref"> {
-  id: string;
-  label: string;
-  onChange: (value: string) => void;
-}
+import type { AuthFieldProps } from "@/types/props/auth";
 
 export function AuthField({ id, label, onChange, ...input }: AuthFieldProps) {
   return (

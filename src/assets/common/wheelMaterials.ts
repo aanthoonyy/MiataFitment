@@ -1,12 +1,7 @@
 import * as THREE from "three";
-import {
-  DEFAULT_WHEEL_FINISH,
-  SURFACE_MATERIALS,
-  WHEEL_PARTS,
-  type WheelFinish,
-  type WheelPartRole,
-} from "@/constants/wheelFinish";
+import { DEFAULT_WHEEL_FINISH, SURFACE_MATERIALS, WHEEL_PARTS } from "@/constants/wheelFinish";
 import { borrowMaterial } from "./disposeObject";
+import type { WheelFinish, WheelPartRole } from "@/types/appearance";
 
 // One material per part, shared by every design and every corner, and recoloured
 // in place: picking a colour then costs no refit and no shader recompile.

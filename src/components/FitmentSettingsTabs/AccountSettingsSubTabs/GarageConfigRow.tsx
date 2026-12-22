@@ -1,13 +1,7 @@
 import { Button } from "@/components/ui/button";
-import type { SavedConfig } from "@/types/garage";
 import { payloadToPreview } from "@/utils/garagePayload";
 import { STRINGS } from "@/i18n/strings";
-
-interface ConfigRowProps {
-  config: SavedConfig;
-  onLoad: () => void;
-  onDelete: () => void;
-}
+import type { ConfigRowProps } from "@/types/props/garage";
 
 export function ConfigRow({ config, onLoad, onDelete }: ConfigRowProps) {
   const derivedPreview = payloadToPreview(config.payload);

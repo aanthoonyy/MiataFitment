@@ -1,7 +1,8 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
-import { getUserSettings, saveUserSettings, type UserSettings } from "@/services/userSettingsAPI";
+import { getUserSettings, saveUserSettings } from "@/services/userSettingsAPI";
 import { useUserSettingsStore } from "./userSettingsStore";
+import type { UserSettings } from "@/types/settings";
 
 vi.mock("@/services/userSettingsAPI", () => ({ getUserSettings: vi.fn(), saveUserSettings: vi.fn() }));
 

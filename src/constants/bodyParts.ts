@@ -1,5 +1,6 @@
-import type { CarModel } from "@/constants/wheelPositions";
 import { STRINGS } from "@/i18n/strings";
+import type { CarModel } from "@/types/car";
+import type { BodyPart, BodyParts, BodySlot } from "@/types/bodyParts";
 
 export const BODY_SLOTS = [
   "bumperFront",
@@ -14,16 +15,6 @@ export const BODY_SLOTS = [
   "rack",
   "mirrors",
 ] as const;
-
-export type BodySlot = (typeof BODY_SLOTS)[number];
-export type BodyParts = Record<BodySlot, string>;
-
-interface BodyPart {
-  value: string;
-  label: string;
-  model: string | null;
-  fits?: readonly CarModel[];
-}
 
 export const STOCK_BODY_PART = "stock";
 const SPLIT_SHELL: readonly CarModel[] = ["na", "nc"];

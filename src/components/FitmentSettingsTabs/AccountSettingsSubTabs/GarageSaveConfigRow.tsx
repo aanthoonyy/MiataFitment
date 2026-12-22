@@ -10,23 +10,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { STRINGS } from "@/i18n/strings";
-
-type SaveConfigRowProps = {
-  saveName: string;
-  setSaveName: (name: string) => void;
-
-  helperText: string;
-
-  canSave: boolean;
-  nameTaken: boolean;
-  isAtLimit: boolean;
-
-  saveOpen: boolean;
-  setSaveOpen: (open: boolean) => void;
-
-  onSave: () => void;
-  onOverwrite: () => void;
-};
+import type { SaveConfigRowProps } from "@/types/props/garage";
 
 export function SaveConfigRow({
   saveName,

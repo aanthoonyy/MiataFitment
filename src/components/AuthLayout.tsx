@@ -1,20 +1,14 @@
-import type * as React from "react";
 import { Link } from "react-router-dom";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 import { STRINGS } from "@/i18n/strings";
+import type { AuthLayoutProps, AuthMessageProps } from "@/types/props/auth";
 
 // Shared by the sign-in and reset-password pages.
 export const AUTH_LABEL = "text-xs text-muted-foreground";
 export const AUTH_INPUT = "h-9";
 export const AUTH_PRIMARY_BUTTON = "aero-gloss rounded-full font-bold";
-
-interface AuthLayoutProps {
-  heading: string;
-  subheading: string;
-  children: React.ReactNode;
-}
 
 /** Brand header plus a centred card with a title row, for the account pages. */
 export function AuthLayout({ heading, subheading, children }: AuthLayoutProps) {
@@ -47,8 +41,7 @@ export function AuthLayout({ heading, subheading, children }: AuthLayoutProps) {
   );
 }
 
-/** The success / error result shown under an account form. */
-export function AuthMessage({ message, type }: { message: string; type: "success" | "error" }) {
+export function AuthMessage({ message, type }: AuthMessageProps) {
   if (!message) return null;
   return (
     <Alert variant={type === "error" ? "destructive" : "default"}>

@@ -1,10 +1,11 @@
 import { Label } from "@/components/ui/label";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { isCarModel, type CarModel } from "@/constants/wheelPositions";
+import { isCarModel } from "@/constants/wheelPositions";
 import { useFitmentStore } from "@/stores";
 import { STRINGS } from "@/i18n/strings";
 import { CarCustomizationSettings } from "./CarCustomizationSettings";
+import type { CarModel } from "@/types/car";
 
 // Which generations can be picked, and which are modelled well enough to offer.
 const GENERATIONS: readonly { value: CarModel; selectable: boolean }[] = [

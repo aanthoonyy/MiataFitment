@@ -1,18 +1,6 @@
-import type * as React from "react";
-
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-
-interface FieldProps {
-  id: string;
-  label: string;
-  /** Unit of the value, shown greyed beside the label. */
-  unit?: string;
-  /** Current value, formatted for reading. Sliders show it, inputs do not. */
-  valueText?: string;
-  className?: string;
-  children: React.ReactNode;
-}
+import type { FieldProps } from "@/types/props/ui";
 
 function Field({ id, label, unit, valueText, className, children }: FieldProps) {
   return (

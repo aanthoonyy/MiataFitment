@@ -1,12 +1,7 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { STRINGS } from "@/i18n/strings";
-
-interface MatchFrontToggleProps {
-  id: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}
+import type { MatchFrontToggleProps } from "@/types/props/settings";
 
 export function MatchFrontToggle({ id, checked, onChange }: MatchFrontToggleProps) {
   return (

@@ -1,36 +1,11 @@
 import * as THREE from "three";
 import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
-import type { PartShot } from "@/constants/partShots";
 import { narrowScreenScale, orbitOffset } from "./cameraMaker";
+import type { PartShot } from "@/types/partShots";
+import type { CameraFlight, Flight, Pose } from "@/types/scene";
 
 const FLIGHT_SECONDS = 0.6;
-
-interface Pose {
-  position: THREE.Vector3;
-  target: THREE.Vector3;
-}
-
-interface Flight {
-  from: Pose;
-  to: Pose;
-  startedAt: number;
-}
-
-export interface CameraFlight {
-  /**
-   * Glide to a part, remembering where the user was looking the first time.
-   * `anchor`, when known, is the part's real centre and overrides the shot's estimate.
-   */
-  focus(shot: PartShot, car: THREE.Object3D, anchor?: THREE.Vector3 | null): void;
-  /** Glide back to the remembered view, unless the user has since moved the camera. */
-  release(): void;
-  /** Advance any glide in progress; call once per frame. */
-  step(): void;
-  /** True while a glide owns the camera. */
-  isFlying(): boolean;
-  dispose(): void;
-}
 
 export function createCameraFlight(camera: THREE.PerspectiveCamera, controls: OrbitControls): CameraFlight {
   let flight: Flight | null = null;

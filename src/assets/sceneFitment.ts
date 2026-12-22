@@ -2,37 +2,16 @@ import type { BodyLoadStatus } from "@/types/bodyLoad";
 import * as THREE from "three";
 
 import { createCarBody } from "./body";
-import type { CarAppearance } from "@/utils/carAppearance";
-import { buildCorners, placeCorners, sameCornerShapes, type Corners } from "./corners";
+
+import { buildCorners, placeCorners, sameCornerShapes } from "./corners";
 import { disposeObject } from "./common/disposeObject";
 import { applyWheelFinish } from "./common/wheelMaterials";
 import { createGround } from "./ground";
-import { CORNERS, WheelPosition, type CarModel } from "@/constants/wheelPositions";
-import type { WheelDesign } from "@/constants/wheelDesigns";
-import type { Settings } from "@/types/settings";
+import { CORNERS, WHEEL_POSITION } from "@/constants/wheelPositions";
+
 import type { Rake } from "@/types/rake";
 import { bounceCornerRotation } from "@/utils/bounceFrame";
-
-export interface FitmentSnapshot {
-  model: CarModel;
-  wheelDesign: WheelDesign;
-  settings: Settings;
-  appearance: CarAppearance;
-}
-
-export interface SceneAssetError {
-  kind: "car" | "wheel";
-  cause: unknown;
-}
-
-export interface SceneFitment {
-  replaceFitment(next: FitmentSnapshot): void;
-  showBounce(bodyDropIn: number | null): void;
-  showGround(visible: boolean): void;
-  /** Centre of the front wheel on the camera's starting side, once corners exist. */
-  frontWheelCentre(): THREE.Vector3 | null;
-  dispose(): void;
-}
+import type { Corners, FitmentSnapshot, SceneAssetError, SceneFitment } from "@/types/scene";
 
 export function createSceneFitment(
   scene: THREE.Scene,
@@ -141,7 +120,7 @@ export function createSceneFitment(
     },
     frontWheelCentre() {
       // Tires sit on the wheel centre and are built immediately, unlike the wheel models.
-      const tire = corners?.tires[CORNERS.indexOf(WheelPosition.FRONT_LEFT)];
+      const tire = corners?.tires[CORNERS.indexOf(WHEEL_POSITION.FRONT_LEFT)];
       return tire ? tire.getWorldPosition(new THREE.Vector3()) : null;
     },
     dispose() {

@@ -4,9 +4,9 @@
 // duplicated across bounceSimulation.ts, SuspensionSettings.tsx and
 // FitmentSettings.tsx, with a comment in one file pointing at another.
 
-import type { Axle, CarModel } from "@/constants/wheelPositions";
 import { stockHubToFender } from "@/constants/chassisSpecs";
 import { feetToInches, mmToFeet } from "@/utils/unitConversions";
+import type { Axle, CarModel } from "@/types/car";
 
 /** Ride-height slider value corresponding to a stock car: hub height in scene feet. */
 export const STOCK_RIDE_HEIGHT = -2.65;

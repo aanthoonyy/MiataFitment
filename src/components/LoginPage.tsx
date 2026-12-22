@@ -9,14 +9,8 @@ import { useAuthAction } from "@/hooks/useAuthAction";
 import { STRINGS, t } from "@/i18n/strings";
 import { sendPasswordReset, signIn, signUp } from "@/services/authAPI";
 import { displayNameOf } from "@/utils/displayName";
-
-type Mode = "login" | "signup" | "reset";
-
-interface ModeLinkProps {
-  label: string;
-  disabled: boolean;
-  onClick: () => void;
-}
+import type { LoginMode } from "@/types/auth";
+import type { ModeLinkProps } from "@/types/props/auth";
 
 function ModeLink({ label, disabled, onClick }: ModeLinkProps) {
   return (
@@ -35,7 +29,7 @@ function ModeLink({ label, disabled, onClick }: ModeLinkProps) {
 export function LoginPage() {
   // "Create account" links arrive with ?mode=signup.
   const [searchParams] = useSearchParams();
-  const [mode, setMode] = useState<Mode>(searchParams.get("mode") === "signup" ? "signup" : "login");
+  const [mode, setMode] = useState<LoginMode>(searchParams.get("mode") === "signup" ? "signup" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -53,7 +47,7 @@ export function LoginPage() {
   const needsName = mode === "signup";
   const canSubmit = Boolean(email && (password || !needsPassword) && (displayName || !needsName));
 
-  const switchTo = (next: Mode) => {
+  const switchTo = (next: LoginMode) => {
     setMode(next);
     clearStatus();
   };
@@ -68,7 +62,7 @@ export function LoginPage() {
     setPassword("");
   };
 
-  const submitters: Record<Mode, () => Promise<unknown>> = {
+  const submitters: Record<LoginMode, () => Promise<unknown>> = {
     login: () => run(async () => t(STRINGS.auth.loggedInAs, { name: displayNameOf(await signIn(email, password)) })),
     signup: createAccount,
     reset: () =>

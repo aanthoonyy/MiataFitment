@@ -1,6 +1,7 @@
 import type { Settings } from "@/types/settings";
-import { isFront, type WheelPosition } from "@/constants/wheelPositions";
+import { isFront } from "@/constants/wheelPositions";
 import type { AxleSettings } from "@/types/fitment";
+import type { WheelPosition } from "@/types/car";
 
 // The one place front/rear gets picked apart. Every consumer takes the whole
 // slice, so a new paired setting is added here once rather than in each caller.

@@ -5,6 +5,7 @@ import { Bug, ShoppingBag, Star, X } from "lucide-react";
 import { LINKS } from "@/constants/links";
 import { STRINGS } from "@/i18n/strings";
 import { useUIStore } from "@/stores";
+import type { SecondaryLinkProps } from "@/types/props/app";
 
 // Flip back on when stickers are in stock again.
 const STICKERS_AVAILABLE = false;
@@ -113,7 +114,7 @@ export function SupportDialog() {
   );
 }
 
-function SecondaryLink({ href, icon, label }: { href: string; icon: React.ReactNode; label: string }) {
+function SecondaryLink({ href, icon, label }: SecondaryLinkProps) {
   return (
     <a
       href={href}

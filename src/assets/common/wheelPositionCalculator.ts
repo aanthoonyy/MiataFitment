@@ -1,16 +1,11 @@
 import type { Settings } from "@/types/settings";
-import {
-  cornerAnchor,
-  isFront,
-  isLeft as isLeftCorner,
-  type CarModel,
-  type WheelPosition,
-} from "@/constants/wheelPositions";
+import { cornerAnchor, isFront, isLeft as isLeftCorner } from "@/constants/wheelPositions";
 import { axleSettings } from "@/utils/axleSettings";
 import { clampCamber, casterShiftForwardFt } from "@/utils/suspensionGeometry";
 import { wheelRotation } from "@/utils/wheelRotation";
 import { mmToFeet } from "@/utils/unitConversions";
 import type { WheelPositionData } from "@/types/fitment";
+import type { CarModel, WheelPosition } from "@/types/car";
 
 export function calculateWheelPosition(
   position: WheelPosition,

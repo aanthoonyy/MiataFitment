@@ -6,14 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { STRINGS } from "@/i18n/strings";
 import { useUIStore } from "@/stores";
 import { useUserSettingsStore } from "@/stores/userSettingsStore";
-
-interface PreferenceToggleProps {
-  label: string;
-  blurb: string;
-  checked: boolean;
-  disabled?: boolean;
-  onChange: (checked: boolean) => void;
-}
+import type { PreferenceToggleProps } from "@/types/props/settings";
 
 function PreferenceToggle({ label, blurb, checked, disabled = false, onChange }: PreferenceToggleProps) {
   const id = useId();

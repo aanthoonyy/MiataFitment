@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import type { Settings } from "@/types/settings";
-import type { CarModel, WheelPosition } from "@/constants/wheelPositions";
+
 import { rollingDiameter } from "../common/rollingDiameter";
 import { axleSettings } from "@/utils/axleSettings";
 import { calculateWheelPosition } from "../common/wheelPositionCalculator";
@@ -8,6 +8,7 @@ import { mountCarcass } from "./carcass";
 import { solveTreadChain } from "./treadChain";
 import { tireProfile } from "./profile";
 import { borrowMaterial } from "../common/disposeObject";
+import type { CarModel, WheelPosition } from "@/types/car";
 
 // Keep a sliver of sidewall even on absurd settings, so the profile can't
 // invert.

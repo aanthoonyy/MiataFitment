@@ -2,26 +2,17 @@ import * as React from "react";
 import { Minus, Plus } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
-import { clampToRange, type SettingRange } from "@/constants/settingRanges";
+import { clampToRange } from "@/constants/settingRanges";
 import { STRINGS, t } from "@/i18n/strings";
 import { cn } from "@/lib/utils";
 import { acceptTypedNumber, readNumberEntry, settleNumberEntry } from "@/utils/numberEntry";
+import type { NumberFieldProps } from "@/types/props/ui";
 
 // Long enough to type the second digit of "45", short enough to still feel live.
 const UNFINISHED_ENTRY_DELAY_MS = 400;
 
 const STEP_BUTTON =
   "flex h-9 w-8 shrink-0 items-center justify-center rounded-md border border-input text-ink/70 transition-colors hover:bg-white hover:text-ink disabled:pointer-events-none disabled:opacity-40 pointer-coarse:w-11 [&_svg]:h-3.5 [&_svg]:w-3.5";
-
-interface NumberFieldProps {
-  id: string;
-  label: string;
-  value: number;
-  range: SettingRange;
-  onChange: (value: number) => void;
-  disabled?: boolean;
-  className?: string;
-}
 
 /**
  * A numeric input that keeps the car live while you type, without showing it

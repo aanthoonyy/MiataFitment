@@ -1,4 +1,5 @@
 import type * as THREE from "three";
+import type { WHEEL_DESIGNS } from "@/constants/wheelDesigns";
 
 // A .glb wheel design flattened into world space and split into its drawable
 // pieces.
@@ -41,3 +42,11 @@ export interface WheelAnchor {
   x: number;
   z: number;
 }
+
+export interface WheelBuild {
+  wheel: THREE.Object3D;
+  fitted?: Promise<THREE.Object3D>;
+  hideFallback?: () => void;
+}
+
+export type WheelDesign = (typeof WHEEL_DESIGNS)[number]["value"];

@@ -1,31 +1,7 @@
-import type { Axle, CarModel } from "@/constants/wheelPositions";
 import { RIM_FLANGE_WIDTH_IN } from "@/constants/rimFlange";
 import { inchesToMm, mmToFeet, inchesToFeet } from "@/utils/unitConversions";
-
-/** A wheel owners report sitting level with the stock fenders. */
-interface FlushWheel {
-  widthIn: number;
-  offsetMm: number;
-}
-
-interface ChassisSpecs {
-  wheelbaseMm: number;
-  trackMm: Record<Axle, number>;
-  /** Offset of the wheel the track was quoted with; track alone doesn't locate the hub. */
-  trackWheelOffsetMm: number;
-  flushWheel: FlushWheel;
-}
-
-// Measured off the .glb in its own inches: distance along z towards the nose, height along y.
-interface ShellMeasurements {
-  archCentreIn: Record<Axle, number>;
-  archLipHeightIn: Record<Axle, number>;
-  archLipFromCentreIn: Record<Axle, number>;
-  /** How much wider the front lips sit than they should once the rear ones are right. */
-  frontLipExcessMm: number;
-  /** Real inches the rear arch is modelled too low by, relative to the front one. */
-  rearLipShortfallIn: number;
-}
+import type { Axle, CarModel } from "@/types/car";
+import type { ChassisSpecs, ShellFit, ShellMeasurements } from "@/types/chassis";
 
 // The flush wheels size the bodies across the car. Factory overall width can't: the shells'
 // arch lips sit further in from their widest point than the real ones, so matching it made
@@ -119,16 +95,6 @@ export function stockHubToFender(model: CarModel, axle: Axle): number {
   const { archLipHeightIn, rearLipShortfallIn } = SHELLS[model];
   const modelledRiseIn = (archLipHeightIn.rear - archLipHeightIn.front) * lengthScale(model);
   return STOCK_FRONT_HUB_TO_FENDER_IN + modelledRiseIn + rearLipShortfallIn;
-}
-
-export interface ShellFit {
-  /** Scene feet per shell inch: across the car, then for both its height and length. */
-  widthScale: number;
-  lengthScale: number;
-  xFt: number;
-  yFt: number;
-  /** Nose-down tilt that lifts the rear arch to its real height. */
-  noseDownRad: number;
 }
 
 /** Sizes a shell to the real car and sets its arches over the hubs at stock ride height. */

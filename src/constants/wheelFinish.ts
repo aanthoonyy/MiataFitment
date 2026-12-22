@@ -1,9 +1,10 @@
+import type { WheelFinish, WheelPartFinish, WheelPartRole, WheelSurface } from "@/types/appearance";
+
 // The separately colourable pieces of a wheel. These are the mesh names
 // scripts/split-wheel-parts.py writes into each .glb, so the two must agree.
 // A design that hasn't been split yet is all face. The barrel is modelled
 // separately but always takes the lip's colour, as on a real multi-piece wheel.
 export const WHEEL_PARTS = ["face", "lip", "hardware"] as const;
-export type WheelPartRole = (typeof WHEEL_PARTS)[number];
 
 export const WHEEL_PART_MESH_NAMES: Record<string, WheelPartRole> = {
   Face: "face",
@@ -16,14 +17,6 @@ export const WHEEL_PART_MESH_NAMES: Record<string, WheelPartRole> = {
 export const SHELL_MESH_NAMES: ReadonlySet<string> = new Set(["Lip", "Barrel"]);
 
 export const WHEEL_SURFACES = ["chrome", "gloss", "satin"] as const;
-export type WheelSurface = (typeof WHEEL_SURFACES)[number];
-
-export interface WheelPartFinish {
-  hex: string;
-  surface: WheelSurface;
-}
-
-export type WheelFinish = Record<WheelPartRole, WheelPartFinish>;
 
 // Chrome is the finish every design was authored in, converted from the
 // Miata_Wheel_Chrome baseColorFactor, so the default look is unchanged.

@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Settings } from "@/types/settings";
-import { isLeft as isLeftCorner, type CarModel, type WheelPosition } from "@/constants/wheelPositions";
-import type { WheelDesign } from "@/constants/wheelDesigns";
+import { isLeft as isLeftCorner } from "@/constants/wheelPositions";
+
 import { isThreePiece, wheelModelPath } from "@/constants/wheelDesigns";
 import { calculateWheelPosition } from "./common/wheelPositionCalculator";
 import { axleSettings } from "@/utils/axleSettings";
@@ -12,6 +12,8 @@ import { borrowGeometry, borrowMaterial, disposeObject } from "./common/disposeO
 import { wheelPartMaterial } from "./common/wheelMaterials";
 import { RIM_FLANGE_HEIGHT_IN, RIM_FLANGE_WIDTH_IN } from "@/constants/rimFlange";
 import { SHELL_MESH_NAMES, WHEEL_PART_MESH_NAMES } from "@/constants/wheelFinish";
+import type { CarModel, WheelPosition } from "@/types/car";
+import type { WheelBuild, WheelDesign } from "@/types/wheels";
 
 // --- knobs for fitting a .glb design to a wheel size -----------------------
 // Fractions are of the wheel's radius unless named otherwise.
@@ -356,12 +358,6 @@ function fitWheelModel(wheelModel: WheelModel, wheelWidthIn: number, wheelDiamet
     }
   }
   return group;
-}
-
-export interface WheelBuild {
-  wheel: THREE.Object3D;
-  fitted?: Promise<THREE.Object3D>;
-  hideFallback?: () => void;
 }
 
 // Shared by every placeholder wheel, made once, for the same reason as the tire

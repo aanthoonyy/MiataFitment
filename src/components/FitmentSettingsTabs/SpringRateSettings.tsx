@@ -1,16 +1,9 @@
 import { SettingsCard } from "@/components/ui/settings-card";
 import { Slider } from "@/components/ui/slider";
 import { useSetting } from "@/hooks/useSetting";
+import { SPRING_PRESETS } from "@/constants/springPresets";
 import { STRINGS } from "@/i18n/strings";
-
-const SPRING_PRESETS = [
-  { label: STRINGS.car.springPresets.floaty, value: 100 },
-  { label: STRINGS.car.springPresets.stockish, value: 2500 },
-  { label: STRINGS.car.springPresets.coilover, value: 7000 },
-  { label: STRINGS.car.springPresets.stancy, value: 20000 },
-] as const;
-
-type SpringPreset = (typeof SPRING_PRESETS)[number];
+import type { SpringPreset } from "@/types/settings";
 
 function closestPreset(springRateLbIn: number): SpringPreset {
   const distanceTo = (preset: SpringPreset) => Math.abs(springRateLbIn - preset.value);

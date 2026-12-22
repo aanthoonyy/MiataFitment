@@ -1,17 +1,6 @@
-import type * as React from "react";
-
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-
-interface SettingsCardProps {
-  title: string;
-  /** Rendered opposite the title, for a toggle that governs the whole card. */
-  action?: React.ReactNode;
-  /** Greys the card out when its values are being driven from somewhere else. */
-  dimmed?: boolean;
-  className?: string;
-  children: React.ReactNode;
-}
+import type { SettingsCardProps } from "@/types/props/ui";
 
 function SettingsCard({ title, action, dimmed, className, children }: SettingsCardProps) {
   return (

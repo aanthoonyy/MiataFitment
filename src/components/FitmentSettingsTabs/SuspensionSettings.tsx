@@ -6,7 +6,7 @@ import { inchesToMm, radiansToDegrees } from "@/utils/unitConversions";
 import { useFitmentStore } from "@/stores";
 import { useUserSettingsStore } from "@/stores/userSettingsStore";
 import { ALIGNMENT_KEYS } from "@/constants/alignmentKeys";
-import type { Axle } from "@/constants/wheelPositions";
+
 import { STRINGS, t } from "@/i18n/strings";
 import {
   CAMBER_RANGE,
@@ -16,14 +16,7 @@ import {
   TOE_RANGE,
   hubToFenderAtRest,
 } from "@/utils/suspensionGeometry";
-
-interface SuspensionSettingsProps {
-  /** Display only — never read to decide behaviour. That is `axle`'s job. */
-  title: string;
-  axle: Axle;
-}
-
-type Range = { min: number; max: number; step: number };
+import type { AlignmentSliderProps, SuspensionSettingsProps } from "@/types/props/settings";
 
 // Matches what the readout used to show before the conversion moved out of a
 // helper that rounded on your behalf.
@@ -32,21 +25,7 @@ const INCH_DECIMALS = 2;
 
 const snapToStep = (value: number, step: number) => Math.round(value / step) * step;
 
-function AlignmentSlider({
-  id,
-  label,
-  valueText,
-  value,
-  range,
-  onChange,
-}: {
-  id: string;
-  label: string;
-  valueText: string;
-  value: number;
-  range: Range;
-  onChange: (value: number) => void;
-}) {
+function AlignmentSlider({ id, label, valueText, value, range, onChange }: AlignmentSliderProps) {
   return (
     <Field id={id} label={label} valueText={valueText} className="space-y-2">
       <Slider

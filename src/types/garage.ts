@@ -1,4 +1,4 @@
-import type { CarAppearance } from "@/utils/carAppearance";
+import type { CarAppearance } from "@/types/appearance";
 
 export type SavedConfigPayload = {
   version?: number;

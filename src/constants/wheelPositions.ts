@@ -1,28 +1,25 @@
 import type { WheelAnchor } from "@/types/wheels";
 import { axlePositionFt, drawnHubFaceFt } from "@/constants/chassisSpecs";
+import type { Axle, CarModel, Side, WheelPosition } from "@/types/car";
 
-export const WheelPosition = {
+export const WHEEL_POSITION = {
   FRONT_LEFT: "FL",
   FRONT_RIGHT: "FR",
   REAR_LEFT: "BL",
   REAR_RIGHT: "BR",
 } as const;
 
-export type WheelPosition = (typeof WheelPosition)[keyof typeof WheelPosition];
-
 export const AXLES = ["front", "rear"] as const;
-export type Axle = (typeof AXLES)[number];
 
 export const SIDES = ["left", "right"] as const;
-export type Side = (typeof SIDES)[number];
 
 // Every corner, in the order the scene builds them. Wheels and tires are held
 // in parallel arrays indexed by it, so it has to stay fixed.
 export const CORNERS = [
-  WheelPosition.FRONT_LEFT,
-  WheelPosition.REAR_LEFT,
-  WheelPosition.REAR_RIGHT,
-  WheelPosition.FRONT_RIGHT,
+  WHEEL_POSITION.FRONT_LEFT,
+  WHEEL_POSITION.REAR_LEFT,
+  WHEEL_POSITION.REAR_RIGHT,
+  WHEEL_POSITION.FRONT_RIGHT,
 ] as const;
 
 // Which axle and side each corner is on. A lookup rather than a read of the
@@ -44,8 +41,6 @@ export const isFront = (corner: WheelPosition): boolean => axleOf(corner) === "f
 export const isLeft = (corner: WheelPosition): boolean => sideOf(corner) === "left";
 
 export const CAR_MODELS = ["na", "nb", "nc", "nd"] as const;
-
-export type CarModel = (typeof CAR_MODELS)[number];
 
 export function isCarModel(value: unknown): value is CarModel {
   return typeof value === "string" && (CAR_MODELS as readonly string[]).includes(value);

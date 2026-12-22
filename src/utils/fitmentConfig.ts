@@ -1,5 +1,6 @@
 import { readCarAppearance } from "./carAppearance";
-import { DEFAULT_SETTINGS, type Settings } from "@/types/settings";
+import { DEFAULT_SETTINGS } from "@/constants/defaultSettings";
+import type { Settings } from "@/types/settings";
 import type { FitmentConfig } from "@/types/stores";
 import { clampToRange, SETTING_RANGES } from "@/constants/settingRanges";
 import { WHEEL_DESIGNS } from "@/constants/wheelDesigns";

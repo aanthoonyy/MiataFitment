@@ -1,25 +1,16 @@
-import type * as THREE from "three";
-
 import { makeWheels } from "./wheels";
 import { makeTires } from "./tire";
 import { calculateWheelPosition } from "./common/wheelPositionCalculator";
-import { CORNERS, type CarModel } from "@/constants/wheelPositions";
-import type { WheelDesign } from "@/constants/wheelDesigns";
+import { CORNERS } from "@/constants/wheelPositions";
+
 import type { Settings } from "@/types/settings";
+import type { CarModel } from "@/types/car";
+import type { WheelDesign } from "@/types/wheels";
+import type { Corners } from "@/types/scene";
 
 // A corner is a wheel and the tire around it, built, placed and torn down
 // together. Everything here works on all four at once, because nothing in the
 // scene ever wants just one.
-
-export interface Corners {
-  wheels: THREE.Object3D[];
-  tires: THREE.Object3D[];
-  pendingWheels: {
-    wheel: THREE.Object3D;
-    fitted: Promise<THREE.Object3D>;
-    hideFallback: () => void;
-  }[];
-}
 
 // The settings that change the shape of a wheel or tire. Everything else only
 // moves the corners, which placeCorners does without rebuilding them.

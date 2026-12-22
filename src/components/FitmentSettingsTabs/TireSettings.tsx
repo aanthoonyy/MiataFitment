@@ -2,10 +2,11 @@ import { SettingsCard } from "@/components/ui/settings-card";
 import { useFitmentStore } from "@/stores";
 import { BuyPartsButton } from "@/components/BuyWheelButton";
 import { TIRE_WIDTH_RANGE_MM, TIRE_ASPECT_RANGE_PERCENT } from "@/constants/settingRanges";
-import { AxleNumberFields, type AxleFieldSpec } from "./AxleNumberFields";
+import { AxleNumberFields } from "./AxleNumberFields";
 import { MatchFrontToggle } from "./MatchFrontToggle";
 import { ResetFitmentButton } from "./ResetFitmentButton";
 import { STRINGS } from "@/i18n/strings";
+import type { AxleFieldSpec } from "@/types/props/settings";
 
 const TIRE_FIELDS: readonly AxleFieldSpec[] = [
   {

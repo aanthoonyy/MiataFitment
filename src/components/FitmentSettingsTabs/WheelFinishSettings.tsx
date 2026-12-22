@@ -2,34 +2,19 @@ import { useState } from "react";
 
 import { SettingsCard } from "@/components/ui/settings-card";
 import { useFitmentStore, useUIStore } from "@/stores";
-import {
-  WHEEL_COLOR_PRESETS,
-  WHEEL_PARTS,
-  WHEEL_SURFACES,
-  type WheelPartFinish,
-  type WheelPartRole,
-} from "@/constants/wheelFinish";
-import { isThreePiece, WHEEL_DESIGNS, wheelThumbnailPath, type WheelDesign } from "@/constants/wheelDesigns";
+import { WHEEL_COLOR_PRESETS, WHEEL_PARTS, WHEEL_SURFACES } from "@/constants/wheelFinish";
+import { isThreePiece, WHEEL_DESIGNS, wheelThumbnailPath } from "@/constants/wheelDesigns";
 import { STRINGS } from "@/i18n/strings";
 import { ColorWheelPicker } from "./ColorWheelPicker";
+import type { WheelPartFinish, WheelPartRole } from "@/types/appearance";
+import type { DesignThumbnailProps, PartRowProps, SegmentedProps } from "@/types/props/settings";
 
 const PRESETS = WHEEL_COLOR_PRESETS.map((preset) => ({
   ...preset,
   label: STRINGS.wheels.colors[preset.key],
 }));
 
-// A row of buttons where exactly one is on.
-function Segmented<T extends string>({
-  options,
-  selected,
-  label,
-  onSelect,
-}: {
-  options: readonly T[];
-  selected: T;
-  label: (option: T) => string;
-  onSelect: (option: T) => void;
-}) {
+function Segmented<T extends string>({ options, selected, label, onSelect }: SegmentedProps<T>) {
   return (
     <div className="flex gap-1 rounded-md border p-1">
       {options.map((option) => (
@@ -49,7 +34,7 @@ function Segmented<T extends string>({
   );
 }
 
-function DesignThumbnail({ design, className }: { design: WheelDesign; className: string }) {
+function DesignThumbnail({ design, className }: DesignThumbnailProps) {
   const src = wheelThumbnailPath(design);
   return src ? (
     <img src={src} alt="" loading="lazy" className={className} />
@@ -124,19 +109,7 @@ function describeFinish(finish: WheelPartFinish): string {
   return `${preset?.label ?? finish.hex.toUpperCase()} · ${STRINGS.wheels.surfaces[finish.surface]}`;
 }
 
-// One colourable part: a summary row, which opens onto presets, the surface,
-// and the colour wheel.
-function PartRow({
-  part,
-  label,
-  open,
-  onToggle,
-}: {
-  part: WheelPartRole;
-  label: string;
-  open: boolean;
-  onToggle: () => void;
-}) {
+function PartRow({ part, label, open, onToggle }: PartRowProps) {
   const finish = useFitmentStore((state) => state.appearance.wheels[part]);
   const setWheelPartFinish = useFitmentStore((state) => state.setWheelPartFinish);
 

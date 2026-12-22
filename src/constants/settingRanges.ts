@@ -1,11 +1,6 @@
 import type { Settings } from "@/types/settings";
 import { CAMBER_RANGE, CASTER_RANGE, RIDE_HEIGHT_RANGE, TOE_RANGE } from "@/utils/suspensionGeometry";
-
-export interface SettingRange {
-  min: number;
-  max: number;
-  step: number;
-}
+import type { SettingRange } from "@/types/settings";
 
 // The sizes that exist, or nearly do, for a Miata. Wide enough for the silliest
 // real builds, tight enough that nothing in range breaks the drawing.

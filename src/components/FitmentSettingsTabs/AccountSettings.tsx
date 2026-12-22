@@ -8,10 +8,7 @@ import { STRINGS, t } from "@/i18n/strings";
 import { displayNameOf } from "@/utils/displayName";
 import { Garage } from "./AccountSettingsSubTabs/Garage";
 import { UserSettings } from "./AccountSettingsSubTabs/UserSettings";
-
-interface AccountSettingsProps {
-  user: User | null;
-}
+import type { AccountSettingsProps } from "@/types/props/settings";
 
 // Garage tab: the guest note sits here because saved configs are what it's about.
 export function GarageSettings({ user }: AccountSettingsProps) {

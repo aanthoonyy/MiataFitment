@@ -2,17 +2,17 @@ import { readCarAppearance } from "@/utils/carAppearance";
 import { resolveBodyParts } from "@/constants/bodyParts";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { DEFAULT_SETTINGS } from "@/types/settings";
-import type { CarModel } from "@/constants/wheelPositions";
+import { DEFAULT_SETTINGS } from "@/constants/defaultSettings";
+import type { Settings } from "@/types/settings";
+
 import { DEFAULT_WHEEL_DESIGN } from "@/constants/wheelDesigns";
 import type { FitmentConfig, FitmentStore } from "@/types/stores";
-import type { Settings } from "@/types/settings";
 import { followRideHeight } from "@/utils/camberFollow";
 import { readFitmentConfig } from "@/utils/fitmentConfig";
+import type { CarModel } from "@/types/car";
+import type { SettingPair } from "@/types/settings";
 
 export type { CarModel };
-
-type SettingPair = readonly [keyof Settings, keyof Settings];
 
 // The front/rear pairs each match toggle keeps equal. A new paired setting has
 // to be listed here too, or the toggle will quietly leave it unmatched.

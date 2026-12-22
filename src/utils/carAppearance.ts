@@ -1,20 +1,10 @@
-import { resolveBodyParts, type BodyParts } from "@/constants/bodyParts";
-import { DEFAULT_CAR_COLOR, DEFAULT_CAR_METALLIC, type CarPaint } from "@/constants/carColors";
-import type { CarModel } from "@/constants/wheelPositions";
-import {
-  DEFAULT_WHEEL_FINISH,
-  WHEEL_PARTS,
-  WHEEL_SURFACES,
-  type WheelFinish,
-  type WheelPartFinish,
-  type WheelSurface,
-} from "@/constants/wheelFinish";
+import { resolveBodyParts } from "@/constants/bodyParts";
+import { DEFAULT_CAR_COLOR, DEFAULT_CAR_METALLIC } from "@/constants/carColors";
 
-export interface CarAppearance {
-  parts: BodyParts;
-  paint: CarPaint;
-  wheels: WheelFinish;
-}
+import { DEFAULT_WHEEL_FINISH, WHEEL_PARTS, WHEEL_SURFACES } from "@/constants/wheelFinish";
+import type { BodyParts } from "@/types/bodyParts";
+import type { CarAppearance, CarPaint, WheelFinish, WheelPartFinish, WheelSurface } from "@/types/appearance";
+import type { CarModel } from "@/types/car";
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 

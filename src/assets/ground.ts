@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { axleOf, CORNERS } from "@/constants/wheelPositions";
 import type { Rake } from "@/types/rake";
 import { feetToInches, radiansToDegrees } from "@/utils/unitConversions";
+import type { Ground } from "@/types/scene";
 
 // A white one-foot grid the tires stand on. Ride height moves the wheels, not
 // the body, so the axles can sit at different heights. Rather than tilting the
@@ -13,14 +14,6 @@ const GRID_RADIUS_FT = 24;
 const GRID_SPACING_FT = 1;
 const GRID_COLOR = "#ffffff";
 const GRID_OPACITY = 0.75;
-
-export interface Ground {
-  /** Pitches the car until its tires rest on the grid; reports the rake that took. */
-  standOn(car: THREE.Object3D, tires: THREE.Object3D[]): Rake;
-  /** Hides only the grid; the car still pitches onto where it would be. */
-  setVisible(visible: boolean): void;
-  dispose(): void;
-}
 
 export function createGround(scene: THREE.Scene): Ground {
   const grid = new THREE.LineSegments(makeGridGeometry(), makeFadingLineMaterial());

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 
 import { degreesToRadians } from "@/utils/unitConversions";
+import type { Bubbles } from "@/types/scene";
 
 // Soap bubbles drifting in a ring well behind the car. They live in the scene
 // rather than over it, so orbiting the camera swings them past with real
@@ -20,14 +21,6 @@ const DRIFT_FT = 4;
 const DRIFT_PERIOD_S = 14;
 // Fixed seed so the field looks the same on every load.
 const SEED = 1987;
-
-export interface Bubbles {
-  step(elapsedSeconds: number): void;
-  /** Point sizes are in pixels, so they need the canvas height and lens. */
-  resize(drawingBufferHeight: number, camera: THREE.PerspectiveCamera): void;
-  setVisible(visible: boolean): void;
-  dispose(): void;
-}
 
 export function createBubbles(scene: THREE.Scene): Bubbles {
   const { material, time, pixelsPerFoot } = makeBubbleMaterial();

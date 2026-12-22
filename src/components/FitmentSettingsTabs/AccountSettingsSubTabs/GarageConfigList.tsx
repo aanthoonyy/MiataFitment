@@ -12,13 +12,7 @@ import {
 import { STRINGS, t } from "@/i18n/strings";
 import type { SavedConfig } from "@/types/garage";
 import { ConfigRow } from "./GarageConfigRow";
-
-type ConfigListProps = {
-  configs: SavedConfig[];
-
-  onLoad: (id: string) => void;
-  onDelete: (id: string) => void;
-};
+import type { ConfigListProps } from "@/types/props/garage";
 
 export function ConfigList({ configs, onLoad, onDelete }: ConfigListProps) {
   const [configToDelete, setConfigToDelete] = useState<SavedConfig | null>(null);

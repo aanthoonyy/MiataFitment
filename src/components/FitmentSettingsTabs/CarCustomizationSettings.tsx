@@ -3,10 +3,11 @@ import { useId } from "react";
 import { Label } from "@/components/ui/label";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { bodyPartsFor, slotsWithChoices, type BodySlot } from "@/constants/bodyParts";
+import { bodyPartsFor, slotsWithChoices } from "@/constants/bodyParts";
 import { useFitmentStore, useUIStore } from "@/stores";
 import { STRINGS } from "@/i18n/strings";
 import { CarColorPicker } from "./CarColorPicker";
+import type { BodySlot } from "@/types/bodyParts";
 
 // One slot of bodywork. Which slot is the parent's to say; everything about
 // what is in it comes from the store.

@@ -1,5 +1,5 @@
-import { STOCK_CAMBER_DEG, STOCK_CASTER_DEG, STOCK_RIDE_HEIGHT } from "@/utils/suspensionGeometry";
-import { DEFAULT_SPRING_RATE_LB_IN } from "@/utils/bounceSimulation";
+import type { CarModel } from "@/types/car";
+import type { SPRING_PRESETS } from "@/constants/springPresets";
 
 // A type alias rather than an interface on purpose: it gets an implicit index
 // signature, which is what lets a Settings object be written straight into the
@@ -27,33 +27,30 @@ export type Settings = {
   rearWheelSpacerMm: number;
 };
 
-export const DEFAULT_SETTINGS: Settings = {
-  frontCamberDeg: STOCK_CAMBER_DEG,
-  rearCamberDeg: STOCK_CAMBER_DEG,
-  frontCasterDeg: STOCK_CASTER_DEG,
-  frontToeRad: 0,
-  rearToeRad: 0,
+export interface AlignmentKeys {
+  rideHeightFt: keyof Settings;
+  camberDeg: keyof Settings;
+  toeRad: keyof Settings;
+}
 
-  // SuspensionSettings compares ride height against STOCK_RIDE_HEIGHT with
-  // === to show the "Stock (…)" label, so these must stay exactly equal.
-  rideHeightFrontFt: STOCK_RIDE_HEIGHT,
-  rideHeightRearFt: STOCK_RIDE_HEIGHT,
+export interface SettingRange {
+  min: number;
+  max: number;
+  step: number;
+}
 
-  springRateLbIn: DEFAULT_SPRING_RATE_LB_IN,
-
-  frontTireWidthMm: 185,
-  frontTireAspectRatio: 60,
-
-  frontWheelWidthIn: 6,
-  frontWheelDiameterIn: 14,
-  frontWheelOffsetMm: 45,
-  frontWheelSpacerMm: 0,
-
-  rearTireWidthMm: 185,
-  rearTireAspectRatio: 60,
-
-  rearWheelWidthIn: 6,
-  rearWheelDiameterIn: 14,
-  rearWheelOffsetMm: 45,
-  rearWheelSpacerMm: 0,
+export type UserSettings = {
+  metric: boolean;
 };
+
+export type SettingPair = readonly [keyof Settings, keyof Settings];
+
+export interface Stance {
+  model: CarModel;
+  settings: Settings;
+}
+
+/** What typed text means for the car: a size, maybe a size, or nothing yet. */
+export type NumberEntry = { state: "finished" | "maybeUnfinished"; value: number } | { state: "unusable" };
+
+export type SpringPreset = (typeof SPRING_PRESETS)[number];

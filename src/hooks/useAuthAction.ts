@@ -2,11 +2,7 @@ import { useState } from "react";
 
 import { STRINGS, t } from "@/i18n/strings";
 import { errorMessage } from "@/utils/errorMessage";
-
-export interface AuthStatus {
-  type: "success" | "error";
-  text: string;
-}
+import type { AuthStatus } from "@/types/auth";
 
 /** Runs one sign-in request at a time and keeps what to tell the visitor about it. */
 export function useAuthAction() {

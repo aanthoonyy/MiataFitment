@@ -1,28 +1,11 @@
 import { Field } from "@/components/ui/field";
 import { NumberField } from "@/components/ui/number-field";
-import type { SettingRange } from "@/constants/settingRanges";
+
 import { useSetting } from "@/hooks/useSetting";
-import type { Axle } from "@/constants/wheelPositions";
-import type { Settings } from "@/types/settings";
 
-// One measurement that exists on both axles, and which setting holds it for
-// each. The spec is what makes a tab a list of measurements rather than eight
-// hand-wired inputs.
-export interface AxleFieldSpec {
-  id: string;
-  label: string;
-  unit: string;
-  range: SettingRange;
-  keys: Record<Axle, keyof Settings>;
-}
+import type { AxleNumberFieldProps, AxleNumberFieldsProps } from "@/types/props/settings";
 
-interface AxleNumberFieldsProps {
-  axle: Axle;
-  fields: readonly AxleFieldSpec[];
-  disabled?: boolean;
-}
-
-function AxleNumberField({ axle, field, disabled }: { axle: Axle; field: AxleFieldSpec; disabled?: boolean }) {
+function AxleNumberField({ axle, field, disabled }: AxleNumberFieldProps) {
   const inputId = `${axle}-${field.id}`;
   const [value, setValue] = useSetting(field.keys[axle]);
 
