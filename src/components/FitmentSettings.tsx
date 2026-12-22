@@ -2,6 +2,7 @@ import { useEffect } from "react";
 
 import { Settings } from "lucide-react";
 
+import { ErrorBoundary, PanelCrash } from "@/components/ErrorBoundary";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
 import { useDragScroll } from "@/hooks/useDragScroll";
@@ -85,6 +86,8 @@ const FitmentSettings = () => {
 
         <div className="flex-1 overflow-y-auto">
           <div className="p-3">
+            {/* Keyed by tab, so switching away from a broken one clears it. */}
+            <ErrorBoundary key={activeTab} fallback={(retry) => <PanelCrash onRetry={retry} />}>
             <TabsContent value="alignment" className="mt-0 space-y-4">
               <AlignmentSettings />
             </TabsContent>
@@ -108,6 +111,7 @@ const FitmentSettings = () => {
             <TabsContent value="settings" className="mt-0">
               <PreferenceSettings user={user} />
             </TabsContent>
+            </ErrorBoundary>
           </div>
         </div>
       </Tabs>

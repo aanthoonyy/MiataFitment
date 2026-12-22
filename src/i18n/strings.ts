@@ -33,6 +33,14 @@ export const STRINGS = {
     limits: "Goes from {min} to {max}",
   },
 
+  crash: {
+    pageTitle: "Something broke",
+    pageBlurb: "Your build is saved in this browser. Reloading usually fixes it.",
+    reload: "Reload",
+    panelBlurb: "This tab hit a problem. The rest of the app still works.",
+    retry: "Try again",
+  },
+
   notices: {
     undo: "Undo",
     openedSharedBuild: "Opened a shared build",

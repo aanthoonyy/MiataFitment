@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
+import { ErrorBoundary, PageCrash } from "@/components/ErrorBoundary";
 import App from "./main";
 
 const container = document.getElementById("root");
@@ -13,7 +14,9 @@ if (!container) {
 createRoot(container).render(
   <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <ErrorBoundary fallback={() => <PageCrash />}>
+        <App />
+      </ErrorBoundary>
     </BrowserRouter>
   </React.StrictMode>
 );
