@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 
+import { Settings } from "lucide-react";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
 import { useDragScroll } from "@/hooks/useDragScroll";
@@ -56,7 +58,7 @@ const FitmentSettings = () => {
           <TabsList
             ref={tabRow}
             // Vertical padding lives inside the scroller so the active tab's shadow isn't clipped.
-            className="tabs-scroll h-auto w-full cursor-grab justify-start gap-1 overflow-x-auto rounded-full bg-transparent px-0 py-1 active:cursor-grabbing"
+            className="tabs-scroll h-auto w-full cursor-grab justify-between gap-0 overflow-x-auto rounded-full bg-transparent px-0 py-1 active:cursor-grabbing"
           >
             {TABS.map((tab) => (
               <TabsTrigger
@@ -67,9 +69,14 @@ const FitmentSettings = () => {
                 // select on click instead; useDragScroll swallows clicks that were drags.
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => setActiveTab(tab.value)}
-                className="shrink-0 rounded-full px-2.5 py-1.5 text-[13px] font-semibold text-ink/70 hover:text-ink data-[state=active]:bg-white data-[state=active]:text-brand-darker data-[state=active]:shadow-[0_1px_4px_rgba(19,64,95,0.25),inset_0_-2px_0_rgba(30,155,232,0.25)]"
+                className="shrink-0 rounded-full px-[7px] py-1.5 text-[13px] font-semibold text-ink/70 hover:text-ink data-[state=active]:bg-white data-[state=active]:text-brand-darker data-[state=active]:shadow-[0_1px_4px_rgba(19,64,95,0.25),inset_0_-2px_0_rgba(30,155,232,0.25)]"
               >
-                {tab.label}
+                {/* A gear, so every tab fits and none is hidden past the edge. */}
+                {tab.value === "settings" ? (
+                  <Settings className="h-4 w-4" aria-label={tab.label} />
+                ) : (
+                  tab.label
+                )}
               </TabsTrigger>
             ))}
           </TabsList>
