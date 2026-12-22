@@ -134,10 +134,16 @@ export function shellModelPath(model: CarModel): string {
 // Aftermarket parts that are ready to show. Everything else stays defined above but
 // hidden, so turning a part on is a one-line change here. Stock is always available.
 const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
-  bumperFront: ["bn"],
-  bumperRear: ["bn"],
-  skirts: ["bn"],
-  wing: ["lip-1"],
+  bumperFront: [
+    "bn", "wings-west", "garage-vary-n", "mazdaspeed-type-2", "us-racing-sports",
+    "rs-active-1", "rs-active-2", "rs-active-3", "dcuatro", "tbo-lip",
+  ],
+  bumperRear: ["bn", "wings-west", "garage-vary-n", "us-racing-sports", "rs-active-1"],
+  skirts: [
+    "bn", "wings-west", "garage-vary-n", "mazdaspeed-type-2", "us-racing-sports", "rs-active",
+  ],
+  wing: ["lip-1", "mazdaspeed-type-2", "us-racing-sports", "rs-active-1"],
+  mirrors: ["vitaloni-california", "vitaloni-california-black", "vitaloni-california-chrome"],
 };
 
 const isReleased = (slot: BodySlot, part: BodyPart) =>
