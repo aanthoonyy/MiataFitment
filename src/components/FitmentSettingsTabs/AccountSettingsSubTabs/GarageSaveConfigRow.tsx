@@ -43,7 +43,7 @@ export function SaveConfigRow({
 }: SaveConfigRowProps) {
   const handlePrimaryClick = () => {
     if (nameTaken) {
-      setSaveOpen(true); 
+      setSaveOpen(true);
     } else {
       onSave();
     }

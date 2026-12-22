@@ -31,21 +31,14 @@ export function ConfigList({ configs, onLoad, onDelete }: ConfigListProps) {
   return (
     <div className="space-y-2">
       {configs.map((c) => (
-        <ConfigRow
-          key={c.id}
-          config={c}
-          onLoad={() => onLoad(c.id)}
-          onDelete={() => setConfigToDelete(c)}
-        />
+        <ConfigRow key={c.id} config={c} onLoad={() => onLoad(c.id)} onDelete={() => setConfigToDelete(c)} />
       ))}
 
       <Dialog open={configToDelete !== null} onOpenChange={() => setConfigToDelete(null)}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{STRINGS.garage.deleteTitle}</DialogTitle>
-            <DialogDescription>
-              {t(STRINGS.garage.deleteBlurb, { name: configToDelete?.name ?? "" })}
-            </DialogDescription>
+            <DialogDescription>{t(STRINGS.garage.deleteBlurb, { name: configToDelete?.name ?? "" })}</DialogDescription>
           </DialogHeader>
 
           <DialogFooter>

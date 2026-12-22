@@ -28,10 +28,7 @@ const MATCHED_TIRE_KEYS: readonly SettingPair[] = [
   ["frontTireAspectRatio", "rearTireAspectRatio"],
 ];
 
-function mirrorToRear(
-  settings: Settings,
-  pairs: readonly SettingPair[],
-): Settings {
+function mirrorToRear(settings: Settings, pairs: readonly SettingPair[]): Settings {
   const mirrored = { ...settings };
   for (const [front, rear] of pairs) mirrored[rear] = settings[front];
   return mirrored;
@@ -42,11 +39,7 @@ const isMatched = (settings: Settings, pairs: readonly SettingPair[]) =>
 
 // Applied on every write rather than from an effect watching the front values,
 // so the rear can never be briefly out of step with the front.
-function applyMatching(
-  settings: Settings,
-  matchWheels: boolean,
-  matchTires: boolean,
-): Settings {
+function applyMatching(settings: Settings, matchWheels: boolean, matchTires: boolean): Settings {
   let matched = settings;
   if (matchWheels) matched = mirrorToRear(matched, MATCHED_WHEEL_KEYS);
   if (matchTires) matched = mirrorToRear(matched, MATCHED_TIRE_KEYS);
@@ -64,31 +57,42 @@ export const useFitmentStore = create<FitmentStore>()(
       matchTires: false,
       partsByModel: {},
 
-      setModel: (model) => set((state) => ({
-        model,
-        partsByModel: { ...state.partsByModel, [state.model]: state.appearance.parts },
-        appearance: readCarAppearance(model, {
-          ...state.appearance,
-          parts: state.partsByModel[model] ?? state.appearance.parts,
-        }),
-        settings: followRideHeight(state, { model, settings: state.settings }),
-      })),
-      setBodyPart: (slot, value) => set((state) => ({
-        appearance: { ...state.appearance, parts: resolveBodyParts(state.model, state.appearance.parts, { slot, value }) },
-      })),
-      setCarColor: (hex) => set((state) => ({
-        appearance: readCarAppearance(state.model, { ...state.appearance, paint: { ...state.appearance.paint, hex } }),
-      })),
-      setCarMetallic: (metallic) => set((state) => ({
-        appearance: { ...state.appearance, paint: { ...state.appearance.paint, metallic } },
-      })),
+      setModel: (model) =>
+        set((state) => ({
+          model,
+          partsByModel: { ...state.partsByModel, [state.model]: state.appearance.parts },
+          appearance: readCarAppearance(model, {
+            ...state.appearance,
+            parts: state.partsByModel[model] ?? state.appearance.parts,
+          }),
+          settings: followRideHeight(state, { model, settings: state.settings }),
+        })),
+      setBodyPart: (slot, value) =>
+        set((state) => ({
+          appearance: {
+            ...state.appearance,
+            parts: resolveBodyParts(state.model, state.appearance.parts, { slot, value }),
+          },
+        })),
+      setCarColor: (hex) =>
+        set((state) => ({
+          appearance: readCarAppearance(state.model, {
+            ...state.appearance,
+            paint: { ...state.appearance.paint, hex },
+          }),
+        })),
+      setCarMetallic: (metallic) =>
+        set((state) => ({
+          appearance: { ...state.appearance, paint: { ...state.appearance.paint, metallic } },
+        })),
 
-      setWheelPartFinish: (part, patch) => set((state) => ({
-        appearance: {
-          ...state.appearance,
-          wheels: { ...state.appearance.wheels, [part]: { ...state.appearance.wheels[part], ...patch } },
-        },
-      })),
+      setWheelPartFinish: (part, patch) =>
+        set((state) => ({
+          appearance: {
+            ...state.appearance,
+            wheels: { ...state.appearance.wheels, [part]: { ...state.appearance.wheels[part], ...patch } },
+          },
+        })),
 
       setWheelDesign: (design) => set({ wheelDesign: design }),
 
@@ -117,17 +121,13 @@ export const useFitmentStore = create<FitmentStore>()(
       setMatchWheels: (match) =>
         set((state) => ({
           matchWheels: match,
-          settings: match
-            ? mirrorToRear(state.settings, MATCHED_WHEEL_KEYS)
-            : state.settings,
+          settings: match ? mirrorToRear(state.settings, MATCHED_WHEEL_KEYS) : state.settings,
         })),
 
       setMatchTires: (match) =>
         set((state) => ({
           matchTires: match,
-          settings: match
-            ? mirrorToRear(state.settings, MATCHED_TIRE_KEYS)
-            : state.settings,
+          settings: match ? mirrorToRear(state.settings, MATCHED_TIRE_KEYS) : state.settings,
         })),
     }),
     {
@@ -138,10 +138,9 @@ export const useFitmentStore = create<FitmentStore>()(
         }
         const persisted = persistedState as Record<string, unknown>;
         const config = readFitmentConfig(persisted);
-        const matchWheels = typeof persisted.matchWheels === "boolean"
-          ? persisted.matchWheels : currentState.matchWheels;
-        const matchTires = typeof persisted.matchTires === "boolean"
-          ? persisted.matchTires : currentState.matchTires;
+        const matchWheels =
+          typeof persisted.matchWheels === "boolean" ? persisted.matchWheels : currentState.matchWheels;
+        const matchTires = typeof persisted.matchTires === "boolean" ? persisted.matchTires : currentState.matchTires;
 
         return {
           ...currentState,
@@ -152,6 +151,6 @@ export const useFitmentStore = create<FitmentStore>()(
           settings: applyMatching(config.settings, matchWheels, matchTires),
         };
       },
-    }
-  )
+    },
+  ),
 );

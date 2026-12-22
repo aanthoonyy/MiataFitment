@@ -10,12 +10,7 @@ import {
   type WheelPartFinish,
   type WheelPartRole,
 } from "@/constants/wheelFinish";
-import {
-  isThreePiece,
-  WHEEL_DESIGNS,
-  wheelThumbnailPath,
-  type WheelDesign,
-} from "@/constants/wheelDesigns";
+import { isThreePiece, WHEEL_DESIGNS, wheelThumbnailPath, type WheelDesign } from "@/constants/wheelDesigns";
 import { STRINGS } from "@/i18n/strings";
 import ColorWheelPicker from "./ColorWheelPicker";
 
@@ -45,9 +40,7 @@ function Segmented<T extends string>({
           onClick={() => onSelect(option)}
           className={[
             "flex-1 rounded px-2 py-1 text-xs transition",
-            option === selected
-              ? "bg-foreground text-background"
-              : "text-muted-foreground hover:bg-muted",
+            option === selected ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted",
           ].join(" ")}
         >
           {label(option)}
@@ -109,9 +102,7 @@ const DesignPicker = () => {
               }}
               className={[
                 "relative flex flex-col items-center gap-0.5 rounded-md p-1 transition",
-                design.value === wheelDesign
-                  ? "bg-muted ring-2 ring-foreground"
-                  : "hover:bg-muted",
+                design.value === wheelDesign ? "bg-muted ring-2 ring-foreground" : "hover:bg-muted",
               ].join(" ")}
             >
               <DesignThumbnail design={design.value} className="aspect-square w-full" />
@@ -158,14 +149,9 @@ const PartRow = ({
         aria-expanded={open}
         className="flex w-full items-center gap-3 px-2.5 py-2 text-left hover:bg-muted"
       >
-        <span
-          className="h-5 w-5 shrink-0 rounded-full border"
-          style={{ backgroundColor: finish.hex }}
-        />
+        <span className="h-5 w-5 shrink-0 rounded-full border" style={{ backgroundColor: finish.hex }} />
         <span className="w-16 text-sm font-medium">{label}</span>
-        <span className="flex-1 truncate text-xs text-muted-foreground">
-          {describeFinish(finish)}
-        </span>
+        <span className="flex-1 truncate text-xs text-muted-foreground">{describeFinish(finish)}</span>
         <span className={`text-muted-foreground transition ${open ? "rotate-90" : ""}`}>›</span>
       </button>
 
@@ -181,9 +167,7 @@ const PartRow = ({
                 onClick={() => setWheelPartFinish(part, { hex: preset.hex })}
                 className={[
                   "h-7 w-full rounded-md border transition",
-                  finish.hex.toLowerCase() === preset.hex
-                    ? "ring-2 ring-offset-1 ring-foreground"
-                    : "hover:scale-105",
+                  finish.hex.toLowerCase() === preset.hex ? "ring-2 ring-offset-1 ring-foreground" : "hover:scale-105",
                 ].join(" ")}
                 style={{ backgroundColor: preset.hex }}
               />

@@ -62,6 +62,6 @@ export const useUserSettingsStore = create<UserSettingsStore>()(
       partialize: (state) => ({
         metric: state.metric,
       }),
-    }
-  )
+    },
+  ),
 );

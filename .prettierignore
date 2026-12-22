@@ -1,0 +1,5 @@
+dist
+models
+public
+package-lock.json
+*.md

@@ -35,30 +35,22 @@ const CORNER_LAYOUT: Record<WheelPosition, { axle: Axle; side: Side }> = {
   BR: { axle: "rear", side: "right" },
 };
 
-export const axleOf = (corner: WheelPosition): Axle =>
-  CORNER_LAYOUT[corner].axle;
+export const axleOf = (corner: WheelPosition): Axle => CORNER_LAYOUT[corner].axle;
 
-export const sideOf = (corner: WheelPosition): Side =>
-  CORNER_LAYOUT[corner].side;
+export const sideOf = (corner: WheelPosition): Side => CORNER_LAYOUT[corner].side;
 
-export const isFront = (corner: WheelPosition): boolean =>
-  axleOf(corner) === "front";
+export const isFront = (corner: WheelPosition): boolean => axleOf(corner) === "front";
 
-export const isRear = (corner: WheelPosition): boolean =>
-  axleOf(corner) === "rear";
+export const isRear = (corner: WheelPosition): boolean => axleOf(corner) === "rear";
 
-export const isLeft = (corner: WheelPosition): boolean =>
-  sideOf(corner) === "left";
+export const isLeft = (corner: WheelPosition): boolean => sideOf(corner) === "left";
 
 export const CAR_MODELS = ["na", "nb", "nc", "nd"] as const;
 
 export type CarModel = (typeof CAR_MODELS)[number];
 
 export function isCarModel(value: unknown): value is CarModel {
-  return (
-    typeof value === "string" &&
-    (CAR_MODELS as readonly string[]).includes(value)
-  );
+  return typeof value === "string" && (CAR_MODELS as readonly string[]).includes(value);
 }
 
 // All measurements are in feet (1 unit = 1 foot in Three.js)

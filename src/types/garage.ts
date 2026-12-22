@@ -1,11 +1,11 @@
 import type { CarAppearance } from "@/utils/carAppearance";
 
 export type SavedConfigPayload = {
-      version?: number;
-      appearance?: CarAppearance;
-      model?: string;
-      wheelDesign?: string;
-      settings?: Readonly<Record<string, number | undefined>>;
+  version?: number;
+  appearance?: CarAppearance;
+  model?: string;
+  wheelDesign?: string;
+  settings?: Readonly<Record<string, number | undefined>>;
 };
 
 export type SavedConfig = {

@@ -18,5 +18,5 @@ createRoot(container).render(
         <App />
       </ErrorBoundary>
     </BrowserRouter>
-  </React.StrictMode>
+  </React.StrictMode>,
 );

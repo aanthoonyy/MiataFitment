@@ -1,25 +1,19 @@
-import * as React from "react"
+import * as React from "react";
 
-import { Separator } from "@/components/ui/separator"
-import { cn } from "@/lib/utils"
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 interface SettingsCardProps {
-  title: string
+  title: string;
   /** Rendered opposite the title, for a toggle that governs the whole card. */
-  action?: React.ReactNode
+  action?: React.ReactNode;
   /** Greys the card out when its values are being driven from somewhere else. */
-  dimmed?: boolean
-  className?: string
-  children: React.ReactNode
+  dimmed?: boolean;
+  className?: string;
+  children: React.ReactNode;
 }
 
-const SettingsCard = ({
-  title,
-  action,
-  dimmed,
-  className,
-  children,
-}: SettingsCardProps) => (
+const SettingsCard = ({ title, action, dimmed, className, children }: SettingsCardProps) => (
   <div
     className={cn(
       "rounded-2xl border border-white/90 bg-white/70 p-4 shadow-[0_2px_8px_-2px_rgba(19,64,95,0.15)]",
@@ -39,6 +33,6 @@ const SettingsCard = ({
 
     {children}
   </div>
-)
+);
 
-export { SettingsCard }
+export { SettingsCard };

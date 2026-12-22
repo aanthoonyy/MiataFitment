@@ -15,10 +15,7 @@ const Slider = React.forwardRef<
     <SliderPrimitive.Root
       ref={ref}
       {...swipeSafeSlide}
-      className={cn(
-        "relative flex w-full touch-pan-y select-none items-center",
-        className,
-      )}
+      className={cn("relative flex w-full touch-pan-y select-none items-center", className)}
       {...props}
     >
       {/* Track */}

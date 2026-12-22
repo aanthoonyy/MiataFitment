@@ -43,7 +43,9 @@ export function PanelCrash({ onRetry }: { onRetry: () => void }) {
   return (
     <div role="alert" className="rounded-2xl border border-white bg-white/80 p-4 text-sm">
       <p className="mb-3 text-ink">{STRINGS.crash.panelBlurb}</p>
-      <Button size="sm" onClick={onRetry}>{STRINGS.crash.retry}</Button>
+      <Button size="sm" onClick={onRetry}>
+        {STRINGS.crash.retry}
+      </Button>
     </div>
   );
 }

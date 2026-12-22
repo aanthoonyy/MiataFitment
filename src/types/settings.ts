@@ -25,7 +25,7 @@ export type Settings = {
   rearWheelDiameterIn: number;
   rearWheelOffsetMm: number;
   rearWheelSpacerMm: number;
-}
+};
 
 export const DEFAULT_SETTINGS: Settings = {
   frontCamberDeg: STOCK_CAMBER_DEG,

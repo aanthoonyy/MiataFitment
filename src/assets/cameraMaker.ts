@@ -1,6 +1,5 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 // A longer lens than the old 75° flattens the wide-angle bulge on the nose.
 const FIELD_OF_VIEW_DEG = 38;
@@ -27,51 +26,51 @@ const CLOSE_UP_TUNED_ASPECT = 0.8;
 const INITIAL_TARGET = new THREE.Vector3(0, -3, 0);
 
 export function makeCamera(renderer: THREE.WebGLRenderer) {
-    const aspect = window.innerWidth / window.innerHeight;
-    const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW_DEG, aspect, 0.1, 1000);
-    const startDistance = framingDistance(aspect);
-    camera.position.copy(INITIAL_TARGET).add(orbitOffset(START_AZIMUTH_DEG, START_ELEVATION_DEG, startDistance));
+  const aspect = window.innerWidth / window.innerHeight;
+  const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW_DEG, aspect, 0.1, 1000);
+  const startDistance = framingDistance(aspect);
+  camera.position.copy(INITIAL_TARGET).add(orbitOffset(START_AZIMUTH_DEG, START_ELEVATION_DEG, startDistance));
 
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.copy(INITIAL_TARGET);
-    keepOrbitOnTheCar(controls, startDistance);
-    controls.update();
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.copy(INITIAL_TARGET);
+  keepOrbitOnTheCar(controls, startDistance);
+  controls.update();
 
-    return {camera, controls, startDistance};
+  return { camera, controls, startDistance };
 }
 
 /** Rotate, zoom and pan with momentum. Panning is kept on the car by leashPivot. */
 function keepOrbitOnTheCar(controls: OrbitControls, startDistance: number) {
-    controls.enableDamping = true;
-    controls.dampingFactor = ORBIT_DAMPING;
-    controls.minPolarAngle = THREE.MathUtils.degToRad(90 - HIGHEST_VIEW_DEG);
-    controls.maxPolarAngle = THREE.MathUtils.degToRad(90 - LOWEST_VIEW_DEG);
-    controls.minDistance = MIN_DISTANCE_FT;
-    controls.maxDistance = startDistance * MAX_DISTANCE_FACTOR;
+  controls.enableDamping = true;
+  controls.dampingFactor = ORBIT_DAMPING;
+  controls.minPolarAngle = THREE.MathUtils.degToRad(90 - HIGHEST_VIEW_DEG);
+  controls.maxPolarAngle = THREE.MathUtils.degToRad(90 - LOWEST_VIEW_DEG);
+  controls.minDistance = MIN_DISTANCE_FT;
+  controls.maxDistance = startDistance * MAX_DISTANCE_FACTOR;
 }
 
 /** How much further back close-ups sit on a screen narrower than they were tuned for. */
 export function narrowScreenScale(aspect: number) {
-    return Math.max(1, CLOSE_UP_TUNED_ASPECT / aspect);
+  return Math.max(1, CLOSE_UP_TUNED_ASPECT / aspect);
 }
 
 /** How far back the camera sits so the frame fits whichever screen edge is tighter. */
 function framingDistance(aspect: number) {
-    const halfVertical = THREE.MathUtils.degToRad(FIELD_OF_VIEW_DEG) / 2;
-    const fitHeight = FRAME_HEIGHT_FT / 2 / Math.tan(halfVertical);
-    const fitWidth = FRAME_WIDTH_FT / 2 / (Math.tan(halfVertical) * aspect);
-    return Math.max(fitHeight, fitWidth);
+  const halfVertical = THREE.MathUtils.degToRad(FIELD_OF_VIEW_DEG) / 2;
+  const fitHeight = FRAME_HEIGHT_FT / 2 / Math.tan(halfVertical);
+  const fitWidth = FRAME_WIDTH_FT / 2 / (Math.tan(halfVertical) * aspect);
+  return Math.max(fitHeight, fitWidth);
 }
 
 /** Camera position relative to what it looks at: out the side, swung toward the nose (−x), raised. */
 export function orbitOffset(azimuthDeg: number, elevationDeg: number, distance: number) {
-    const azimuth = THREE.MathUtils.degToRad(azimuthDeg);
-    const elevation = THREE.MathUtils.degToRad(elevationDeg);
-    return new THREE.Vector3(
-        -Math.sin(azimuth) * Math.cos(elevation),
-        Math.sin(elevation),
-        Math.cos(azimuth) * Math.cos(elevation),
-    ).multiplyScalar(distance);
+  const azimuth = THREE.MathUtils.degToRad(azimuthDeg);
+  const elevation = THREE.MathUtils.degToRad(elevationDeg);
+  return new THREE.Vector3(
+    -Math.sin(azimuth) * Math.cos(elevation),
+    Math.sin(elevation),
+    Math.cos(azimuth) * Math.cos(elevation),
+  ).multiplyScalar(distance);
 }
 
 /**
@@ -80,11 +79,11 @@ export function orbitOffset(azimuthDeg: number, elevationDeg: number, distance: 
  * spins the car around its own centre.
  */
 export function aimAtCentre(camera: THREE.PerspectiveCamera, controls: OrbitControls, subject: THREE.Object3D) {
-    const box = new THREE.Box3().setFromObject(subject);
-    if (box.isEmpty()) return;
+  const box = new THREE.Box3().setFromObject(subject);
+  if (box.isEmpty()) return;
 
-    const shift = box.getCenter(new THREE.Vector3()).sub(controls.target);
-    camera.position.add(shift);
-    controls.target.add(shift);
-    controls.update();
+  const shift = box.getCenter(new THREE.Vector3()).sub(controls.target);
+  camera.position.add(shift);
+  controls.target.add(shift);
+  controls.update();
 }

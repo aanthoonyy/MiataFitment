@@ -11,7 +11,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-
 type MsgType = "success" | "error";
 
 function isRecoveryUrl(): boolean {
@@ -28,9 +27,7 @@ function isRecoveryUrl(): boolean {
   const hasHashAccessToken = hash.includes("access_token=");
   const hashHasRecoveryType = hash.includes("type=recovery");
 
-  return (
-    hasCode || hasRecoveryType || hasHashAccessToken || hashHasRecoveryType
-  );
+  return hasCode || hasRecoveryType || hasHashAccessToken || hashHasRecoveryType;
 }
 
 // Supabase enforces a six character minimum; checked here too so the user
@@ -71,9 +68,7 @@ export default function ResetPasswordPage() {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
         if (error) {
           setMessageType("error");
-          setMessage(
-            STRINGS.resetPassword.expiredLink,
-          );
+          setMessage(STRINGS.resetPassword.expiredLink);
           return;
         }
 
@@ -104,8 +99,7 @@ export default function ResetPasswordPage() {
       }
 
       // Prefer provider session, but also double-check directly
-      const session =
-        authSession ?? (await supabase.auth.getSession()).data.session;
+      const session = authSession ?? (await supabase.auth.getSession()).data.session;
 
       if (session) {
         setIsValidSession(true);
@@ -161,84 +155,70 @@ export default function ResetPasswordPage() {
     }, REDIRECT_DELAY_MS);
   };
 
-
   return (
     <AuthLayout heading={STRINGS.resetPassword.title} subheading={STRINGS.resetPassword.blurb}>
+      {checkingSession ? (
+        <div className="text-center py-8 text-muted-foreground">{STRINGS.resetPassword.verifying}</div>
+      ) : !isValidSession ? (
+        <div className="space-y-4">
+          <Alert variant="destructive">
+            <AlertTitle>{STRINGS.resetPassword.invalidLinkTitle}</AlertTitle>
+            <AlertDescription>{message || STRINGS.resetPassword.invalidLink}</AlertDescription>
+          </Alert>
 
-          {checkingSession ? (
-            <div className="text-center py-8 text-muted-foreground">
-              {STRINGS.resetPassword.verifying}
-            </div>
-          ) : !isValidSession ? (
-            <div className="space-y-4">
-              <Alert variant="destructive">
-                <AlertTitle>{STRINGS.resetPassword.invalidLinkTitle}</AlertTitle>
-                <AlertDescription>
-                  {message ||
-                    STRINGS.resetPassword.invalidLink}
-                </AlertDescription>
-              </Alert>
+          <Button className={`w-full ${AUTH_PRIMARY_BUTTON}`} onClick={() => navigate("/login")}>
+            Back to Login
+          </Button>
+        </div>
+      ) : (
+        <form onSubmit={handleUpdatePassword} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="password" className={AUTH_LABEL}>
+              New Password
+            </Label>
+            <Input
+              id="password"
+              className={AUTH_INPUT}
+              type="password"
+              autoComplete="new-password"
+              autoFocus
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={loading}
+              placeholder={STRINGS.resetPassword.newPasswordPlaceholder}
+            />
+          </div>
 
-              <Button
-                className={`w-full ${AUTH_PRIMARY_BUTTON}`}
-                onClick={() => navigate("/login")}
-              >
-                Back to Login
-              </Button>
-            </div>
-          ) : (
-            <form onSubmit={handleUpdatePassword} className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="password" className={AUTH_LABEL}>
-                  New Password
-                </Label>
-                <Input
-                  id="password"
-                  className={AUTH_INPUT}
-                  type="password"
-                  autoComplete="new-password"
-                  autoFocus
-                  required
-                  minLength={6}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  disabled={loading}
-                  placeholder={STRINGS.resetPassword.newPasswordPlaceholder}
-                />
-              </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="confirmPassword" className={AUTH_LABEL}>
+              Confirm New Password
+            </Label>
+            <Input
+              id="confirmPassword"
+              className={AUTH_INPUT}
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={6}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              disabled={loading}
+              placeholder={STRINGS.resetPassword.confirmPlaceholder}
+            />
+            {confirmPassword.length > 0 && password !== confirmPassword && (
+              <p className="text-xs text-red-500">{STRINGS.resetPassword.mismatchInline}</p>
+            )}
+          </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="confirmPassword" className={AUTH_LABEL}>
-                  Confirm New Password
-                </Label>
-                <Input
-                  id="confirmPassword"
-                  className={AUTH_INPUT}
-                  type="password"
-                  autoComplete="new-password"
-                  required
-                  minLength={6}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  disabled={loading}
-                  placeholder={STRINGS.resetPassword.confirmPlaceholder}
-                />
-                {confirmPassword.length > 0 && password !== confirmPassword && (
-                  <p className="text-xs text-red-500">{STRINGS.resetPassword.mismatchInline}</p>
-                )}
-              </div>
+          <Button type="submit" className={`w-full ${AUTH_PRIMARY_BUTTON}`} disabled={loading || !canSubmit}>
+            {loading ? STRINGS.resetPassword.updating : STRINGS.resetPassword.update}
+          </Button>
 
-              <Button
-                type="submit"
-                className={`w-full ${AUTH_PRIMARY_BUTTON}`}
-                disabled={loading || !canSubmit}
-              >
-                {loading ? STRINGS.resetPassword.updating : STRINGS.resetPassword.update}
-              </Button>
-
-              <AuthMessage message={message} type={messageType} />
-            </form>
-          )}
+          <AuthMessage message={message} type={messageType} />
+        </form>
+      )}
     </AuthLayout>
   );
 }

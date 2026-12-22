@@ -151,8 +151,7 @@ export const STRINGS = {
       coilover: "Coilover",
       stancy: "Stancy",
     },
-    springRateBlurb:
-      "Higher rates feel stiffer and settle faster; lower rates bounce more.",
+    springRateBlurb: "Higher rates feel stiffer and settle faster; lower rates bounce more.",
     springRateWip: "NOTE",
     springRateWipRest: " this is very WIP and very simplified",
 
@@ -183,36 +182,36 @@ export const STRINGS = {
       VitaloniCalifornia: "Vitaloni Californian Inspired",
       VitaloniCaliforniaBlack: "Vitaloni Californian Black Inspired",
       VitaloniCaliforniaChrome: "Vitaloni Californian Chrome Inspired",
-      "stock": "Stock",
-      "FrontBarAK": "AK Style",
-      "FrontBarBN": "BN Style",
-      "FrontBarHY": "HY Style",
-      "FrontBarLip1": "Lip 1",
-      "FrontBarLip2": "Lip 2",
-      "FrontBarLip3": "Lip 3",
-      "FrontBarPitcrew": "Pitcrew",
-      "RearBarBN": "BN Style",
-      "RearBarCut": "Cut Bumper",
-      "RearBarPitcrew": "Pitcrew",
-      "RearBarPitcrew2": "Pitcrew 2",
-      "GuardAK": "AK Style",
-      "GuardLipped": "Lipped",
-      "FrontFlare": "Overfenders",
-      "FrontFlareAK": "AK Style",
-      "RearFlare": "Overfenders",
-      "RearFlareAK": "AK Style",
-      "RearFlareBL": "BL Style",
-      "SideskirtsAK": "AK Style",
-      "SideskirtsBN": "BN Style",
-      "SideskirtsFW": "FW Style",
-      "RoofOEM": "OEM Hardtop",
-      "RoofPC": "PC Hardtop",
-      "RoofFastback": "Fastback",
-      "SpoilerDuck": "Ducktail",
-      "SpoilerLip1": "Lip Spoiler",
-      "HeadlightsPitcrew": "Pitcrew",
-      "Rack": "Luggage Rack"
-},
+      stock: "Stock",
+      FrontBarAK: "AK Style",
+      FrontBarBN: "BN Style",
+      FrontBarHY: "HY Style",
+      FrontBarLip1: "Lip 1",
+      FrontBarLip2: "Lip 2",
+      FrontBarLip3: "Lip 3",
+      FrontBarPitcrew: "Pitcrew",
+      RearBarBN: "BN Style",
+      RearBarCut: "Cut Bumper",
+      RearBarPitcrew: "Pitcrew",
+      RearBarPitcrew2: "Pitcrew 2",
+      GuardAK: "AK Style",
+      GuardLipped: "Lipped",
+      FrontFlare: "Overfenders",
+      FrontFlareAK: "AK Style",
+      RearFlare: "Overfenders",
+      RearFlareAK: "AK Style",
+      RearFlareBL: "BL Style",
+      SideskirtsAK: "AK Style",
+      SideskirtsBN: "BN Style",
+      SideskirtsFW: "FW Style",
+      RoofOEM: "OEM Hardtop",
+      RoofPC: "PC Hardtop",
+      RoofFastback: "Fastback",
+      SpoilerDuck: "Ducktail",
+      SpoilerLip1: "Lip Spoiler",
+      HeadlightsPitcrew: "Pitcrew",
+      Rack: "Luggage Rack",
+    },
     bodySlots: {
       bumperFront: "Front Bumper",
       bumperRear: "Rear Bumper",
@@ -231,7 +230,6 @@ export const STRINGS = {
     retryBody: "Retry bodywork",
     customizationBlurb:
       "Paint, wheel design and body parts only change how the car is drawn, so sizing and fitment are unaffected. Body kit accuracy is not guaranteed.",
-
   },
 
   account: {
@@ -276,8 +274,7 @@ export const STRINGS = {
     deleteTitle: "Delete this config?",
     deleteBlurb: "{name} will be gone for good.",
     overwriteTitle: "Overwrite existing config?",
-    overwriteBlurb:
-      "This will replace the saved config named {name} with your current settings.",
+    overwriteBlurb: "This will replace the saved config named {name} with your current settings.",
   },
 
   auth: {
@@ -288,8 +285,7 @@ export const STRINGS = {
     },
     subheadings: {
       login: "Sign in to access your saved setups and the visualizer.",
-      signup:
-        "Create an account to save wheel/tire setups and come back anytime.",
+      signup: "Create an account to save wheel/tire setups and come back anytime.",
       reset: "We’ll send you a reset link to get back in.",
     },
     submit: {
@@ -355,10 +351,7 @@ export const STRINGS = {
  * Placeholders with no matching value are left alone rather than blanked, so a
  * missing one shows up in the UI instead of silently disappearing.
  */
-export function t(
-  template: string,
-  values: Readonly<Record<string, string | number>>,
-): string {
+export function t(template: string, values: Readonly<Record<string, string | number>>): string {
   return template.replace(/\{(\w+)\}/g, (placeholder, key: string) =>
     key in values ? String(values[key]) : placeholder,
   );

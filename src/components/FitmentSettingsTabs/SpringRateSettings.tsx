@@ -31,9 +31,7 @@ function closestPresetIndex(springRateLbIn: number) {
 const SpringRateSettings = () => {
   const [springRateLbIn, setSpringRateLbIn] = useSetting("springRateLbIn");
 
-  const safeSpringRateLbIn = Number.isFinite(springRateLbIn)
-    ? springRateLbIn
-    : FALLBACK_SPRING_RATE_LB_IN;
+  const safeSpringRateLbIn = Number.isFinite(springRateLbIn) ? springRateLbIn : FALLBACK_SPRING_RATE_LB_IN;
   const presetIndex = closestPresetIndex(safeSpringRateLbIn);
 
   return (
@@ -41,13 +39,9 @@ const SpringRateSettings = () => {
       <div className="space-y-4">
         <div className="space-y-1.5">
           <div className="flex items-baseline justify-between gap-2">
-            <Label className="text-xs text-muted-foreground">
-              {STRINGS.car.springRate}
-            </Label>
+            <Label className="text-xs text-muted-foreground">{STRINGS.car.springRate}</Label>
 
-            <span className="text-[11px] text-muted-foreground">
-              {SPRING_PRESETS[presetIndex].label}
-            </span>
+            <span className="text-[11px] text-muted-foreground">{SPRING_PRESETS[presetIndex].label}</span>
           </div>
 
           {/* Discrete 4-step slider: value is 0..3 */}
@@ -58,25 +52,19 @@ const SpringRateSettings = () => {
             min={0}
             max={SPRING_PRESETS.length - 1}
             step={1}
-            onValueChange={([index]) =>
-              setSpringRateLbIn(SPRING_PRESETS[index].value)
-            }
+            onValueChange={([index]) => setSpringRateLbIn(SPRING_PRESETS[index].value)}
           />
 
           <div className="grid grid-cols-4 text-[10px] text-muted-foreground mt-2">
             {SPRING_PRESETS.map((preset, index) => (
               <div
                 key={preset.label}
-                className={[
-                  "text-center",
-                  index === presetIndex ? "text-foreground font-medium" : "",
-                ].join(" ")}
+                className={["text-center", index === presetIndex ? "text-foreground font-medium" : ""].join(" ")}
               >
                 {preset.label}
               </div>
             ))}
           </div>
-
 
           <p className="text-xs text-muted-foreground">
             {STRINGS.car.springRateBlurb}

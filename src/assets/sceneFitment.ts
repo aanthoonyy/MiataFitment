@@ -74,30 +74,33 @@ export function createSceneFitment(
     if (!currentCorners) return;
 
     if (dropIn === null) placeCorners(currentCorners, current.settings, current.model);
-    else CORNERS.forEach((corner, index) => {
-      const { xRad, zRad } = bounceCornerRotation(corner, current.settings, current.model, dropIn);
-      for (const object of [currentCorners.wheels[index], currentCorners.tires[index]]) {
-        if (!object) continue;
-        object.rotation.x = xRad;
-        object.rotation.z = zRad;
-      }
-    });
+    else
+      CORNERS.forEach((corner, index) => {
+        const { xRad, zRad } = bounceCornerRotation(corner, current.settings, current.model, dropIn);
+        for (const object of [currentCorners.wheels[index], currentCorners.tires[index]]) {
+          if (!object) continue;
+          object.rotation.x = xRad;
+          object.rotation.z = zRad;
+        }
+      });
     onRake?.(ground.standOn(car, currentCorners.tires));
   };
 
   const installWheels = (current: Corners) => {
     const generation = cornerGeneration;
     for (const { wheel, fitted, hideFallback } of current.pendingWheels) {
-      void fitted.then((model) => {
-        if (disposed || generation !== cornerGeneration) {
-          disposeObject(model);
-          return;
-        }
-        wheel.add(model);
-        hideFallback();
-      }).catch((cause) => {
-        if (!disposed && generation === cornerGeneration) onAssetError?.({ kind: "wheel", cause });
-      });
+      void fitted
+        .then((model) => {
+          if (disposed || generation !== cornerGeneration) {
+            disposeObject(model);
+            return;
+          }
+          wheel.add(model);
+          hideFallback();
+        })
+        .catch((cause) => {
+          if (!disposed && generation === cornerGeneration) onAssetError?.({ kind: "wheel", cause });
+        });
     }
   };
 
@@ -105,8 +108,11 @@ export function createSceneFitment(
     replaceFitment(next) {
       assertOpen();
       const carChanged = !snapshot || next.model !== snapshot.model;
-      const cornersChanged = carChanged || !snapshot ||
-        !sameCornerShapes(next.settings, snapshot.settings) || next.wheelDesign !== snapshot.wheelDesign;
+      const cornersChanged =
+        carChanged ||
+        !snapshot ||
+        !sameCornerShapes(next.settings, snapshot.settings) ||
+        next.wheelDesign !== snapshot.wheelDesign;
       const cornersMoved = !snapshot || next.settings !== snapshot.settings;
       snapshot = next;
 

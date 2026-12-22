@@ -46,10 +46,7 @@ export default [
       // TypeScript already checks props; prop-types is redundant noise here.
       "react/prop-types": "off",
 
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
+      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
   },
   {

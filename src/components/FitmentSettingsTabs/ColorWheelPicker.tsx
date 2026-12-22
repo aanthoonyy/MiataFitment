@@ -32,12 +32,7 @@ interface ColorWheelPickerProps {
   presets: readonly ColorPreset[];
 }
 
-const ColorWheelPicker = ({
-  label,
-  hex,
-  onChange,
-  presets,
-}: ColorWheelPickerProps) => {
+const ColorWheelPicker = ({ label, hex, onChange, presets }: ColorWheelPickerProps) => {
   const { hueDeg, saturation, value } = hexToHsv(hex);
 
   // Anywhere on the wheel is a hue and a saturation; brightness is the
@@ -85,12 +80,8 @@ const ColorWheelPicker = ({
   return (
     <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-2">
-        <Label className="text-xs text-muted-foreground">
-          {label}
-        </Label>
-        <span className="text-[11px] font-mono text-muted-foreground">
-          {hex.toUpperCase()}
-        </span>
+        <Label className="text-xs text-muted-foreground">{label}</Label>
+        <span className="text-[11px] font-mono text-muted-foreground">{hex.toUpperCase()}</span>
       </div>
 
       <div className="flex items-center gap-4">
@@ -111,10 +102,7 @@ const ColorWheelPicker = ({
         </div>
 
         <div className="flex-1 space-y-3">
-          <div
-            className="h-12 w-full rounded-md border"
-            style={{ backgroundColor: hex }}
-          />
+          <div className="h-12 w-full rounded-md border" style={{ backgroundColor: hex }} />
 
           <div className="grid grid-cols-4 gap-2">
             {presets.map((preset) => (
@@ -126,9 +114,7 @@ const ColorWheelPicker = ({
                 onClick={() => onChange(preset.hex)}
                 className={[
                   "h-7 w-full rounded-md border transition",
-                  hex.toLowerCase() === preset.hex
-                    ? "ring-2 ring-offset-1 ring-foreground"
-                    : "hover:scale-105",
+                  hex.toLowerCase() === preset.hex ? "ring-2 ring-offset-1 ring-foreground" : "hover:scale-105",
                 ].join(" ")}
                 style={{ backgroundColor: preset.hex }}
               />
@@ -138,17 +124,13 @@ const ColorWheelPicker = ({
       </div>
 
       <div className="space-y-1.5">
-        <Label className="text-xs text-muted-foreground">
-          {STRINGS.car.colorBrightness}
-        </Label>
+        <Label className="text-xs text-muted-foreground">{STRINGS.car.colorBrightness}</Label>
         <Slider
           value={[Math.round(value * 100)]}
           min={MIN_VALUE_PERCENT}
           max={100}
           step={1}
-          onValueChange={([percent]) =>
-            onChange(hsvToHex({ hueDeg, saturation, value: percent / 100 }))
-          }
+          onValueChange={([percent]) => onChange(hsvToHex({ hueDeg, saturation, value: percent / 100 }))}
         />
       </div>
     </div>

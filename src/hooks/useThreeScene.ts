@@ -84,10 +84,14 @@ export const useThreeScene = () => {
     const unsubscribeBubbles = useUIStore.subscribe((state, previous) => {
       if (state.showBubbles !== previous.showBubbles) bubbles.setVisible(state.showBubbles);
     });
-    fitmentRef.current = createSceneFitment(scene, ({ kind, cause }) => {
-      console.error(`Failed to load ${kind} model`, cause);
-    }, (status) => useUIStore.getState().setBodyLoadStatus(status),
-    (rake) => useUIStore.getState().setRake(rake));
+    fitmentRef.current = createSceneFitment(
+      scene,
+      ({ kind, cause }) => {
+        console.error(`Failed to load ${kind} model`, cause);
+      },
+      (status) => useUIStore.getState().setBodyLoadStatus(status),
+      (rake) => useUIStore.getState().setRake(rake),
+    );
     fitmentRef.current.showGround(useUIStore.getState().showGround);
     const unsubscribeGround = useUIStore.subscribe((state, previous) => {
       if (state.showGround !== previous.showGround) fitmentRef.current?.showGround(state.showGround);
@@ -98,7 +102,8 @@ export const useThreeScene = () => {
     // Bounds the pan leash keeps the pivot inside; refreshed whenever bodywork lands.
     const carBounds = new THREE.Box3();
     const unsubscribeBounds = useUIStore.subscribe((state, previous) => {
-      if (state.bodyLoadStatus.phase === "ready" && previous.bodyLoadStatus.phase !== "ready") carBounds.setFromObject(scene);
+      if (state.bodyLoadStatus.phase === "ready" && previous.bodyLoadStatus.phase !== "ready")
+        carBounds.setFromObject(scene);
     });
 
     // Centre on the car once it first appears; later loads leave the user's view alone.
@@ -111,7 +116,7 @@ export const useThreeScene = () => {
     const flight = createCameraFlight(camera, controls);
     // Real centres for parts the scene can locate exactly; the rest use the shot's estimate.
     const partAnchor = (part: FocusTarget) =>
-      part === "wheels" ? fitmentRef.current?.frontWheelCentre() ?? null : null;
+      part === "wheels" ? (fitmentRef.current?.frontWheelCentre() ?? null) : null;
     let returnTimer = 0;
     const unsubscribeFocus = useUIStore.subscribe((state, previous) => {
       const part = state.focusedPart ?? previous.focusedPart;

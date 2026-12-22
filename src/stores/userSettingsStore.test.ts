@@ -15,7 +15,11 @@ beforeEach(() => {
 
 it("keeps a choice made while the saved one was still loading", async () => {
   let finishLoading!: (settings: UserSettings) => void;
-  vi.mocked(getUserSettings).mockReturnValue(new Promise((done) => { finishLoading = done; }));
+  vi.mocked(getUserSettings).mockReturnValue(
+    new Promise((done) => {
+      finishLoading = done;
+    }),
+  );
   vi.mocked(saveUserSettings).mockResolvedValue(row(true));
 
   const load = useUserSettingsStore.getState().fetchSettings("user");

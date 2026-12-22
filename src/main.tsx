@@ -12,14 +12,14 @@ const App = () => {
   return (
     <AuthProvider>
       <Suspense fallback={<div className="aero-sky fixed inset-0" />}>
-      <Routes>
-        <Route path="/" element={<VisualizerPage />} />
-        {/* Old share links point here; keep their query string. */}
-        <Route path="visualizer" element={<VisualizerPage />} />
-        <Route path="login" element={<LoginPage />} />
-        <Route path="reset-password" element={<ResetPasswordPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<VisualizerPage />} />
+          {/* Old share links point here; keep their query string. */}
+          <Route path="visualizer" element={<VisualizerPage />} />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="reset-password" element={<ResetPasswordPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </Suspense>
     </AuthProvider>
   );

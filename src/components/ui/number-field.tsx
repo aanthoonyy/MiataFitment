@@ -1,26 +1,26 @@
-import * as React from "react"
-import { Minus, Plus } from "lucide-react"
+import * as React from "react";
+import { Minus, Plus } from "lucide-react";
 
-import { Input } from "@/components/ui/input"
-import { clampToRange, type SettingRange } from "@/constants/settingRanges"
-import { STRINGS, t } from "@/i18n/strings"
-import { cn } from "@/lib/utils"
-import { acceptTypedNumber, readNumberEntry, settleNumberEntry } from "@/utils/numberEntry"
+import { Input } from "@/components/ui/input";
+import { clampToRange, type SettingRange } from "@/constants/settingRanges";
+import { STRINGS, t } from "@/i18n/strings";
+import { cn } from "@/lib/utils";
+import { acceptTypedNumber, readNumberEntry, settleNumberEntry } from "@/utils/numberEntry";
 
 // Long enough to type the second digit of "45", short enough to still feel live.
-const UNFINISHED_ENTRY_DELAY_MS = 400
+const UNFINISHED_ENTRY_DELAY_MS = 400;
 
 const STEP_BUTTON =
-  "flex h-9 w-8 shrink-0 items-center justify-center rounded-md border border-input text-ink/70 transition-colors hover:bg-white hover:text-ink disabled:pointer-events-none disabled:opacity-40 pointer-coarse:w-11 [&_svg]:h-3.5 [&_svg]:w-3.5"
+  "flex h-9 w-8 shrink-0 items-center justify-center rounded-md border border-input text-ink/70 transition-colors hover:bg-white hover:text-ink disabled:pointer-events-none disabled:opacity-40 pointer-coarse:w-11 [&_svg]:h-3.5 [&_svg]:w-3.5";
 
 interface NumberFieldProps {
-  id: string
-  label: string
-  value: number
-  range: SettingRange
-  onChange: (value: number) => void
-  disabled?: boolean
-  className?: string
+  id: string;
+  label: string;
+  value: number;
+  range: SettingRange;
+  onChange: (value: number) => void;
+  disabled?: boolean;
+  className?: string;
 }
 
 /**
@@ -31,99 +31,91 @@ interface NumberFieldProps {
  * and "1", neither of which is a wheel width, so nothing is committed until
  * "10". Where a half-typed number is itself a real size, it waits a moment.
  */
-const NumberField = ({
-  id,
-  label,
-  value,
-  range,
-  onChange,
-  disabled,
-  className,
-}: NumberFieldProps) => {
+const NumberField = ({ id, label, value, range, onChange, disabled, className }: NumberFieldProps) => {
   // null while nobody is typing, when the box simply shows the value.
-  const [draft, setDraft] = React.useState<string | null>(null)
-  const [wasClamped, setWasClamped] = React.useState(false)
-  const valueAtFocus = React.useRef(value)
-  const pendingCommit = React.useRef<{ timer: number; run: () => void } | null>(null)
+  const [draft, setDraft] = React.useState<string | null>(null);
+  const [wasClamped, setWasClamped] = React.useState(false);
+  const valueAtFocus = React.useRef(value);
+  const pendingCommit = React.useRef<{ timer: number; run: () => void } | null>(null);
 
   const cancelPending = () => {
-    window.clearTimeout(pendingCommit.current?.timer)
-    pendingCommit.current = null
-  }
+    window.clearTimeout(pendingCommit.current?.timer);
+    pendingCommit.current = null;
+  };
 
   const commit = (next: number) => {
-    cancelPending()
-    if (next !== value) onChange(next)
-  }
+    cancelPending();
+    if (next !== value) onChange(next);
+  };
 
   const commitAfterPause = (next: number) => {
-    cancelPending()
+    cancelPending();
     const run = () => {
-      pendingCommit.current = null
-      onChange(next)
-    }
-    pendingCommit.current = { timer: window.setTimeout(run, UNFINISHED_ENTRY_DELAY_MS), run }
-  }
+      pendingCommit.current = null;
+      onChange(next);
+    };
+    pendingCommit.current = { timer: window.setTimeout(run, UNFINISHED_ENTRY_DELAY_MS), run };
+  };
 
   // Switching tabs unmounts the field without a blur; keep what was typed.
   React.useEffect(
     () => () => {
-      window.clearTimeout(pendingCommit.current?.timer)
-      pendingCommit.current?.run()
+      window.clearTimeout(pendingCommit.current?.timer);
+      pendingCommit.current?.run();
     },
     [],
-  )
+  );
 
   const handleTyping = (raw: string) => {
-    const text = acceptTypedNumber(raw, range)
-    if (text === null) return
-    setDraft(text)
-    setWasClamped(false)
+    const text = acceptTypedNumber(raw, range);
+    if (text === null) return;
+    setDraft(text);
+    setWasClamped(false);
 
-    const entry = readNumberEntry(text, range)
-    if (entry.state === "finished") commit(entry.value)
-    else if (entry.state === "maybeUnfinished") commitAfterPause(entry.value)
-    else cancelPending()
-  }
+    const entry = readNumberEntry(text, range);
+    if (entry.state === "finished") commit(entry.value);
+    else if (entry.state === "maybeUnfinished") commitAfterPause(entry.value);
+    else cancelPending();
+  };
 
   const settle = () => {
-    if (draft === null) return
-    const settled = settleNumberEntry(draft, range)
-    setDraft(null)
-    setWasClamped(settled !== null && settled !== Number.parseFloat(draft))
-    if (settled === null) cancelPending()
-    else commit(settled)
-  }
+    if (draft === null) return;
+    const settled = settleNumberEntry(draft, range);
+    setDraft(null);
+    setWasClamped(settled !== null && settled !== Number.parseFloat(draft));
+    if (settled === null) cancelPending();
+    else commit(settled);
+  };
 
   const step = (direction: 1 | -1) => {
-    const from = settleNumberEntry(draft ?? "", range) ?? value
-    setDraft(null)
-    setWasClamped(false)
-    commit(clampToRange(from + direction * range.step, range))
-  }
+    const from = settleNumberEntry(draft ?? "", range) ?? value;
+    setDraft(null);
+    setWasClamped(false);
+    commit(clampToRange(from + direction * range.step, range));
+  };
 
   const flipSign = () => {
-    setDraft(null)
-    setWasClamped(false)
-    commit(clampToRange(-value, range))
-  }
+    setDraft(null);
+    setWasClamped(false);
+    commit(clampToRange(-value, range));
+  };
 
   const restore = () => {
-    setDraft(null)
-    setWasClamped(false)
-    commit(valueAtFocus.current)
-  }
+    setDraft(null);
+    setWasClamped(false);
+    commit(valueAtFocus.current);
+  };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "ArrowUp") step(1)
-    else if (event.key === "ArrowDown") step(-1)
-    else if (event.key === "Enter") return settle()
-    else if (event.key === "Escape") restore()
-    else return
-    event.preventDefault()
-  }
+    if (event.key === "ArrowUp") step(1);
+    else if (event.key === "ArrowDown") step(-1);
+    else if (event.key === "Enter") return settle();
+    else if (event.key === "Escape") restore();
+    else return;
+    event.preventDefault();
+  };
 
-  const hintId = `${id}-hint`
+  const hintId = `${id}-hint`;
 
   return (
     <div className={className}>
@@ -153,7 +145,7 @@ const NumberField = ({
           value={draft ?? String(value)}
           disabled={disabled}
           onFocus={() => {
-            valueAtFocus.current = value
+            valueAtFocus.current = value;
           }}
           onChange={(event) => handleTyping(event.target.value)}
           onKeyDown={handleKeyDown}
@@ -192,7 +184,7 @@ const NumberField = ({
         </p>
       )}
     </div>
-  )
-}
+  );
+};
 
-export { NumberField }
+export { NumberField };

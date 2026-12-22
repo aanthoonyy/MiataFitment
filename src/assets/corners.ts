@@ -13,72 +13,55 @@ import type { Settings } from "@/types/settings";
 // scene ever wants just one.
 
 export interface Corners {
-    wheels: THREE.Object3D[];
-    tires: THREE.Object3D[];
-    pendingWheels: {
-        wheel: THREE.Object3D;
-        fitted: Promise<THREE.Object3D>;
-        hideFallback: () => void;
-    }[];
+  wheels: THREE.Object3D[];
+  tires: THREE.Object3D[];
+  pendingWheels: {
+    wheel: THREE.Object3D;
+    fitted: Promise<THREE.Object3D>;
+    hideFallback: () => void;
+  }[];
 }
 
 // The settings that change the shape of a wheel or tire. Everything else only
 // moves the corners, which placeCorners does without rebuilding them.
 const SHAPE_KEYS: readonly (keyof Settings)[] = [
-    "frontWheelWidthIn", "rearWheelWidthIn",
-    "frontWheelDiameterIn", "rearWheelDiameterIn",
-    "frontWheelOffsetMm", "rearWheelOffsetMm",
-    "frontTireWidthMm", "rearTireWidthMm",
-    "frontTireAspectRatio", "rearTireAspectRatio",
+  "frontWheelWidthIn",
+  "rearWheelWidthIn",
+  "frontWheelDiameterIn",
+  "rearWheelDiameterIn",
+  "frontWheelOffsetMm",
+  "rearWheelOffsetMm",
+  "frontTireWidthMm",
+  "rearTireWidthMm",
+  "frontTireAspectRatio",
+  "rearTireAspectRatio",
 ];
 
-export const sameCornerShapes = (a: Settings, b: Settings) =>
-    SHAPE_KEYS.every((key) => a[key] === b[key]);
+export const sameCornerShapes = (a: Settings, b: Settings) => SHAPE_KEYS.every((key) => a[key] === b[key]);
 
-export function buildCorners(
-    settings: Settings,
-    model: CarModel,
-    design: WheelDesign,
-): Corners {
-    const wheelBuilds = CORNERS.map((corner) => {
-            const { wheelWidthIn, wheelDiameterIn } = axleSettings(corner, settings);
-            return makeWheels(
-                wheelWidthIn,
-                wheelDiameterIn,
-                corner,
-                settings,
-                model,
-                design,
-            );
-        });
-    return {
-        wheels: wheelBuilds.map(({ wheel }) => wheel),
-        tires: CORNERS.map((corner) =>
-            makeTires(corner, settings, model),
-        ),
-        pendingWheels: wheelBuilds.flatMap(({ wheel, fitted, hideFallback }) =>
-            fitted && hideFallback ? [{ wheel, fitted, hideFallback }] : [],
-        ),
-    };
+export function buildCorners(settings: Settings, model: CarModel, design: WheelDesign): Corners {
+  const wheelBuilds = CORNERS.map((corner) => {
+    const { wheelWidthIn, wheelDiameterIn } = axleSettings(corner, settings);
+    return makeWheels(wheelWidthIn, wheelDiameterIn, corner, settings, model, design);
+  });
+  return {
+    wheels: wheelBuilds.map(({ wheel }) => wheel),
+    tires: CORNERS.map((corner) => makeTires(corner, settings, model)),
+    pendingWheels: wheelBuilds.flatMap(({ wheel, fitted, hideFallback }) =>
+      fitted && hideFallback ? [{ wheel, fitted, hideFallback }] : [],
+    ),
+  };
 }
 
 // Puts every corner back where the settings say it belongs, undoing whatever
 // the bounce left behind.
-export function placeCorners(
-    corners: Corners,
-    settings: Settings,
-    model: CarModel,
-): void {
-    CORNERS.forEach((corner, index) => {
-        const { rotation, position } = calculateWheelPosition(
-            corner,
-            settings,
-            model,
-        );
-        for (const object of [corners.wheels[index], corners.tires[index]]) {
-            if (!object) continue;
-            object.rotation.set(rotation.x, 0, rotation.z);
-            object.position.set(position.x, position.y, position.z);
-        }
-    });
+export function placeCorners(corners: Corners, settings: Settings, model: CarModel): void {
+  CORNERS.forEach((corner, index) => {
+    const { rotation, position } = calculateWheelPosition(corner, settings, model);
+    for (const object of [corners.wheels[index], corners.tires[index]]) {
+      if (!object) continue;
+      object.rotation.set(rotation.x, 0, rotation.z);
+      object.position.set(position.x, position.y, position.z);
+    }
+  });
 }

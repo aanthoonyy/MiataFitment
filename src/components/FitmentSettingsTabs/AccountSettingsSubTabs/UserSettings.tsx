@@ -36,9 +36,7 @@ export default function UserSettings() {
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="text-sm font-medium">{STRINGS.account.metricUnits}</div>
-          <div className="text-xs text-muted-foreground">
-            {STRINGS.account.metricBlurb}
-          </div>
+          <div className="text-xs text-muted-foreground">{STRINGS.account.metricBlurb}</div>
         </div>
 
         <Checkbox
@@ -51,43 +49,28 @@ export default function UserSettings() {
       <div className="mt-4 flex items-center justify-between gap-3">
         <div>
           <div className="text-sm font-medium">{STRINGS.account.showRake}</div>
-          <div className="text-xs text-muted-foreground">
-            {STRINGS.account.showRakeBlurb}
-          </div>
+          <div className="text-xs text-muted-foreground">{STRINGS.account.showRakeBlurb}</div>
         </div>
 
-        <Checkbox
-          checked={showRake}
-          onCheckedChange={(v) => setShowRake(Boolean(v))}
-        />
+        <Checkbox checked={showRake} onCheckedChange={(v) => setShowRake(Boolean(v))} />
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
         <div>
           <div className="text-sm font-medium">{STRINGS.account.showGround}</div>
-          <div className="text-xs text-muted-foreground">
-            {STRINGS.account.showGroundBlurb}
-          </div>
+          <div className="text-xs text-muted-foreground">{STRINGS.account.showGroundBlurb}</div>
         </div>
 
-        <Checkbox
-          checked={showGround}
-          onCheckedChange={(v) => setShowGround(Boolean(v))}
-        />
+        <Checkbox checked={showGround} onCheckedChange={(v) => setShowGround(Boolean(v))} />
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
         <div>
           <div className="text-sm font-medium">{STRINGS.account.showBubbles}</div>
-          <div className="text-xs text-muted-foreground">
-            {STRINGS.account.showBubblesBlurb}
-          </div>
+          <div className="text-xs text-muted-foreground">{STRINGS.account.showBubblesBlurb}</div>
         </div>
 
-        <Checkbox
-          checked={showBubbles}
-          onCheckedChange={(v) => setShowBubbles(Boolean(v))}
-        />
+        <Checkbox checked={showBubbles} onCheckedChange={(v) => setShowBubbles(Boolean(v))} />
       </div>
     </SettingsCard>
   );

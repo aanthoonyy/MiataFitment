@@ -22,7 +22,5 @@ export const mmToFeet = (mm: number): number => inchesToFeet(mmToInches(mm));
 
 const DEGREES_PER_HALF_TURN = 180;
 
-export const radiansToDegrees = (radians: number): number =>
-  radians * DEGREES_PER_HALF_TURN / Math.PI;
-export const degreesToRadians = (degrees: number): number =>
-  degrees * Math.PI / DEGREES_PER_HALF_TURN;
+export const radiansToDegrees = (radians: number): number => (radians * DEGREES_PER_HALF_TURN) / Math.PI;
+export const degreesToRadians = (degrees: number): number => (degrees * Math.PI) / DEGREES_PER_HALF_TURN;

@@ -26,56 +26,40 @@ const TIRE_SPECULAR_INTENSITY = 0.1;
 let tireMaterial: THREE.MeshPhysicalMaterial | null = null;
 
 function makeTireMaterial() {
-    if (tireMaterial) return tireMaterial;
-    tireMaterial = new THREE.MeshPhysicalMaterial({ color: TIRE_COLOR });
-    tireMaterial.roughness = TIRE_ROUGHNESS;
-    tireMaterial.metalness = TIRE_METALNESS;
-    tireMaterial.specularIntensity = TIRE_SPECULAR_INTENSITY;
-    borrowMaterial(tireMaterial);
-    return tireMaterial;
+  if (tireMaterial) return tireMaterial;
+  tireMaterial = new THREE.MeshPhysicalMaterial({ color: TIRE_COLOR });
+  tireMaterial.roughness = TIRE_ROUGHNESS;
+  tireMaterial.metalness = TIRE_METALNESS;
+  tireMaterial.specularIntensity = TIRE_SPECULAR_INTENSITY;
+  borrowMaterial(tireMaterial);
+  return tireMaterial;
 }
 
-function placeOnAxle(
-    tire: THREE.Mesh,
-    position: WheelPosition,
-    settings: Settings,
-    model: CarModel,
-) {
-    const { rotation, position: offset } = calculateWheelPosition(
-        position,
-        settings,
-        model,
-    );
-    tire.rotation.x = rotation.x;
-    tire.rotation.z = rotation.z;
-    tire.position.x = offset.x;
-    tire.position.y = offset.y;
-    tire.position.z = offset.z;
+function placeOnAxle(tire: THREE.Mesh, position: WheelPosition, settings: Settings, model: CarModel) {
+  const { rotation, position: offset } = calculateWheelPosition(position, settings, model);
+  tire.rotation.x = rotation.x;
+  tire.rotation.z = rotation.z;
+  tire.position.x = offset.x;
+  tire.position.y = offset.y;
+  tire.position.z = offset.z;
 }
 
-export function makeTires(
-    position: WheelPosition,
-    settings: Settings,
-    model: CarModel = "na",
-) {
-    const { wheelDiameterIn, wheelWidthIn, tireWidthMm, tireAspectRatio } = axleSettings(
-        position,
-        settings,
-    );
+export function makeTires(position: WheelPosition, settings: Settings, model: CarModel = "na") {
+  const { wheelDiameterIn, wheelWidthIn, tireWidthMm, tireAspectRatio } = axleSettings(position, settings);
 
-    const rimRadius = wheelDiameterIn / 2;
-    const treadRadius = Math.max(
-        rollingDiameter(wheelDiameterIn, tireWidthMm, tireAspectRatio) / 2,
-        rimRadius + MIN_SIDEWALL_HEIGHT,
-    );
+  const rimRadius = wheelDiameterIn / 2;
+  const treadRadius = Math.max(
+    rollingDiameter(wheelDiameterIn, tireWidthMm, tireAspectRatio) / 2,
+    rimRadius + MIN_SIDEWALL_HEIGHT,
+  );
 
-    const carcass = mountCarcass(tireWidthMm, tireAspectRatio, wheelWidthIn);
-    const chain = solveTreadChain(carcass, rimRadius, treadRadius);
+  const carcass = mountCarcass(tireWidthMm, tireAspectRatio, wheelWidthIn);
+  const chain = solveTreadChain(carcass, rimRadius, treadRadius);
 
-    const tire = new THREE.Mesh(
-        new THREE.LatheGeometry(tireProfile(chain, rimRadius), LATHE_SEGMENTS),
-        makeTireMaterial(),
-    );
-    placeOnAxle(tire, position, settings, model);
-    return tire;
+  const tire = new THREE.Mesh(
+    new THREE.LatheGeometry(tireProfile(chain, rimRadius), LATHE_SEGMENTS),
+    makeTireMaterial(),
+  );
+  placeOnAxle(tire, position, settings, model);
+  return tire;
 }

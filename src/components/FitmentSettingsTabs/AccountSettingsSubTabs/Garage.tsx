@@ -59,9 +59,7 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
     const row = configs.find((c) => c.id === id);
     if (!row) return;
 
-    replaceBuild(t(STRINGS.notices.loadedBuild, { name: row.name }), () =>
-      loadConfig(readFitmentConfig(row.payload)),
-    );
+    replaceBuild(t(STRINGS.notices.loadedBuild, { name: row.name }), () => loadConfig(readFitmentConfig(row.payload)));
   };
 
   const handleDelete = async (id: string) => {
@@ -72,9 +70,7 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
     const name = saveName.trim();
     if (!name || name.length < MIN_CONFIG_NAME_LENGTH) return;
 
-    const existing = configs.find(
-      (c) => c.name.toLowerCase() === name.toLowerCase()
-    );
+    const existing = configs.find((c) => c.name.toLowerCase() === name.toLowerCase());
     if (!existing) return;
 
     await overwriteConfig(existing.id, { model, settings, appearance, wheelDesign });
@@ -89,9 +85,7 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
         </span>
       }
     >
-      <p className="mb-3 text-sm text-muted-foreground">
-        {t(STRINGS.garage.blurb, { maxSaves })}
-      </p>
+      <p className="mb-3 text-sm text-muted-foreground">{t(STRINGS.garage.blurb, { maxSaves })}</p>
 
       <SaveConfigRow
         saveName={saveName}
@@ -111,11 +105,7 @@ export const Garage: React.FC<GarageProps> = ({ userId, maxSaves = DEFAULT_MAX_S
       {configs.length === 0 ? (
         <EmptyState />
       ) : (
-        <ConfigList
-          configs={configs}
-          onLoad={handleLoad}
-          onDelete={handleDelete}
-        />
+        <ConfigList configs={configs} onLoad={handleLoad} onDelete={handleDelete} />
       )}
     </SettingsCard>
   );

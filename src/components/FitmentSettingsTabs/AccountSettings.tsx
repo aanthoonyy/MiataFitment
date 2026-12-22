@@ -31,11 +31,7 @@ export const PreferenceSettings: React.FC<AccountSettingsProps> = ({ user }) => 
 
 function displayNameOf(user: User) {
   const metadataName = user.user_metadata?.displayName;
-  return (
-    (typeof metadataName === "string" ? metadataName : undefined) ||
-    user.email ||
-    STRINGS.account.fallbackName
-  );
+  return (typeof metadataName === "string" ? metadataName : undefined) || user.email || STRINGS.account.fallbackName;
 }
 
 const SignedInCard = ({ user }: { user: User }) => {
@@ -44,9 +40,7 @@ const SignedInCard = ({ user }: { user: User }) => {
   return (
     <SettingsCard title={STRINGS.account.title}>
       <div className="flex items-center justify-between gap-3">
-        <p className="min-w-0 truncate text-sm">
-          {t(STRINGS.account.signedInAs, { name: displayNameOf(user) })}
-        </p>
+        <p className="min-w-0 truncate text-sm">{t(STRINGS.account.signedInAs, { name: displayNameOf(user) })}</p>
         <Button size="sm" variant="outline" className="shrink-0 rounded-full" onClick={() => void signOut()}>
           {STRINGS.account.logout}
         </Button>

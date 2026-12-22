@@ -30,9 +30,7 @@ export async function createGarageConfig(args: {
   return requireSavedConfig(data);
 }
 
-export async function listGarageConfigs(
-  userId: string
-): Promise<SavedConfig[]> {
+export async function listGarageConfigs(userId: string): Promise<SavedConfig[]> {
   const { data, error } = await supabase
     .from("garage_configs")
     .select("id,name,updated_at,payload")
@@ -44,10 +42,7 @@ export async function listGarageConfigs(
   return readSavedConfigs(data);
 }
 
-export async function updateGarageConfig(args: {
-  id: string;
-  payload: SavedConfigPayload;
-}): Promise<SavedConfig> {
+export async function updateGarageConfig(args: { id: string; payload: SavedConfigPayload }): Promise<SavedConfig> {
   const { id, payload } = args;
 
   const { data, error } = await supabase

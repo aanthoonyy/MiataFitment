@@ -55,9 +55,7 @@ export function SupportDialog() {
           </div>
 
           <div className="p-6 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-leaf">
-              {STRINGS.support.kicker}
-            </p>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-leaf">{STRINGS.support.kicker}</p>
             <DialogPrimitive.Title className="mt-1 text-xl font-extrabold tracking-tight text-ink">
               {STRINGS.support.title}
             </DialogPrimitive.Title>
@@ -86,8 +84,16 @@ export function SupportDialog() {
             )}
 
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <SecondaryLink href={LINKS.repo} icon={<Star className="h-4 w-4 fill-amber-300 text-amber-500" />} label={STRINGS.support.starRepo} />
-              <SecondaryLink href={LINKS.issues} icon={<Bug className="h-4 w-4 text-brand" />} label={STRINGS.support.openIssue} />
+              <SecondaryLink
+                href={LINKS.repo}
+                icon={<Star className="h-4 w-4 fill-amber-300 text-amber-500" />}
+                label={STRINGS.support.starRepo}
+              />
+              <SecondaryLink
+                href={LINKS.issues}
+                icon={<Bug className="h-4 w-4 text-brand" />}
+                label={STRINGS.support.openIssue}
+              />
             </div>
 
             <DialogPrimitive.Close className="mt-4 text-sm font-semibold text-brand-darker hover:underline">

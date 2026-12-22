@@ -34,9 +34,5 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) useUIStore.getState().setNotice({ message: STRINGS.notices.signOutFailed });
   };
 
-  return (
-    <AuthContext.Provider value={{ user, session, loading, signOut }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, session, loading, signOut }}>{children}</AuthContext.Provider>;
 }

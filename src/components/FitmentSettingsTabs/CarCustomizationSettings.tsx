@@ -18,9 +18,7 @@ const BodyPartSelect = ({ slot }: { slot: BodySlot }) => {
 
   return (
     <div className="space-y-1.5">
-      <Label className="text-xs text-muted-foreground">
-        {STRINGS.car.bodySlots[slot]}
-      </Label>
+      <Label className="text-xs text-muted-foreground">{STRINGS.car.bodySlots[slot]}</Label>
       <Select
         value={selected}
         onValueChange={(value) => setBodyPart(slot, value)}
@@ -45,18 +43,16 @@ export function CarCustomizationSettings() {
   const model = useFitmentStore((state) => state.model);
 
   return (
-      <SettingsCard title={STRINGS.car.customizationTitle}>
-        <div className="space-y-4">
-          <CarColorPicker />
+    <SettingsCard title={STRINGS.car.customizationTitle}>
+      <div className="space-y-4">
+        <CarColorPicker />
 
-          {slotsWithChoices(model).map((slot) => (
-            <BodyPartSelect key={slot} slot={slot} />
-          ))}
+        {slotsWithChoices(model).map((slot) => (
+          <BodyPartSelect key={slot} slot={slot} />
+        ))}
 
-          <p className="text-xs text-muted-foreground">
-            {STRINGS.car.customizationBlurb}
-          </p>
-        </div>
-      </SettingsCard>
+        <p className="text-xs text-muted-foreground">{STRINGS.car.customizationBlurb}</p>
+      </div>
+    </SettingsCard>
   );
 }

@@ -35,10 +35,7 @@ export const DEFAULT_WHEEL_FINISH: WheelFinish = {
   hardware: AUTHORED_CHROME,
 };
 
-export const SURFACE_MATERIALS: Record<
-  WheelSurface,
-  { metalness: number; roughness: number; clearcoat: number }
-> = {
+export const SURFACE_MATERIALS: Record<WheelSurface, { metalness: number; roughness: number; clearcoat: number }> = {
   chrome: { metalness: 1, roughness: 0.06, clearcoat: 0.25 },
   gloss: { metalness: 0.3, roughness: 0.3, clearcoat: 1 },
   satin: { metalness: 0.4, roughness: 0.55, clearcoat: 0 },

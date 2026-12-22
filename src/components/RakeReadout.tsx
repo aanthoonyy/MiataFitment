@@ -19,9 +19,7 @@ export function RakeReadout() {
 
   return (
     <div className="aero-glass pointer-events-none absolute left-4 top-20 z-[50] rounded-2xl px-3 py-2 text-ink">
-      <div className="text-[11px] font-semibold uppercase tracking-wide text-ink/60">
-        {STRINGS.account.rakeLabel}
-      </div>
+      <div className="text-[11px] font-semibold uppercase tracking-wide text-ink/60">{STRINGS.account.rakeLabel}</div>
       <div className="text-sm font-semibold tabular-nums">{describeRake(rake, isMetric)}</div>
     </div>
   );

@@ -20,12 +20,7 @@ const CarColorPicker = () => {
 
   return (
     <div className="space-y-3">
-      <ColorWheelPicker
-        label={STRINGS.car.color}
-        hex={carColor}
-        onChange={setCarColor}
-        presets={PRESETS}
-      />
+      <ColorWheelPicker label={STRINGS.car.color} hex={carColor} onChange={setCarColor} presets={PRESETS} />
 
       <div className="flex items-center gap-2">
         <Checkbox
@@ -33,10 +28,7 @@ const CarColorPicker = () => {
           checked={carMetallic}
           onCheckedChange={(value) => setCarMetallic(value === true)}
         />
-        <Label
-          htmlFor={METALLIC_CHECKBOX_ID}
-          className="text-xs text-muted-foreground"
-        >
+        <Label htmlFor={METALLIC_CHECKBOX_ID} className="text-xs text-muted-foreground">
           {STRINGS.car.colorMetallic}
         </Label>
       </div>

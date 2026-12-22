@@ -59,71 +59,52 @@ const CHAIN_SOLVE_PASSES = 12;
 // can be used directly to hold that floor without inverting the easing -- which
 // has no closed form once it is blended towards straight anyway.
 function handoverFraction(carcass: Carcass) {
-    const { sectionHalfWidth, treadHalfWidth } = carcass;
-    return THREE.MathUtils.clamp(
-        (sectionHalfWidth - treadHalfWidth) /
-            (sectionHalfWidth - treadHalfWidth * MIN_AIMED_TREAD_TO_TREAD),
-        EASING_INFLECTION,
-        MAX_HANDOVER,
-    );
+  const { sectionHalfWidth, treadHalfWidth } = carcass;
+  return THREE.MathUtils.clamp(
+    (sectionHalfWidth - treadHalfWidth) / (sectionHalfWidth - treadHalfWidth * MIN_AIMED_TREAD_TO_TREAD),
+    EASING_INFLECTION,
+    MAX_HANDOVER,
+  );
 }
 
 // The same carcass with the easing aimed at a narrower tread than the tire
 // really has, so that by the handover -- short of the easing's end -- it has
 // arrived at the real tread half width.
 function aimEasingAtHandover(carcass: Carcass, handover: number): Carcass {
-    const { sectionHalfWidth, treadHalfWidth } = carcass;
-    return {
-        ...carcass,
-        treadHalfWidth:
-            sectionHalfWidth -
-            (sectionHalfWidth - treadHalfWidth) /
-                tautEase(handover, carcass.taut),
-    };
+  const { sectionHalfWidth, treadHalfWidth } = carcass;
+  return {
+    ...carcass,
+    treadHalfWidth: sectionHalfWidth - (sectionHalfWidth - treadHalfWidth) / tautEase(handover, carcass.taut),
+  };
 }
 
 // d(half width)/dh where the sidewall meets the shoulder.
 function handoverWidthSlope(aimed: Carcass, handover: number) {
-    return (
-        ((aimed.sectionHalfWidth - aimed.treadHalfWidth) *
-            tautEaseSlope(handover, aimed.taut)) /
-        (1 - aimed.bulgeHeight)
-    );
+  return (
+    ((aimed.sectionHalfWidth - aimed.treadHalfWidth) * tautEaseSlope(handover, aimed.taut)) / (1 - aimed.bulgeHeight)
+  );
 }
 
-function shoulderRoundOverRadius(
-    nominalSectionWidth: number,
-    treadHalfWidth: number,
-    sidewallHeight: number,
-) {
-    return Math.min(
-        nominalSectionWidth * SHOULDER_RADIUS_RATIO,
-        treadHalfWidth * MAX_SHOULDER_TO_TREAD,
-        sidewallHeight * MAX_SHOULDER_TO_SIDEWALL,
-    );
+function shoulderRoundOverRadius(nominalSectionWidth: number, treadHalfWidth: number, sidewallHeight: number) {
+  return Math.min(
+    nominalSectionWidth * SHOULDER_RADIUS_RATIO,
+    treadHalfWidth * MAX_SHOULDER_TO_TREAD,
+    sidewallHeight * MAX_SHOULDER_TO_SIDEWALL,
+  );
 }
 
 // The crown's own drop fixes its radius: a shallow drop over a wide tread is a
 // very large arc.
-function crownArcRadius(
-    carcass: Carcass,
-    sidewallHeight: number,
-    shoulderRadius: number,
-) {
-    const { treadHalfWidth, bulgeHeight } = carcass;
-    const crownDrop = Math.min(
-        treadHalfWidth *
-            Math.max(
-                CROWN_DROP +
-                    (bulgeHeight - NEUTRAL_BULGE_HEIGHT) * CROWN_DROP_PER_BULGE,
-                MIN_CROWN_DROP,
-            ),
-        sidewallHeight * MAX_CROWN_DROP_TO_SIDEWALL,
-    );
-    return Math.max(
-        (treadHalfWidth * treadHalfWidth) / (2 * crownDrop),
-        (treadHalfWidth + shoulderRadius) / MAX_SHOULDER_WITHIN_CROWN,
-    );
+function crownArcRadius(carcass: Carcass, sidewallHeight: number, shoulderRadius: number) {
+  const { treadHalfWidth, bulgeHeight } = carcass;
+  const crownDrop = Math.min(
+    treadHalfWidth * Math.max(CROWN_DROP + (bulgeHeight - NEUTRAL_BULGE_HEIGHT) * CROWN_DROP_PER_BULGE, MIN_CROWN_DROP),
+    sidewallHeight * MAX_CROWN_DROP_TO_SIDEWALL,
+  );
+  return Math.max(
+    (treadHalfWidth * treadHalfWidth) / (2 * crownDrop),
+    (treadHalfWidth + shoulderRadius) / MAX_SHOULDER_WITHIN_CROWN,
+  );
 }
 
 // Closing the chain is mildly circular: how far the sidewall climbs sets the
@@ -131,95 +112,73 @@ function crownArcRadius(
 // crown have left to make, which sets how deep the tread sits and so how far the
 // sidewall climbs.
 function solveChainAngles(spec: {
-    rimRadius: number;
-    treadRadius: number;
-    treadHalfWidth: number;
-    shoulderRadius: number;
-    crownRadius: number;
-    handoverHeight: number;
-    handoverSlope: number;
+  rimRadius: number;
+  treadRadius: number;
+  treadHalfWidth: number;
+  shoulderRadius: number;
+  crownRadius: number;
+  handoverHeight: number;
+  handoverSlope: number;
 }) {
-    const {
-        rimRadius,
-        treadRadius,
-        treadHalfWidth,
-        shoulderRadius,
-        crownRadius,
-        handoverHeight,
-        handoverSlope,
-    } = spec;
+  const { rimRadius, treadRadius, treadHalfWidth, shoulderRadius, crownRadius, handoverHeight, handoverSlope } = spec;
 
-    let treadDrop = 0;
-    let joinAngle = 0;
-    let crownAngle = 0;
-    let sidewallSpan = 0;
-    for (let pass = 0; pass < CHAIN_SOLVE_PASSES; pass++) {
-        sidewallSpan = (treadRadius - treadDrop - rimRadius) / handoverHeight;
-        joinAngle = Math.min(
-            Math.atan(handoverSlope / sidewallSpan),
-            MAX_JOIN_ANGLE,
-        );
-        // How much of the turn the crown takes, fixed by the shoulder having to
-        // come out at exactly the tread half width.
-        crownAngle = Math.asin(
-            THREE.MathUtils.clamp(
-                (treadHalfWidth - shoulderRadius * Math.cos(joinAngle)) /
-                    (crownRadius - shoulderRadius),
-                0,
-                1,
-            ),
-        );
-        treadDrop =
-            crownRadius * (1 - Math.cos(crownAngle)) +
-            shoulderRadius * (Math.cos(crownAngle) - Math.sin(joinAngle));
-    }
-    return { sidewallSpan, joinAngle, crownAngle };
+  let treadDrop = 0;
+  let joinAngle = 0;
+  let crownAngle = 0;
+  let sidewallSpan = 0;
+  for (let pass = 0; pass < CHAIN_SOLVE_PASSES; pass++) {
+    sidewallSpan = (treadRadius - treadDrop - rimRadius) / handoverHeight;
+    joinAngle = Math.min(Math.atan(handoverSlope / sidewallSpan), MAX_JOIN_ANGLE);
+    // How much of the turn the crown takes, fixed by the shoulder having to
+    // come out at exactly the tread half width.
+    crownAngle = Math.asin(
+      THREE.MathUtils.clamp(
+        (treadHalfWidth - shoulderRadius * Math.cos(joinAngle)) / (crownRadius - shoulderRadius),
+        0,
+        1,
+      ),
+    );
+    treadDrop =
+      crownRadius * (1 - Math.cos(crownAngle)) + shoulderRadius * (Math.cos(crownAngle) - Math.sin(joinAngle));
+  }
+  return { sidewallSpan, joinAngle, crownAngle };
 }
 
-export function solveTreadChain(
-    carcass: Carcass,
-    rimRadius: number,
-    treadRadius: number,
-): TreadChain {
-    const sidewallHeight = treadRadius - rimRadius;
-    const shoulderRadius = shoulderRoundOverRadius(
-        carcass.nominalSectionWidth,
-        carcass.treadHalfWidth,
-        sidewallHeight,
-    );
-    const crownRadius = crownArcRadius(carcass, sidewallHeight, shoulderRadius);
+export function solveTreadChain(carcass: Carcass, rimRadius: number, treadRadius: number): TreadChain {
+  const sidewallHeight = treadRadius - rimRadius;
+  const shoulderRadius = shoulderRoundOverRadius(carcass.nominalSectionWidth, carcass.treadHalfWidth, sidewallHeight);
+  const crownRadius = crownArcRadius(carcass, sidewallHeight, shoulderRadius);
 
-    const handover = handoverFraction(carcass);
-    const aimedCarcass = aimEasingAtHandover(carcass, handover);
-    const handoverHeight =
-        carcass.bulgeHeight + (1 - carcass.bulgeHeight) * handover;
-    const { sidewallSpan, joinAngle, crownAngle } = solveChainAngles({
-        rimRadius,
-        treadRadius,
-        treadHalfWidth: carcass.treadHalfWidth,
-        shoulderRadius,
-        crownRadius,
-        handoverHeight,
-        handoverSlope: handoverWidthSlope(aimedCarcass, handover),
-    });
+  const handover = handoverFraction(carcass);
+  const aimedCarcass = aimEasingAtHandover(carcass, handover);
+  const handoverHeight = carcass.bulgeHeight + (1 - carcass.bulgeHeight) * handover;
+  const { sidewallSpan, joinAngle, crownAngle } = solveChainAngles({
+    rimRadius,
+    treadRadius,
+    treadHalfWidth: carcass.treadHalfWidth,
+    shoulderRadius,
+    crownRadius,
+    handoverHeight,
+    handoverSlope: handoverWidthSlope(aimedCarcass, handover),
+  });
 
-    // Shoulder and crown share a centre line, the shoulder sitting inside the
-    // crown circle and touching it, which is what makes them tangent.
-    const crownCentre = new THREE.Vector2(treadRadius - crownRadius, 0);
-    const shoulderCentre = new THREE.Vector2(
-        crownCentre.x + (crownRadius - shoulderRadius) * Math.cos(crownAngle),
-        -(crownRadius - shoulderRadius) * Math.sin(crownAngle),
-    );
+  // Shoulder and crown share a centre line, the shoulder sitting inside the
+  // crown circle and touching it, which is what makes them tangent.
+  const crownCentre = new THREE.Vector2(treadRadius - crownRadius, 0);
+  const shoulderCentre = new THREE.Vector2(
+    crownCentre.x + (crownRadius - shoulderRadius) * Math.cos(crownAngle),
+    -(crownRadius - shoulderRadius) * Math.sin(crownAngle),
+  );
 
-    return {
-        sidewallSpan,
-        handoverHeight,
-        aimedCarcass,
-        shoulderRadius,
-        crownRadius,
-        shoulderCentre,
-        crownCentre,
-        joinAngle,
-        crownAngle,
-    };
+  return {
+    sidewallSpan,
+    handoverHeight,
+    aimedCarcass,
+    shoulderRadius,
+    crownRadius,
+    shoulderCentre,
+    crownCentre,
+    joinAngle,
+    crownAngle,
+  };
 }

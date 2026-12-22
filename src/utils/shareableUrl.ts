@@ -13,9 +13,7 @@ export function buildShareUrl(config: FitmentConfig): string {
   return `${window.location.origin}/visualizer?${params.toString()}`;
 }
 
-export function parseShareParams(
-  searchParams: URLSearchParams
-): FitmentConfig | null {
+export function parseShareParams(searchParams: URLSearchParams): FitmentConfig | null {
   const model = searchParams.get("model");
   if (!isCarModel(model)) return null;
 

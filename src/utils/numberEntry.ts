@@ -5,9 +5,7 @@ const TYPEABLE_NUMBER = /^-?\d*\.?\d*$/;
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 /** What typed text means for the car: a size, maybe a size, or nothing yet. */
-export type NumberEntry =
-  | { state: "finished" | "maybeUnfinished"; value: number }
-  | { state: "unusable" };
+export type NumberEntry = { state: "finished" | "maybeUnfinished"; value: number } | { state: "unusable" };
 
 /** Typed or pasted text tidied up, or null if it could never be a number in range. */
 export function acceptTypedNumber(raw: string, range: SettingRange): string | null {

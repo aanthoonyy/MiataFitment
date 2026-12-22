@@ -51,9 +51,7 @@ const WheelSettings = () => {
   // The shop link quotes the front wheel, so only those three are read here.
   const width = useFitmentStore((state) => state.settings.frontWheelWidthIn);
   const offset = useFitmentStore((state) => state.settings.frontWheelOffsetMm);
-  const diameter = useFitmentStore(
-    (state) => state.settings.frontWheelDiameterIn,
-  );
+  const diameter = useFitmentStore((state) => state.settings.frontWheelDiameterIn);
 
   return (
     <>
@@ -65,19 +63,9 @@ const WheelSettings = () => {
         <SettingsCard
           title={STRINGS.wheels.rearTitle}
           dimmed={matchWheels}
-          action={
-            <MatchFrontToggle
-              id="match-wheels"
-              checked={matchWheels}
-              onChange={setMatchWheels}
-            />
-          }
+          action={<MatchFrontToggle id="match-wheels" checked={matchWheels} onChange={setMatchWheels} />}
         >
-          <AxleNumberFields
-            axle="rear"
-            fields={WHEEL_FIELDS}
-            disabled={matchWheels}
-          />
+          <AxleNumberFields axle="rear" fields={WHEEL_FIELDS} disabled={matchWheels} />
         </SettingsCard>
 
         <WheelFinishSettings />

@@ -16,14 +16,16 @@ export function useSwipeSafeSlide() {
 
   const replayPress = (event: PointerEvent) => {
     undecidedTouch.current = null;
-    event.target.dispatchEvent(new window.PointerEvent("pointerdown", {
-      pointerId: event.pointerId,
-      pointerType: "mouse",
-      clientX: event.clientX,
-      clientY: event.clientY,
-      bubbles: true,
-      cancelable: true,
-    }));
+    event.target.dispatchEvent(
+      new window.PointerEvent("pointerdown", {
+        pointerId: event.pointerId,
+        pointerType: "mouse",
+        clientX: event.clientX,
+        clientY: event.clientY,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
   };
 
   return {

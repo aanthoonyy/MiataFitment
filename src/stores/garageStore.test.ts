@@ -24,7 +24,9 @@ const names = () => useGarageStore.getState().configs.map((config) => config.nam
 
 function pending<T>() {
   let resolve!: (value: T) => void;
-  const promise = new Promise<T>((done) => { resolve = done; });
+  const promise = new Promise<T>((done) => {
+    resolve = done;
+  });
   return { promise, resolve };
 }
 
@@ -62,7 +64,9 @@ describe("garage", () => {
   });
 
   it("keeps what is showing when refreshing the same garage fails", async () => {
-    vi.mocked(listGarageConfigs).mockResolvedValueOnce([build("mine")]).mockRejectedValueOnce(new Error("offline"));
+    vi.mocked(listGarageConfigs)
+      .mockResolvedValueOnce([build("mine")])
+      .mockRejectedValueOnce(new Error("offline"));
 
     await useGarageStore.getState().fetchConfigs("user");
     await useGarageStore.getState().fetchConfigs("user");

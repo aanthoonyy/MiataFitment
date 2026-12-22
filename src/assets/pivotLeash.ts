@@ -24,8 +24,13 @@ export function leashPivot(controls: OrbitControls, car: THREE.Box3, startDistan
   if (car.isEmpty()) return;
 
   const centre = car.getCenter(new THREE.Vector3());
-  const reach = car.getSize(new THREE.Vector3())
-    .multiplyScalar(0.5 * (1 + EDGE_MARGIN) * roamFreedom(camera.position.distanceTo(controls.target), startDistance, narrowScreenScale(camera.aspect)));
+  const reach = car
+    .getSize(new THREE.Vector3())
+    .multiplyScalar(
+      0.5 *
+        (1 + EDGE_MARGIN) *
+        roamFreedom(camera.position.distanceTo(controls.target), startDistance, narrowScreenScale(camera.aspect)),
+    );
 
   const allowed = controls.target.clone().clamp(centre.clone().sub(reach), centre.clone().add(reach));
   const correction = allowed.sub(controls.target).multiplyScalar(floatStep(elapsedSeconds));

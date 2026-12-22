@@ -1,16 +1,6 @@
 import { create } from "zustand";
-import {
-  createGarageConfig,
-  listGarageConfigs,
-  deleteGarageConfig,
-  updateGarageConfig,
-} from "@/services/garageAPI";
-import {
-  createLocalConfig,
-  deleteLocalConfig,
-  listLocalConfigs,
-  updateLocalConfig,
-} from "@/services/localGarage";
+import { createGarageConfig, listGarageConfigs, deleteGarageConfig, updateGarageConfig } from "@/services/garageAPI";
+import { createLocalConfig, deleteLocalConfig, listLocalConfigs, updateLocalConfig } from "@/services/localGarage";
 import { STRINGS } from "@/i18n/strings";
 import type { GarageStore } from "@/types/stores";
 import { useUIStore } from "./uiStore";
@@ -22,28 +12,21 @@ export const MIN_CONFIG_NAME_LENGTH = 2;
 // Free tier allowance, overridable per mount.
 export const DEFAULT_MAX_SAVES = 5;
 
-
 // Selectors rather than derived values in the component, so a change to an
 // unrelated part of the store does not re-render every consumer.
-export const selectIsAtLimit = (state: GarageStore) =>
-  state.configs.length >= state.maxSaves;
+export const selectIsAtLimit = (state: GarageStore) => state.configs.length >= state.maxSaves;
 
-export const selectCanSaveName = (state: GarageStore) =>
-  state.saveName.trim().length >= MIN_CONFIG_NAME_LENGTH;
+export const selectCanSaveName = (state: GarageStore) => state.saveName.trim().length >= MIN_CONFIG_NAME_LENGTH;
 
 export const selectNameTaken = (state: GarageStore) =>
-  state.configs.some(
-    (c) => c.name.toLowerCase() === state.saveName.trim().toLowerCase()
-  );
+  state.configs.some((c) => c.name.toLowerCase() === state.saveName.trim().toLowerCase());
 
 export const selectSaveHelperText = (state: GarageStore) => {
   const nameTaken = selectNameTaken(state);
   const isAtLimit = selectIsAtLimit(state);
 
-  if (nameTaken)
-    return "A config with this name already exists — overwrite it?";
-  if (isAtLimit)
-    return `You've hit the ${state.maxSaves}-save limit. Delete one to save a new config.`;
+  if (nameTaken) return "A config with this name already exists — overwrite it?";
+  if (isAtLimit) return `You've hit the ${state.maxSaves}-save limit. Delete one to save a new config.`;
   return "Tip: include wheel/tire/alignment in the name.";
 };
 
@@ -121,9 +104,7 @@ export const useGarageStore = create<GarageStore>((set, get) => ({
         : await updateLocalConfig({ id: configId, payload });
 
       set((s) => ({
-        configs: s.configs.map((c) =>
-          c.id === configId ? { ...c, ...updated, payload } : c
-        ),
+        configs: s.configs.map((c) => (c.id === configId ? { ...c, ...updated, payload } : c)),
       }));
 
       get().resetSaveDialog();

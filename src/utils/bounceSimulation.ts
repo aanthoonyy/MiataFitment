@@ -14,18 +14,11 @@ const MAX_SPRING_RATE_LB_IN = 40000;
  */
 export const SPRING_MASS = 68;
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(Math.max(value, min), max);
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
 const dampingRatioFromSpringRate = (springRateLbIn: number) => {
-  const clamped = clamp(
-    springRateLbIn,
-    MIN_SPRING_RATE_LB_IN,
-    MAX_SPRING_RATE_LB_IN,
-  );
-  const t =
-    (clamped - DEFAULT_SPRING_RATE_LB_IN) /
-    (MAX_SPRING_RATE_LB_IN - DEFAULT_SPRING_RATE_LB_IN);
+  const clamped = clamp(springRateLbIn, MIN_SPRING_RATE_LB_IN, MAX_SPRING_RATE_LB_IN);
+  const t = (clamped - DEFAULT_SPRING_RATE_LB_IN) / (MAX_SPRING_RATE_LB_IN - DEFAULT_SPRING_RATE_LB_IN);
   return clamp(0.25 + t * 0.45, 0.25, 0.7);
 };
 
@@ -44,9 +37,7 @@ const MAX_BUMP_INCHES = 2.0;
  * setups show fender contact they would never actually see.
  */
 export function bumpDisplacement(springRateLbIn = DEFAULT_SPRING_RATE_LB_IN) {
-  const scaled =
-    BUMP_AT_DEFAULT_RATE *
-    Math.sqrt(DEFAULT_SPRING_RATE_LB_IN / springRateLbIn);
+  const scaled = BUMP_AT_DEFAULT_RATE * Math.sqrt(DEFAULT_SPRING_RATE_LB_IN / springRateLbIn);
   return clamp(scaled, MIN_BUMP_INCHES, MAX_BUMP_INCHES);
 }
 
@@ -61,17 +52,12 @@ const PRESS_PERIOD_FRACTION = 0.35;
 const MIN_PRESS_SECONDS = 0.1;
 const MAX_PRESS_SECONDS = 0.25;
 
-const naturalFrequency = (springRateLbIn: number) =>
-  Math.sqrt(springRateLbIn / SPRING_MASS);
+const naturalFrequency = (springRateLbIn: number) => Math.sqrt(springRateLbIn / SPRING_MASS);
 
 /** Duration of the press-down that precedes the release, in seconds. */
 export function pressSeconds(springRateLbIn = DEFAULT_SPRING_RATE_LB_IN) {
   const period = (2 * Math.PI) / naturalFrequency(springRateLbIn);
-  return clamp(
-    period * PRESS_PERIOD_FRACTION,
-    MIN_PRESS_SECONDS,
-    MAX_PRESS_SECONDS,
-  );
+  return clamp(period * PRESS_PERIOD_FRACTION, MIN_PRESS_SECONDS, MAX_PRESS_SECONDS);
 }
 
 /**
@@ -93,11 +79,7 @@ export function createBounceState(current?: BounceState | null): BounceState {
 // compression.
 const smoothstep = (u: number) => u * u * (3 - 2 * u);
 
-export function stepBounce(
-  state: BounceState,
-  dt: number,
-  params: BounceParams = {},
-): BounceState {
+export function stepBounce(state: BounceState, dt: number, params: BounceParams = {}): BounceState {
   // Clamp dt to prevent instability on tab-switch
   const cdt = Math.min(dt, 0.05);
   const springRateLbIn = params.springRateLbIn ?? DEFAULT_SPRING_RATE_LB_IN;
@@ -107,8 +89,7 @@ export function stepBounce(
     const target = bumpDisplacement(springRateLbIn);
     const pressElapsed = state.pressElapsed + cdt;
     const u = clamp(pressElapsed / duration, 0, 1);
-    const displacement =
-      state.pressFrom + (target - state.pressFrom) * smoothstep(u);
+    const displacement = state.pressFrom + (target - state.pressFrom) * smoothstep(u);
     return {
       ...state,
       displacement,
@@ -121,8 +102,7 @@ export function stepBounce(
   }
 
   const omega = naturalFrequency(springRateLbIn);
-  const zeta =
-    params.dampingRatio ?? dampingRatioFromSpringRate(springRateLbIn);
+  const zeta = params.dampingRatio ?? dampingRatioFromSpringRate(springRateLbIn);
   const k = omega * omega; // spring stiffness (normalized, m=1)
   const c = 2 * zeta * omega; // damping coefficient
   const accel = -k * state.displacement - c * state.velocity;

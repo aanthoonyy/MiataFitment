@@ -5,27 +5,27 @@
 //
 // Caster is deliberately absent: it is a front-only setting with no rear twin.
 export interface AxleSettings {
-    camberDeg: number;
-    toeRad: number;
-    rideHeightFt: number;
-    wheelDiameterIn: number;
-    wheelWidthIn: number;
-    wheelOffsetMm: number;
-    wheelSpacerMm: number;
-    tireWidthMm: number;
-    tireAspectRatio: number;
+  camberDeg: number;
+  toeRad: number;
+  rideHeightFt: number;
+  wheelDiameterIn: number;
+  wheelWidthIn: number;
+  wheelOffsetMm: number;
+  wheelSpacerMm: number;
+  tireWidthMm: number;
+  tireAspectRatio: number;
 }
 
 // Where a corner ends up once camberDeg, toeRad, offset, spacer and ride height have
 // all been applied.
 export interface WheelPositionData {
-    rotation: {
-        x: number;
-        z: number;
-    };
-    position: {
-        x: number;
-        y: number;
-        z: number;
-    };
+  rotation: {
+    x: number;
+    z: number;
+  };
+  position: {
+    x: number;
+    y: number;
+    z: number;
+  };
 }

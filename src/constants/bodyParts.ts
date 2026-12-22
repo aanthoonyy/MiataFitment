@@ -2,8 +2,17 @@ import type { CarModel } from "@/constants/wheelPositions";
 import { STRINGS } from "@/i18n/strings";
 
 export const BODY_SLOTS = [
-  "bumperFront", "bumperRear", "fendersFront", "flaresFront", "flaresRear",
-  "skirts", "roof", "wing", "headlights", "rack", "mirrors",
+  "bumperFront",
+  "bumperRear",
+  "fendersFront",
+  "flaresFront",
+  "flaresRear",
+  "skirts",
+  "roof",
+  "wing",
+  "headlights",
+  "rack",
+  "mirrors",
 ] as const;
 
 export type BodySlot = (typeof BODY_SLOTS)[number];
@@ -21,7 +30,10 @@ const SPLIT_SHELL: readonly CarModel[] = ["na", "nc"];
 const WHOLE_SHELL: readonly CarModel[] = ["nb", "nd"];
 
 const stockPart = (fits?: readonly CarModel[]): BodyPart => ({
-  value: STOCK_BODY_PART, label: STRINGS.car.bodyPartNames.stock, model: null, fits,
+  value: STOCK_BODY_PART,
+  label: STRINGS.car.bodyPartNames.stock,
+  model: null,
+  fits,
 });
 
 const naStockPart = (slot: string): BodyPart => ({
@@ -33,94 +45,283 @@ const naStockPart = (slot: string): BodyPart => ({
 
 const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   bumperFront: [
-    naStockPart("bumper-front"), stockPart(WHOLE_SHELL),
+    naStockPart("bumper-front"),
+    stockPart(WHOLE_SHELL),
     { value: "ak", label: STRINGS.car.bodyPartNames.FrontBarAK, model: "/body/na/bumper-front/ak.glb", fits: ["na"] },
     { value: "bn", label: STRINGS.car.bodyPartNames.FrontBarBN, model: "/body/na/bumper-front/bn.glb", fits: ["na"] },
     { value: "hy", label: STRINGS.car.bodyPartNames.FrontBarHY, model: "/body/na/bumper-front/hy.glb", fits: ["na"] },
-    { value: "lip-1", label: STRINGS.car.bodyPartNames.FrontBarLip1, model: "/body/na/bumper-front/lip-1.glb", fits: ["na"] },
-    { value: "lip-2", label: STRINGS.car.bodyPartNames.FrontBarLip2, model: "/body/na/bumper-front/lip-2.glb", fits: ["na"] },
-    { value: "lip-3", label: STRINGS.car.bodyPartNames.FrontBarLip3, model: "/body/na/bumper-front/lip-3.glb", fits: ["na"] },
-    { value: "pitcrew", label: STRINGS.car.bodyPartNames.FrontBarPitcrew, model: "/body/na/bumper-front/pitcrew.glb", fits: ["na"] },
-    { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/bumper-front/wings-west.glb", fits: ["na"] },
-    { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/bumper-front/garage-vary-n.glb", fits: ["na"] },
-    { value: "mazdaspeed-type-2", label: STRINGS.car.bodyPartNames.MazdaspeedType2, model: "/body/na/bumper-front/mazdaspeed-type-2.glb", fits: ["na"] },
-    { value: "us-racing-sports", label: STRINGS.car.bodyPartNames.USRacingSports, model: "/body/na/bumper-front/us-racing-sports.glb", fits: ["na"] },
-    { value: "rs-active-1", label: STRINGS.car.bodyPartNames.RSActive1, model: "/body/na/bumper-front/rs-active-1.glb", fits: ["na"] },
-    { value: "rs-active-2", label: STRINGS.car.bodyPartNames.RSActive2, model: "/body/na/bumper-front/rs-active-2.glb", fits: ["na"] },
-    { value: "rs-active-3", label: STRINGS.car.bodyPartNames.RSActive3, model: "/body/na/bumper-front/rs-active-3.glb", fits: ["na"] },
-    { value: "dcuatro", label: STRINGS.car.bodyPartNames.DCuatro, model: "/body/na/bumper-front/dcuatro.glb", fits: ["na"] },
-    { value: "tbo-lip", label: STRINGS.car.bodyPartNames.TBOLip, model: "/body/na/bumper-front/tbo-lip.glb", fits: ["na"] },
+    {
+      value: "lip-1",
+      label: STRINGS.car.bodyPartNames.FrontBarLip1,
+      model: "/body/na/bumper-front/lip-1.glb",
+      fits: ["na"],
+    },
+    {
+      value: "lip-2",
+      label: STRINGS.car.bodyPartNames.FrontBarLip2,
+      model: "/body/na/bumper-front/lip-2.glb",
+      fits: ["na"],
+    },
+    {
+      value: "lip-3",
+      label: STRINGS.car.bodyPartNames.FrontBarLip3,
+      model: "/body/na/bumper-front/lip-3.glb",
+      fits: ["na"],
+    },
+    {
+      value: "pitcrew",
+      label: STRINGS.car.bodyPartNames.FrontBarPitcrew,
+      model: "/body/na/bumper-front/pitcrew.glb",
+      fits: ["na"],
+    },
+    {
+      value: "wings-west",
+      label: STRINGS.car.bodyPartNames.WingsWest,
+      model: "/body/na/bumper-front/wings-west.glb",
+      fits: ["na"],
+    },
+    {
+      value: "garage-vary-n",
+      label: STRINGS.car.bodyPartNames.GarageVaryN,
+      model: "/body/na/bumper-front/garage-vary-n.glb",
+      fits: ["na"],
+    },
+    {
+      value: "mazdaspeed-type-2",
+      label: STRINGS.car.bodyPartNames.MazdaspeedType2,
+      model: "/body/na/bumper-front/mazdaspeed-type-2.glb",
+      fits: ["na"],
+    },
+    {
+      value: "us-racing-sports",
+      label: STRINGS.car.bodyPartNames.USRacingSports,
+      model: "/body/na/bumper-front/us-racing-sports.glb",
+      fits: ["na"],
+    },
+    {
+      value: "rs-active-1",
+      label: STRINGS.car.bodyPartNames.RSActive1,
+      model: "/body/na/bumper-front/rs-active-1.glb",
+      fits: ["na"],
+    },
+    {
+      value: "rs-active-2",
+      label: STRINGS.car.bodyPartNames.RSActive2,
+      model: "/body/na/bumper-front/rs-active-2.glb",
+      fits: ["na"],
+    },
+    {
+      value: "rs-active-3",
+      label: STRINGS.car.bodyPartNames.RSActive3,
+      model: "/body/na/bumper-front/rs-active-3.glb",
+      fits: ["na"],
+    },
+    {
+      value: "dcuatro",
+      label: STRINGS.car.bodyPartNames.DCuatro,
+      model: "/body/na/bumper-front/dcuatro.glb",
+      fits: ["na"],
+    },
+    {
+      value: "tbo-lip",
+      label: STRINGS.car.bodyPartNames.TBOLip,
+      model: "/body/na/bumper-front/tbo-lip.glb",
+      fits: ["na"],
+    },
   ],
   bumperRear: [
-    naStockPart("bumper-rear"), stockPart(WHOLE_SHELL),
+    naStockPart("bumper-rear"),
+    stockPart(WHOLE_SHELL),
     { value: "bn", label: STRINGS.car.bodyPartNames.RearBarBN, model: "/body/na/bumper-rear/bn.glb", fits: ["na"] },
     { value: "cut", label: STRINGS.car.bodyPartNames.RearBarCut, model: "/body/na/bumper-rear/cut.glb", fits: ["na"] },
-    { value: "pitcrew", label: STRINGS.car.bodyPartNames.RearBarPitcrew, model: "/body/na/bumper-rear/pitcrew.glb", fits: ["na"] },
-    { value: "pitcrew-2", label: STRINGS.car.bodyPartNames.RearBarPitcrew2, model: "/body/na/bumper-rear/pitcrew-2.glb", fits: ["na"] },
-    { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/bumper-rear/wings-west.glb", fits: ["na"] },
-    { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/bumper-rear/garage-vary-n.glb", fits: ["na"] },
-    { value: "us-racing-sports", label: STRINGS.car.bodyPartNames.USRacingSports, model: "/body/na/bumper-rear/us-racing-sports.glb", fits: ["na"] },
-    { value: "rs-active-1", label: STRINGS.car.bodyPartNames.RSActive1, model: "/body/na/bumper-rear/rs-active-1.glb", fits: ["na"] },
+    {
+      value: "pitcrew",
+      label: STRINGS.car.bodyPartNames.RearBarPitcrew,
+      model: "/body/na/bumper-rear/pitcrew.glb",
+      fits: ["na"],
+    },
+    {
+      value: "pitcrew-2",
+      label: STRINGS.car.bodyPartNames.RearBarPitcrew2,
+      model: "/body/na/bumper-rear/pitcrew-2.glb",
+      fits: ["na"],
+    },
+    {
+      value: "wings-west",
+      label: STRINGS.car.bodyPartNames.WingsWest,
+      model: "/body/na/bumper-rear/wings-west.glb",
+      fits: ["na"],
+    },
+    {
+      value: "garage-vary-n",
+      label: STRINGS.car.bodyPartNames.GarageVaryN,
+      model: "/body/na/bumper-rear/garage-vary-n.glb",
+      fits: ["na"],
+    },
+    {
+      value: "us-racing-sports",
+      label: STRINGS.car.bodyPartNames.USRacingSports,
+      model: "/body/na/bumper-rear/us-racing-sports.glb",
+      fits: ["na"],
+    },
+    {
+      value: "rs-active-1",
+      label: STRINGS.car.bodyPartNames.RSActive1,
+      model: "/body/na/bumper-rear/rs-active-1.glb",
+      fits: ["na"],
+    },
   ],
   fendersFront: [
-    naStockPart("fenders-front"), stockPart(WHOLE_SHELL),
+    naStockPart("fenders-front"),
+    stockPart(WHOLE_SHELL),
     { value: "ak", label: STRINGS.car.bodyPartNames.GuardAK, model: "/body/na/fenders-front/ak.glb", fits: ["na"] },
-    { value: "lipped", label: STRINGS.car.bodyPartNames.GuardLipped, model: "/body/na/fenders-front/lipped.glb", fits: ["na"] },
+    {
+      value: "lipped",
+      label: STRINGS.car.bodyPartNames.GuardLipped,
+      model: "/body/na/fenders-front/lipped.glb",
+      fits: ["na"],
+    },
   ],
   flaresFront: [
     stockPart(),
-    { value: "standard", label: STRINGS.car.bodyPartNames.FrontFlare, model: "/body/na/flares-front/standard.glb", fits: ["na"] },
+    {
+      value: "standard",
+      label: STRINGS.car.bodyPartNames.FrontFlare,
+      model: "/body/na/flares-front/standard.glb",
+      fits: ["na"],
+    },
     { value: "ak", label: STRINGS.car.bodyPartNames.FrontFlareAK, model: "/body/na/flares-front/ak.glb", fits: ["na"] },
   ],
   flaresRear: [
     stockPart(),
-    { value: "standard", label: STRINGS.car.bodyPartNames.RearFlare, model: "/body/na/flares-rear/standard.glb", fits: ["na"] },
+    {
+      value: "standard",
+      label: STRINGS.car.bodyPartNames.RearFlare,
+      model: "/body/na/flares-rear/standard.glb",
+      fits: ["na"],
+    },
     { value: "ak", label: STRINGS.car.bodyPartNames.RearFlareAK, model: "/body/na/flares-rear/ak.glb", fits: ["na"] },
     { value: "bl", label: STRINGS.car.bodyPartNames.RearFlareBL, model: "/body/na/flares-rear/bl.glb", fits: ["na"] },
   ],
   skirts: [
-    naStockPart("skirts"), stockPart(WHOLE_SHELL),
+    naStockPart("skirts"),
+    stockPart(WHOLE_SHELL),
     { value: "ak", label: STRINGS.car.bodyPartNames.SideskirtsAK, model: "/body/na/skirts/ak.glb", fits: ["na"] },
     { value: "bn", label: STRINGS.car.bodyPartNames.SideskirtsBN, model: "/body/na/skirts/bn.glb", fits: ["na"] },
     { value: "fw", label: STRINGS.car.bodyPartNames.SideskirtsFW, model: "/body/na/skirts/fw.glb", fits: ["na"] },
-    { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/skirts/wings-west.glb", fits: ["na"] },
-    { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/skirts/garage-vary-n.glb", fits: ["na"] },
-    { value: "mazdaspeed-type-2", label: STRINGS.car.bodyPartNames.MazdaspeedType2, model: "/body/na/skirts/mazdaspeed-type-2.glb", fits: ["na"] },
-    { value: "us-racing-sports", label: STRINGS.car.bodyPartNames.USRacingSports, model: "/body/na/skirts/us-racing-sports.glb", fits: ["na"] },
-    { value: "rs-active", label: STRINGS.car.bodyPartNames.RSActive, model: "/body/na/skirts/rs-active.glb", fits: ["na"] },
+    {
+      value: "wings-west",
+      label: STRINGS.car.bodyPartNames.WingsWest,
+      model: "/body/na/skirts/wings-west.glb",
+      fits: ["na"],
+    },
+    {
+      value: "garage-vary-n",
+      label: STRINGS.car.bodyPartNames.GarageVaryN,
+      model: "/body/na/skirts/garage-vary-n.glb",
+      fits: ["na"],
+    },
+    {
+      value: "mazdaspeed-type-2",
+      label: STRINGS.car.bodyPartNames.MazdaspeedType2,
+      model: "/body/na/skirts/mazdaspeed-type-2.glb",
+      fits: ["na"],
+    },
+    {
+      value: "us-racing-sports",
+      label: STRINGS.car.bodyPartNames.USRacingSports,
+      model: "/body/na/skirts/us-racing-sports.glb",
+      fits: ["na"],
+    },
+    {
+      value: "rs-active",
+      label: STRINGS.car.bodyPartNames.RSActive,
+      model: "/body/na/skirts/rs-active.glb",
+      fits: ["na"],
+    },
   ],
   roof: [
-    naStockPart("roof"), stockPart(WHOLE_SHELL),
+    naStockPart("roof"),
+    stockPart(WHOLE_SHELL),
     { value: "oem", label: STRINGS.car.bodyPartNames.RoofOEM, model: "/body/na/roof/oem.glb", fits: ["na"] },
     { value: "pc", label: STRINGS.car.bodyPartNames.RoofPC, model: "/body/na/roof/pc.glb", fits: ["na"] },
-    { value: "fastback", label: STRINGS.car.bodyPartNames.RoofFastback, model: "/body/na/roof/fastback.glb", fits: ["na"] },
+    {
+      value: "fastback",
+      label: STRINGS.car.bodyPartNames.RoofFastback,
+      model: "/body/na/roof/fastback.glb",
+      fits: ["na"],
+    },
   ],
   wing: [
     stockPart(),
-    { value: "ducktail", label: STRINGS.car.bodyPartNames.SpoilerDuck, model: "/body/na/wing/ducktail.glb", fits: ["na"] },
+    {
+      value: "ducktail",
+      label: STRINGS.car.bodyPartNames.SpoilerDuck,
+      model: "/body/na/wing/ducktail.glb",
+      fits: ["na"],
+    },
     { value: "lip-1", label: STRINGS.car.bodyPartNames.SpoilerLip1, model: "/body/na/wing/lip-1.glb", fits: ["na"] },
-    { value: "mazdaspeed-type-2", label: STRINGS.car.bodyPartNames.MazdaspeedType2, model: "/body/na/wing/mazdaspeed-type-2.glb", fits: ["na"] },
-    { value: "us-racing-sports", label: STRINGS.car.bodyPartNames.USRacingSports, model: "/body/na/wing/us-racing-sports.glb", fits: ["na"] },
-    { value: "rs-active-1", label: STRINGS.car.bodyPartNames.RSActive1, model: "/body/na/wing/rs-active-1.glb", fits: ["na"] },
+    {
+      value: "mazdaspeed-type-2",
+      label: STRINGS.car.bodyPartNames.MazdaspeedType2,
+      model: "/body/na/wing/mazdaspeed-type-2.glb",
+      fits: ["na"],
+    },
+    {
+      value: "us-racing-sports",
+      label: STRINGS.car.bodyPartNames.USRacingSports,
+      model: "/body/na/wing/us-racing-sports.glb",
+      fits: ["na"],
+    },
+    {
+      value: "rs-active-1",
+      label: STRINGS.car.bodyPartNames.RSActive1,
+      model: "/body/na/wing/rs-active-1.glb",
+      fits: ["na"],
+    },
   ],
   headlights: [
     stockPart(),
-    { value: "pitcrew", label: STRINGS.car.bodyPartNames.HeadlightsPitcrew, model: "/body/na/headlights/pitcrew.glb", fits: ["na"] },
+    {
+      value: "pitcrew",
+      label: STRINGS.car.bodyPartNames.HeadlightsPitcrew,
+      model: "/body/na/headlights/pitcrew.glb",
+      fits: ["na"],
+    },
   ],
   rack: [
     stockPart(),
     { value: "luggage", label: STRINGS.car.bodyPartNames.Rack, model: "/body/na/rack/luggage.glb", fits: ["na"] },
   ],
   mirrors: [
-    naStockPart("mirrors"), stockPart(WHOLE_SHELL),
-    { value: "vitaloni-california", label: STRINGS.car.bodyPartNames.VitaloniCalifornia, model: "/body/na/mirrors/vitaloni-california.glb", fits: ["na"] },
-    { value: "vitaloni-california-black", label: STRINGS.car.bodyPartNames.VitaloniCaliforniaBlack, model: "/body/na/mirrors/vitaloni-california-black.glb", fits: ["na"] },
-    { value: "vitaloni-california-chrome", label: STRINGS.car.bodyPartNames.VitaloniCaliforniaChrome, model: "/body/na/mirrors/vitaloni-california-chrome.glb", fits: ["na"] },
+    naStockPart("mirrors"),
+    stockPart(WHOLE_SHELL),
+    {
+      value: "vitaloni-california",
+      label: STRINGS.car.bodyPartNames.VitaloniCalifornia,
+      model: "/body/na/mirrors/vitaloni-california.glb",
+      fits: ["na"],
+    },
+    {
+      value: "vitaloni-california-black",
+      label: STRINGS.car.bodyPartNames.VitaloniCaliforniaBlack,
+      model: "/body/na/mirrors/vitaloni-california-black.glb",
+      fits: ["na"],
+    },
+    {
+      value: "vitaloni-california-chrome",
+      label: STRINGS.car.bodyPartNames.VitaloniCaliforniaChrome,
+      model: "/body/na/mirrors/vitaloni-california-chrome.glb",
+      fits: ["na"],
+    },
   ],
 };
 
 const SHELL_MODELS: Record<CarModel, string> = {
-  na: "/na_render.glb", nb: "/nb_render.glb", nc: "/na_render.glb", nd: "/nd_render.glb",
+  na: "/na_render.glb",
+  nb: "/nb_render.glb",
+  nc: "/na_render.glb",
+  nd: "/nd_render.glb",
 };
 
 export const DEFAULT_BODY_PARTS: BodyParts = Object.fromEntries(
@@ -135,13 +336,19 @@ export function shellModelPath(model: CarModel): string {
 // hidden, so turning a part on is a one-line change here. Stock is always available.
 const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
   bumperFront: [
-    "bn", "wings-west", "garage-vary-n", "mazdaspeed-type-2", "us-racing-sports",
-    "rs-active-1", "rs-active-2", "rs-active-3", "dcuatro", "tbo-lip",
+    "bn",
+    "wings-west",
+    "garage-vary-n",
+    "mazdaspeed-type-2",
+    "us-racing-sports",
+    "rs-active-1",
+    "rs-active-2",
+    "rs-active-3",
+    "dcuatro",
+    "tbo-lip",
   ],
   bumperRear: ["bn", "wings-west", "garage-vary-n", "us-racing-sports", "rs-active-1"],
-  skirts: [
-    "bn", "wings-west", "garage-vary-n", "mazdaspeed-type-2", "us-racing-sports", "rs-active",
-  ],
+  skirts: ["bn", "wings-west", "garage-vary-n", "mazdaspeed-type-2", "us-racing-sports", "rs-active"],
   wing: ["lip-1", "mazdaspeed-type-2", "us-racing-sports", "rs-active-1"],
   mirrors: ["vitaloni-california", "vitaloni-california-black", "vitaloni-california-chrome"],
 };
@@ -150,9 +357,7 @@ const isReleased = (slot: BodySlot, part: BodyPart) =>
   part.value === STOCK_BODY_PART || (RELEASED[slot] ?? []).includes(part.value);
 
 export function bodyPartsFor(model: CarModel, slot: BodySlot): readonly BodyPart[] {
-  return BODY_PARTS[slot].filter(
-    (part) => (!part.fits || part.fits.includes(model)) && isReleased(slot, part),
-  );
+  return BODY_PARTS[slot].filter((part) => (!part.fits || part.fits.includes(model)) && isReleased(slot, part));
 }
 
 export function slotsWithChoices(model: CarModel): readonly BodySlot[] {
@@ -187,7 +392,11 @@ export function resolveBodyParts(
     resolved.bumperFront = "pitcrew";
     resolved.headlights = "pitcrew";
   }
-  if (selection && (selection.slot === "rack" || selection.slot === "wing") && resolved[selection.slot] !== STOCK_BODY_PART) {
+  if (
+    selection &&
+    (selection.slot === "rack" || selection.slot === "wing") &&
+    resolved[selection.slot] !== STOCK_BODY_PART
+  ) {
     resolved.roof = STOCK_BODY_PART;
   }
   if (resolved.roof === "fastback") {

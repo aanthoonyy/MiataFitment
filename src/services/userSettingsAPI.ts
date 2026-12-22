@@ -23,10 +23,7 @@ export async function getUserSettings(userId: string): Promise<UserSettings | nu
   };
 }
 
-export async function saveUserSettings(args: {
-  userId: string;
-  metric: boolean;
-}): Promise<UserSettings> {
+export async function saveUserSettings(args: { userId: string; metric: boolean }): Promise<UserSettings> {
   const { userId, metric } = args;
 
   const { data, error } = await supabase
@@ -36,7 +33,7 @@ export async function saveUserSettings(args: {
         user_id: userId,
         metric,
       },
-      { onConflict: "user_id" }
+      { onConflict: "user_id" },
     )
     .select("id,user_id,metric")
     .single();

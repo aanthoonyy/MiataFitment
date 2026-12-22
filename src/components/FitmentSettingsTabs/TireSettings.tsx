@@ -1,10 +1,7 @@
 import { SettingsCard } from "@/components/ui/settings-card";
 import { useFitmentStore } from "@/stores";
 import { BuyPartsButton } from "@/components/BuyWheelButton";
-import {
-  TIRE_WIDTH_RANGE_MM,
-  TIRE_ASPECT_RANGE_PERCENT,
-} from "@/constants/settingRanges";
+import { TIRE_WIDTH_RANGE_MM, TIRE_ASPECT_RANGE_PERCENT } from "@/constants/settingRanges";
 import AxleNumberFields, { type AxleFieldSpec } from "./AxleNumberFields";
 import MatchFrontToggle from "./MatchFrontToggle";
 import ResetFitmentButton from "./ResetFitmentButton";
@@ -33,17 +30,11 @@ const TireSettings = () => {
 
   // The shop link quotes both axles, so it needs the wheel diameters too.
   const frontWidth = useFitmentStore((state) => state.settings.frontTireWidthMm);
-  const frontRatio = useFitmentStore(
-    (state) => state.settings.frontTireAspectRatio,
-  );
-  const frontDiameter = useFitmentStore(
-    (state) => state.settings.frontWheelDiameterIn,
-  );
+  const frontRatio = useFitmentStore((state) => state.settings.frontTireAspectRatio);
+  const frontDiameter = useFitmentStore((state) => state.settings.frontWheelDiameterIn);
   const rearWidth = useFitmentStore((state) => state.settings.rearTireWidthMm);
   const rearRatio = useFitmentStore((state) => state.settings.rearTireAspectRatio);
-  const rearDiameter = useFitmentStore(
-    (state) => state.settings.rearWheelDiameterIn,
-  );
+  const rearDiameter = useFitmentStore((state) => state.settings.rearWheelDiameterIn);
 
   return (
     <>
@@ -55,19 +46,9 @@ const TireSettings = () => {
         <SettingsCard
           title={STRINGS.tires.rearTitle}
           dimmed={matchTires}
-          action={
-            <MatchFrontToggle
-              id="match-tires"
-              checked={matchTires}
-              onChange={setMatchTires}
-            />
-          }
+          action={<MatchFrontToggle id="match-tires" checked={matchTires} onChange={setMatchTires} />}
         >
-          <AxleNumberFields
-            axle="rear"
-            fields={TIRE_FIELDS}
-            disabled={matchTires}
-          />
+          <AxleNumberFields axle="rear" fields={TIRE_FIELDS} disabled={matchTires} />
         </SettingsCard>
       </div>
 

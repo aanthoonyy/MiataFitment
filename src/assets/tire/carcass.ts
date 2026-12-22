@@ -69,69 +69,51 @@ const smoothstep = (t: number) => t * t * (3 - 2 * t);
 // radius climbs linearly with h, a linear width against h is a dead straight
 // line in section -- so tautness really does straighten the sidewall rather
 // than just redistributing where it curves.
-export const tautEase = (u: number, taut: number) =>
-    THREE.MathUtils.lerp(smoothstep(u), u, taut);
-export const tautEaseSlope = (u: number, taut: number) =>
-    THREE.MathUtils.lerp(6 * u * (1 - u), 1, taut);
+export const tautEase = (u: number, taut: number) => THREE.MathUtils.lerp(smoothstep(u), u, taut);
+export const tautEaseSlope = (u: number, taut: number) => THREE.MathUtils.lerp(6 * u * (1 - u), 1, taut);
 
 // --- the carcass -----------------------------------------------------------
 
 function theoreticalRimIn(nominalSectionWidth: number, tireAspectRatio: number): number {
-    const ratio =
-        tireAspectRatio < LOW_PROFILE_BELOW_ASPECT ? LOW_PROFILE_RIM_RATIO : THEORETICAL_RIM_RATIO;
-    return nominalSectionWidth * ratio;
+  const ratio = tireAspectRatio < LOW_PROFILE_BELOW_ASPECT ? LOW_PROFILE_RIM_RATIO : THEORETICAL_RIM_RATIO;
+  return nominalSectionWidth * ratio;
 }
 
-export function mountCarcass(
-    tireWidthMm: number,
-    tireAspectRatio: number,
-    wheelWidthIn: number,
-): Carcass {
-    const nominalSectionWidth = mmToInches(tireWidthMm);
-    const measuringRim = Math.max(
-        MIN_MEASURING_RIM,
-        nominalSectionWidth - MEASURING_RIM_DROP,
-    );
-    // Positive when mounted wider than the tire was measured on: stretch.
-    const rimDelta = wheelWidthIn - measuringRim;
-    const widerThanQuotedRim = wheelWidthIn - theoreticalRimIn(nominalSectionWidth, tireAspectRatio);
+export function mountCarcass(tireWidthMm: number, tireAspectRatio: number, wheelWidthIn: number): Carcass {
+  const nominalSectionWidth = mmToInches(tireWidthMm);
+  const measuringRim = Math.max(MIN_MEASURING_RIM, nominalSectionWidth - MEASURING_RIM_DROP);
+  // Positive when mounted wider than the tire was measured on: stretch.
+  const rimDelta = wheelWidthIn - measuringRim;
+  const widerThanQuotedRim = wheelWidthIn - theoreticalRimIn(nominalSectionWidth, tireAspectRatio);
 
-    const beadHalfWidth = wheelWidthIn / 2;
-    // However hard it is stretched, the rubber is clamped to the flanges at the bead,
-    // so it can't be narrower than the rim there.
-    const sectionHalfWidth = Math.max(
-        (nominalSectionWidth + widerThanQuotedRim * SECTION_WIDTH_PER_RIM_INCH) / 2,
-        beadHalfWidth,
-    );
-    // Off the nominal width, not the mounted one, so the contact patch stays
-    // put while the rim pulls the sidewalls out from under it. That gap is the
-    // whole visual of stretch.
-    const treadLift = THREE.MathUtils.clamp(
-        rimDelta * TREAD_LIFT_PER_RIM_INCH,
-        0,
-        MAX_TREAD_LIFT,
-    );
-    return {
-        nominalSectionWidth,
-        beadHalfWidth,
-        sectionHalfWidth,
-        treadHalfWidth: Math.min(
-            ((nominalSectionWidth * TREAD_WIDTH_RATIO) / 2) * (1 - treadLift),
-            sectionHalfWidth * MAX_TREAD_TO_SECTION,
-        ),
-        bulgeHeight: THREE.MathUtils.clamp(
-            NEUTRAL_BULGE_HEIGHT - rimDelta * BULGE_HEIGHT_PER_RIM_INCH,
-            MIN_BULGE_HEIGHT,
-            MAX_BULGE_HEIGHT,
-        ),
-        // Only stretch pulls the sidewall taut. Squeezing a tire onto a narrow
-        // rim leaves the cords slack, so the belly stays.
-        taut: THREE.MathUtils.clamp(
-            rimDelta * SIDEWALL_TAUT_PER_RIM_INCH,
-            0,
-            MAX_SIDEWALL_TAUT,
-        ),
-    };
+  const beadHalfWidth = wheelWidthIn / 2;
+  // However hard it is stretched, the rubber is clamped to the flanges at the bead,
+  // so it can't be narrower than the rim there.
+  const sectionHalfWidth = Math.max(
+    (nominalSectionWidth + widerThanQuotedRim * SECTION_WIDTH_PER_RIM_INCH) / 2,
+    beadHalfWidth,
+  );
+  // Off the nominal width, not the mounted one, so the contact patch stays
+  // put while the rim pulls the sidewalls out from under it. That gap is the
+  // whole visual of stretch.
+  const treadLift = THREE.MathUtils.clamp(rimDelta * TREAD_LIFT_PER_RIM_INCH, 0, MAX_TREAD_LIFT);
+  return {
+    nominalSectionWidth,
+    beadHalfWidth,
+    sectionHalfWidth,
+    treadHalfWidth: Math.min(
+      ((nominalSectionWidth * TREAD_WIDTH_RATIO) / 2) * (1 - treadLift),
+      sectionHalfWidth * MAX_TREAD_TO_SECTION,
+    ),
+    bulgeHeight: THREE.MathUtils.clamp(
+      NEUTRAL_BULGE_HEIGHT - rimDelta * BULGE_HEIGHT_PER_RIM_INCH,
+      MIN_BULGE_HEIGHT,
+      MAX_BULGE_HEIGHT,
+    ),
+    // Only stretch pulls the sidewall taut. Squeezing a tire onto a narrow
+    // rim leaves the cords slack, so the belly stays.
+    taut: THREE.MathUtils.clamp(rimDelta * SIDEWALL_TAUT_PER_RIM_INCH, 0, MAX_SIDEWALL_TAUT),
+  };
 }
 
 // Half width of the carcass at height h up the sidewall, 0 at the bead and 1 at
@@ -144,18 +126,13 @@ export function mountCarcass(
 // The hook off the bead stays round however hard the tire is pulled: that part
 // is the carcass wrapping the flange, not membrane under tension.
 export function sidewallHalfWidthAt(h: number, carcass: Carcass) {
-    const { beadHalfWidth, sectionHalfWidth, treadHalfWidth, bulgeHeight } =
-        carcass;
-    if (h <= bulgeHeight) {
-        return THREE.MathUtils.lerp(
-            beadHalfWidth,
-            sectionHalfWidth,
-            smoothstep(h / bulgeHeight),
-        );
-    }
-    return THREE.MathUtils.lerp(
-        sectionHalfWidth,
-        treadHalfWidth,
-        tautEase((h - bulgeHeight) / (1 - bulgeHeight), carcass.taut),
-    );
+  const { beadHalfWidth, sectionHalfWidth, treadHalfWidth, bulgeHeight } = carcass;
+  if (h <= bulgeHeight) {
+    return THREE.MathUtils.lerp(beadHalfWidth, sectionHalfWidth, smoothstep(h / bulgeHeight));
+  }
+  return THREE.MathUtils.lerp(
+    sectionHalfWidth,
+    treadHalfWidth,
+    tautEase((h - bulgeHeight) / (1 - bulgeHeight), carcass.taut),
+  );
 }

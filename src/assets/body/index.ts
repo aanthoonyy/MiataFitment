@@ -22,7 +22,8 @@ function paintModel(object: THREE.Object3D, paint: CarPaint) {
   object.traverse((child) => {
     if (!(child instanceof THREE.Mesh)) return;
     for (const material of Array.isArray(child.material) ? child.material : [child.material]) {
-      if (!(material instanceof THREE.MeshStandardMaterial) || !material.name.startsWith(PAINT_MATERIAL_PREFIX)) continue;
+      if (!(material instanceof THREE.MeshStandardMaterial) || !material.name.startsWith(PAINT_MATERIAL_PREFIX))
+        continue;
       if (!authoredFinish.has(material)) {
         authoredFinish.set(material, { metalness: material.metalness, roughness: material.roughness });
       }
@@ -37,7 +38,10 @@ function paintModel(object: THREE.Object3D, paint: CarPaint) {
 function desiredPaths(model: CarModel, appearance: CarAppearance): Map<string, string | null> {
   return new Map([
     ["shell", shellModelPath(model)],
-    ...BODY_SLOTS.map((slot): [string, string | null] => [slot, bodyPartModelPath(model, slot, appearance.parts[slot])]),
+    ...BODY_SLOTS.map((slot): [string, string | null] => [
+      slot,
+      bodyPartModelPath(model, slot, appearance.parts[slot]),
+    ]),
   ]);
 }
 
@@ -89,9 +93,13 @@ export function createCarBody(
       return;
     }
     reportStatus("loading");
-    const results = await Promise.allSettled(changed.map(async ([slot, path]) => ({
-      slot, path, object: path ? (await loader.loadAsync(path)).scene : null,
-    })));
+    const results = await Promise.allSettled(
+      changed.map(async ([slot, path]) => ({
+        slot,
+        path,
+        object: path ? (await loader.loadAsync(path)).scene : null,
+      })),
+    );
     const failure = results.find((result) => result.status === "rejected");
     if (disposed || request !== generation || failure) {
       for (const result of results) {

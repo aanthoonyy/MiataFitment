@@ -8,9 +8,7 @@ import { isCarModel } from "@/constants/wheelPositions";
 const SETTINGS_KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[];
 
 function record(input: unknown): Record<string, unknown> {
-  return input !== null && typeof input === "object" && !Array.isArray(input)
-    ? input as Record<string, unknown>
-    : {};
+  return input !== null && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
 }
 
 function finiteNumber(value: unknown): number | undefined {

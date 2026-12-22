@@ -38,13 +38,22 @@ interface ShellMeasurements {
 // carry the hub 5 mm further out per side than the NA's. Its flush wheel is set so the same
 // rear wheel pokes 5 mm less than on an NA, an owner's estimate nobody has measured.
 const NA_SPECS: ChassisSpecs = {
-  wheelbaseMm: 2265, trackMm: { front: 1410, rear: 1428 }, trackWheelOffsetMm: 45, flushWheel: { widthIn: 8, offsetMm: 20 },
+  wheelbaseMm: 2265,
+  trackMm: { front: 1410, rear: 1428 },
+  trackWheelOffsetMm: 45,
+  flushWheel: { widthIn: 8, offsetMm: 20 },
 };
 const NB_SPECS: ChassisSpecs = {
-  wheelbaseMm: 2265, trackMm: { front: 1405, rear: 1438 }, trackWheelOffsetMm: 45, flushWheel: { widthIn: 8, offsetMm: 16 },
+  wheelbaseMm: 2265,
+  trackMm: { front: 1405, rear: 1438 },
+  trackWheelOffsetMm: 45,
+  flushWheel: { widthIn: 8, offsetMm: 16 },
 };
 const ND_SPECS: ChassisSpecs = {
-  wheelbaseMm: 2310, trackMm: { front: 1495, rear: 1505 }, trackWheelOffsetMm: 45, flushWheel: { widthIn: 8, offsetMm: 35 },
+  wheelbaseMm: 2310,
+  trackMm: { front: 1495, rear: 1505 },
+  trackWheelOffsetMm: 45,
+  flushWheel: { widthIn: 8, offsetMm: 35 },
 };
 
 const NA_SHELL: ShellMeasurements = {

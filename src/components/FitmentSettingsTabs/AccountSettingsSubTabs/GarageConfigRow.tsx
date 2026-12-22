@@ -3,11 +3,7 @@ import { SavedConfig } from "@/types/garage";
 import { payloadToPreview } from "@/utils/garagePayload";
 import { STRINGS } from "@/i18n/strings";
 
-export function ConfigRow(props: {
-  config: SavedConfig;
-  onLoad: () => void;
-  onDelete: () => void;
-}) {
+export function ConfigRow(props: { config: SavedConfig; onLoad: () => void; onDelete: () => void }) {
   const { config: c, onLoad, onDelete } = props;
 
   const derivedPreview = payloadToPreview(c.payload);
@@ -19,10 +15,8 @@ export function ConfigRow(props: {
           <div className="truncate text-sm font-medium">{c.name}</div>
         </div>
 
-    {derivedPreview ? (
-          <div className="mt-1 line-clamp-2 text-xs text-muted-foreground">
-            {derivedPreview}
-          </div>
+        {derivedPreview ? (
+          <div className="mt-1 line-clamp-2 text-xs text-muted-foreground">{derivedPreview}</div>
         ) : null}
       </div>
 

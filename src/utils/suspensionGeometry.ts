@@ -55,14 +55,9 @@ const CAMBER_CURVE: Record<Axle, readonly [number, number, number]> = {
   rear: [-0.07764, 2.73651, -24.17385],
 };
 
-export function camberFromHubToFender(
-  axle: Axle,
-  hubToFenderIn: number,
-): number {
+export function camberFromHubToFender(axle: Axle, hubToFenderIn: number): number {
   const [square, linear, constant] = CAMBER_CURVE[axle];
-  return (
-    square * hubToFenderIn * hubToFenderIn + linear * hubToFenderIn + constant
-  );
+  return square * hubToFenderIn * hubToFenderIn + linear * hubToFenderIn + constant;
 }
 
 // The fits keep steepening past any height a real car reaches. Lowered NAs with alignment

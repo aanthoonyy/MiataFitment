@@ -1,10 +1,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-export function setUpLighting(
-  scene: THREE.Scene,
-  renderer: THREE.WebGLRenderer,
-): () => void {
+export function setUpLighting(scene: THREE.Scene, renderer: THREE.WebGLRenderer): () => void {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
   scene.environment = envRT.texture;

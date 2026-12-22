@@ -11,23 +11,18 @@ import type { Settings } from "@/types/settings";
 // Deliberately not routed through calculateWheelPosition, which clamps camberDeg
 // to the slider's range. Mid-bounce camberDeg can legitimately leave that range.
 export function bounceCornerRotation(
-    corner: WheelPosition,
-    settings: Settings,
-    model: CarModel,
-    bodyDropIn: number,
+  corner: WheelPosition,
+  settings: Settings,
+  model: CarModel,
+  bodyDropIn: number,
 ): WheelRotation {
-    const axle = axleOf(corner);
+  const axle = axleOf(corner);
 
-    const {
-        camberDeg,
-        toeRad,
-        rideHeightFt,
-    } = axleSettings(corner, settings);
+  const { camberDeg, toeRad, rideHeightFt } = axleSettings(corner, settings);
 
-    const hubToFenderRestIn = hubToFenderAtRest(model, axle, rideHeightFt);
-    const camberDeltaDeg =
-        camberFromHubToFender(axle, hubToFenderRestIn - bodyDropIn) -
-        camberFromHubToFender(axle, hubToFenderRestIn);
+  const hubToFenderRestIn = hubToFenderAtRest(model, axle, rideHeightFt);
+  const camberDeltaDeg =
+    camberFromHubToFender(axle, hubToFenderRestIn - bodyDropIn) - camberFromHubToFender(axle, hubToFenderRestIn);
 
-    return wheelRotation(corner, camberDeg + camberDeltaDeg, toeRad);
+  return wheelRotation(corner, camberDeg + camberDeltaDeg, toeRad);
 }

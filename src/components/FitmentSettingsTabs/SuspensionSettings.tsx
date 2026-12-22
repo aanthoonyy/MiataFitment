@@ -30,8 +30,7 @@ type Range = { min: number; max: number; step: number };
 const MM_DECIMALS = 2;
 const INCH_DECIMALS = 2;
 
-const snapToStep = (value: number, step: number) =>
-  Math.round(value / step) * step;
+const snapToStep = (value: number, step: number) => Math.round(value / step) * step;
 
 const AlignmentSlider = ({
   id,
