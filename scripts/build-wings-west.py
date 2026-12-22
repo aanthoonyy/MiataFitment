@@ -18,7 +18,13 @@ from kit_panels import (  # noqa: E402
 )
 from skirt_panels import BODY_LINE, DOOR_SILL, SEAT, add_skirts, end_panel, line, ramp, rises_to, scooped, section, upper_of  # noqa: E402
 
-VALANCE_BOTTOM_Z = -20.0
+# The rear face as (z, offset from the stock plan curve): it rolls under with the stock bumper, then
+# turns out to a thin lip that stays inside the moulding above it.
+REAR_FACE = [(-5, 0), (-8, 0), (-9.5, -.05), (-11.4, -.4), (-13.2, -1.2), (-14.8, -2.1), (-15.9, -2.45), (-16.8, -2.2), (-17.6, -1.8), (-18.2, -1.75), (-20, -2.3)]
+# Beside the wheel the stock side is flatter, so only this share of that shape is left.
+REAR_SHAPE_AT_ARCH = .7
+REAR_SPACING = (.8, .3)
+REAR_BOTTOM_Z, REAR_END_BOTTOM_Z = -18.75, -18.55
 
 # Heights, stations and offsets are measured from Wings West's own photo of the front lip, by fitting
 # its camera to the headlights, side marker and bumper line. Stations run along the bumper.
@@ -52,18 +58,7 @@ SLOPE_TIPS = (41.5, 98.8)
 FOLD_WIDTH, FOLD_DEPTH = 3.0, 1.2
 
 
-def valance_surface(plan, projection, forward):
-    def surface(s, z):
-        point, normal = plan(s)
-        # The lip projects fully across the nose or tail and fades along the sides.
-        facing = .35 + .65 * smoothstep(np.abs(normal[:, 1]) * 1.3)
-        flat = point + normal * projection(z, facing)[:, None]
-        # Run right to left at the front so both ends of the car face outwards.
-        return np.stack([flat[:, 0] * -forward, flat[:, 1], z], axis=1)
-    return surface
-
-
-def front_curve(knots, softness):
+def face_curve(knots, softness):
     """A smooth offset(z) through (z, offset) knots; a smaller softness keeps a crisper line."""
     heights, offsets = np.array(sorted(knots)).T
     grid = np.arange(heights[0] - 2, heights[-1] + 2, .05)
@@ -71,16 +66,17 @@ def front_curve(knots, softness):
     return lambda z: np.interp(z, grid, smooth)
 
 
-def front_surface(plan, offset):
-    """The stock front's plan curve moved outwards by offset(distance along the bumper, z)."""
+def bumper_surface(plan, offset, forward=1):
+    """A stock bumper's plan curve moved outwards by offset(distance along the bumper, z)."""
     def surface(s, z):
         point, normal = plan(s)
         flat = point + normal * offset(np.abs(s), z)[:, None]
-        return np.stack([-flat[:, 0], flat[:, 1], z], axis=1)
+        # Run right to left at the front so both ends of the car face outwards.
+        return np.stack([flat[:, 0] * -forward, flat[:, 1], z], axis=1)
     return surface
 
 
-def front_offset(s, z, face=front_curve(FRONT_FACE, .3)):
+def front_offset(s, z, face=face_curve(FRONT_FACE, .3)):
     return face(z) * (1 - (1 - FACE_SHAPE_AT_ARCH) * smoothstep((s - 27) / 13))
 
 
@@ -101,17 +97,14 @@ def duct_pocket(name, collection, plan, side, materials):
     painted = [(15.1, top_z), (top_s, top_z), (low_s, low_z), (23.7, DUCT_MESH_LOW_Z), (22.6, -16.3), (14.2, -17.1)]
     mesh = [(top_s - .5, top_z + .2), (low_s - .5, low_z - .3), (24, low_z - .3), (24.6, top_z + .2)]
     painted, mesh = (rounded_loop([(side * s, z) for s, z in loop], .08) for loop in (painted, mesh))
-    panel(f'{collection.name}_{name}Pocket', collection, front_surface(plan, pocket_offset), painted, [],
+    panel(f'{collection.name}_{name}Pocket', collection, bumper_surface(plan, pocket_offset), painted, [],
           materials['paint'], .3, spacing=(.3, .2), edge=Edge(radius=.05, clearance=.12))
-    behind = front_surface(plan, lambda s, z: front_offset(s, z) - DUCT_POCKET_DEPTH + .7)
+    behind = bumper_surface(plan, lambda s, z: front_offset(s, z) - DUCT_POCKET_DEPTH + .7)
     grille(f'{collection.name}_{name}', collection, behind, mesh, materials)
 
 
-def rear_projection(z, facing):
-    # Follow the stock bumper's inward roll before kicking out into the lower lip.
-    tuck = -.95 * smoothstep((REAR_TOP_Z - z) / 11)
-    lip = 1.35 * smoothstep((-z - 16.5) / 1.4) - .4 * smoothstep((-z - 19.0) / 1.2)
-    return tuck + lip * facing
+def rear_offset(s, z, face=face_curve(REAR_FACE, .3)):
+    return face(z) * (1 - (1 - REAR_SHAPE_AT_ARCH) * smoothstep((s - 24) / 13))
 
 
 def side_markers(collection, plan, surface, center_y, center_z, material, softness=.4):
@@ -128,7 +121,7 @@ def front_bumper(collection, materials):
     for obj in [obj for obj in collection.objects if 'Lamp_Amber' in obj.name]:
         bpy.data.objects.remove(obj, do_unlink=True)
     plan = bumper_plan('bumper-front', -9.5, 1, 132.5)
-    surface = front_surface(plan, front_offset)
+    surface = bumper_surface(plan, front_offset)
     openings = [
         rounded_loop(FRONT_MOUTH, .4),
         rounded_loop(DUCT_POCKET, .5),
@@ -148,12 +141,16 @@ def front_bumper(collection, materials):
 def rear_bumper(collection, materials):
     clone_stock('bumper-rear', collection, REAR_TOP_Z)
     plan = bumper_plan('bumper-rear', -7.5, -1, 13.0)
-    surface = valance_surface(plan, rear_projection, -1)
+    surface = bumper_surface(plan, rear_offset, -1)
     exhaust = station_at(plan, 0, 18)
     angles = np.linspace(math.pi, 0, 25)
-    notch = [(exhaust + 2.8 * math.cos(a), VALANCE_BOTTOM_Z + 2.7 * math.sin(a)) for a in angles]
-    outline = valance_outline(plan, REAR_TOP_Z, VALANCE_BOTTOM_Z, REAR_ARCH, notch)
-    panel(collection.name + '_LowerValance', collection, surface, outline, [], materials['paint'], 1.2)
+    notch = [(exhaust + 2.8 * math.cos(a), REAR_BOTTOM_Z + 2.7 * math.sin(a)) for a in angles]
+    reach = station_at(plan, 1, REAR_ARCH[0][1])
+    ends = [(s, REAR_BOTTOM_Z + (REAR_END_BOTTOM_Z - REAR_BOTTOM_Z) * smoothstep((s - 23) / 14)) for s in np.linspace(23, reach - 1, 16)]
+    left = [(-s, z) for s, z in ends[::-1]]
+    outline = valance_outline(plan, REAR_TOP_Z, REAR_END_BOTTOM_Z, REAR_ARCH, [*left, *notch, *ends])
+    panel(collection.name + '_LowerValance', collection, surface, outline, [], materials['paint'], 2.4,
+          spacing=REAR_SPACING, edge=FRONT_EDGE)
     side_markers(collection, plan, surface, 7.5, -9.6, materials['tail'])
 
 
