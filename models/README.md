@@ -279,6 +279,32 @@ References: [option catalogue](https://www.instagram.com/p/DJSM59HBH-D/),
 [R package lip](https://mossmiata.com/1990-1997-mx-5-miata/900-969-r-package-front-air-dam),
 [TRAP wing](https://www.instagram.com/p/DBpBXQ7T2rx/)
 
+## Le Mans kit and 101 Narrow front bumper
+
+`scripts/build-le-mans.py` builds the nose, side sills and rear bumper of the "Finish Line" dealer
+kit worn by Mazda UK's 24 MX-5 Le Mans cars of 1991, without their livery. It is measured from
+eight photos of one car, by fitting each camera to the car's lights and body lines. The nose keeps
+the stock turn signals and side markers. The rear bumper has that car's single
+round exhaust tip, but red sidelights like the other kits where the car's are amber, and no rear
+fog lamp.
+
+`scripts/build-hundred-one.py` builds a front bumper after Garage Hundred One's "Narrow", from the
+shop's photos of the bare bumper and of one car wearing it. It has no side markers, and the black
+splitter on that car isn't part of it. The photos show no side view, so the corner's depth is an
+estimate. Unlike the M2 1001 front, its mouth reaches almost to the corners and falls in a painted
+scoop, and it has brake ducts where the 1001 has fog lamps.
+
+Both scripts share `scripts/nose_panels.py`, which cuts scooped openings into a bumper skin.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-le-mans.py -- build/le-mans
+blender -b --python-exit-code 1 --python scripts/build-hundred-one.py -- build/hundred-one
+```
+
+References:
+- [1991 Le Mans edition photos](https://supercarnostalgia.com/blog/mazda-mx5-le-mans-special-edition-for-sale-uk)
+- [Garage Hundred One "Narrow"](https://buypartsfromjapan.com/products/garage-hundred-one-narrow-front-bumper-for-mazda-miata-mx5-na)
+
 ## D'Cuatro front bumper and TBO front lip
 
 `scripts/build-dcuatro.py` models the D'Cuatro (Daytona, Japan) front bumper with its
