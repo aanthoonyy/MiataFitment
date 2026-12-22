@@ -64,6 +64,9 @@ export function SaveConfigRow({
           id="save-name"
           value={saveName}
           onChange={(e) => setSaveName(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !primaryDisabled) handlePrimaryClick();
+          }}
           placeholder={STRINGS.garage.namePlaceholder}
           className="mt-1 w-full"
         />
