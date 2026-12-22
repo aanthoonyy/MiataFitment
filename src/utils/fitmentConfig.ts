@@ -1,6 +1,7 @@
 import { readCarAppearance } from "./carAppearance";
 import { DEFAULT_SETTINGS, type Settings } from "@/types/settings";
 import type { FitmentConfig } from "@/types/stores";
+import { clampToRange, SETTING_RANGES } from "@/constants/settingRanges";
 import { isCarModel } from "@/constants/wheelPositions";
 
 const SETTINGS_KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[];
@@ -22,7 +23,9 @@ function completeSettings(input: unknown): Settings {
   const raw = record(input);
   const settings = { ...DEFAULT_SETTINGS };
   for (const key of SETTINGS_KEYS) {
-    settings[key] = finiteNumber(raw[key]) ?? DEFAULT_SETTINGS[key];
+    const value = finiteNumber(raw[key]) ?? DEFAULT_SETTINGS[key];
+    const range = SETTING_RANGES[key];
+    settings[key] = range ? clampToRange(value, range) : value;
   }
   return settings;
 }
