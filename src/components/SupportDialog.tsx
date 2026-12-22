@@ -33,7 +33,8 @@ export function SupportDialog() {
   const setOpen = useUIStore((s) => s.setSupportOpen);
 
   useEffect(() => {
-    if (hasSeenSupport()) return;
+    // With nothing to buy, it waits behind the heart button instead of greeting anyone.
+    if (!STICKERS_AVAILABLE || hasSeenSupport()) return;
     markSupportSeen();
     setOpen(true);
   }, [setOpen]);
