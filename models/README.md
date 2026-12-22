@@ -501,6 +501,30 @@ References: [A-Spec brochure](https://www.instagram.com/p/DJJ7OeMpzRR/),
 [A-Spec rear and details](https://www.roadster.blog/2013/06/roadster-shop-options.html),
 [Integral Kobe](https://www.instagram.com/p/DG3cBlPv54R/)
 
+### NB2 body
+
+`scripts/build-nb2-body.py` builds the 2001-2005 NB2 from the NB1's split files. It writes
+`public/nb2_render.glb` and `public/body/nb2/bumper-front/stock.glb`. The NB2 uses the NB1's
+skirts, rear bumper, hardtop and mirrors, so its shell keeps every NB1 vertex except the
+headlight lenses. Run it again after splitting the NB body.
+
+- Headlights: the same outline as the NB1's, with a black gasket and separate projector, high
+  beam and turn signal behind a clear cover.
+- Tail lights: the NB1's lens with the ringed signal, the reverse light and the brake light laid over it.
+- Front bumper: a new smooth skin on the NB1 bumper's seam, with the smiling mouth, fog lights in
+  scoops and the folds below the lamps. The side markers are left off, as on the NB1.
+
+The mouth, fog lights and lamp insides are measured from a head-on photo, with its camera fitted
+to the lamps, hood line and windshield. How far the lip and the folds stand out is an estimate.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-nb2-body.py -- public
+```
+
+References: [blue 2003](https://www.hagerty.com/marketplace/auction/2003-mazda-mx-5/5e6a56d2-fa93-406a-b6c1-6c4196e906c6),
+[green 2001](https://www.hagerty.com/marketplace/auction/2001-mazda-miata/61e9b061-1dfd-4663-8538-e5fb905f9af0),
+[silver 1999 NB1](https://www.hagerty.com/marketplace/auction/1999-mazda-mx-5-miata/3ecfd077-e9e1-4489-a608-89b095694462)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01 and Hayashi Street wheels
 
 `scripts/build-classic-wheels.py` models three period wheels. Proportions are read from

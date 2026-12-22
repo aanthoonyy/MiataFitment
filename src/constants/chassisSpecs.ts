@@ -19,6 +19,8 @@ const NA_SPECS: ChassisSpecs = {
   trackWheelOffsetMm: 45,
   flushWheel: { widthIn: 8, offsetMm: 20 },
 };
+// The NB2 shares these figures. A 2001 car is listed at 1415/1440 mm on its 16in +40 wheels, which
+// puts the front hub where 1405 mm on +45 does, and the rear within the correction above.
 const NB_SPECS: ChassisSpecs = {
   wheelbaseMm: 2265,
   trackMm: { front: 1405, rear: 1438 },
@@ -58,8 +60,20 @@ const ND_SHELL: ShellMeasurements = {
 };
 
 // The NC has no shell or measurements of its own yet, so it borrows the NA's.
-const CHASSIS_SPECS: Record<CarModel, ChassisSpecs> = { na: NA_SPECS, nb: NB_SPECS, nc: NA_SPECS, nd: ND_SPECS };
-const SHELLS: Record<CarModel, ShellMeasurements> = { na: NA_SHELL, nb: NB_SHELL, nc: NA_SHELL, nd: ND_SHELL };
+const CHASSIS_SPECS: Record<CarModel, ChassisSpecs> = {
+  na: NA_SPECS,
+  nb: NB_SPECS,
+  nb2: NB_SPECS,
+  nc: NA_SPECS,
+  nd: ND_SPECS,
+};
+const SHELLS: Record<CarModel, ShellMeasurements> = {
+  na: NA_SHELL,
+  nb: NB_SHELL,
+  nb2: NB_SHELL,
+  nc: NA_SHELL,
+  nd: ND_SHELL,
+};
 
 // Fore-aft middle of the wheelbase in the scene, where the camera expects the car.
 const WHEELBASE_CENTRE_FT = -1;

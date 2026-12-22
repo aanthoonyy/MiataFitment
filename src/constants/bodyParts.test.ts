@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { bodyPartModelPath, bodyPartsFor, resolveBodyPart, slotsWithChoices } from "@/constants/bodyParts";
+import {
+  BODY_SLOTS,
+  bodyPartModelPath,
+  bodyPartsFor,
+  resolveBodyPart,
+  shellModelPath,
+  slotsWithChoices,
+} from "@/constants/bodyParts";
 
 describe("NB body parts", () => {
   it("offers the NA's mirrors", () => {
@@ -16,5 +23,26 @@ describe("NB body parts", () => {
 
   it("falls back to stock for parts that only fit the NA", () => {
     expect(resolveBodyPart("nb", "bumperFront", "racing-beat")).toBe("stock");
+  });
+});
+
+describe("NB2 body parts", () => {
+  it("has its own shell and front bumper", () => {
+    expect(shellModelPath("nb2")).toBe("/nb2_render.glb");
+    expect(bodyPartModelPath("nb2", "bumperFront", "stock")).toBe("/body/nb2/bumper-front/stock.glb");
+    expect(bodyPartModelPath("nb", "bumperFront", "stock")).toBe("/body/nb/bumper-front/stock.glb");
+  });
+
+  it("shares the NB1's other panels and mirrors", () => {
+    for (const slot of ["skirts", "bumperRear", "roof", "mirrors"] as const) {
+      expect(bodyPartModelPath("nb2", slot, "stock")).toBe(bodyPartModelPath("nb", slot, "stock"));
+    }
+    expect(bodyPartsFor("nb2", "mirrors")).toEqual(bodyPartsFor("nb", "mirrors"));
+  });
+
+  it("offers one stock part in every slot", () => {
+    for (const slot of BODY_SLOTS) {
+      expect(bodyPartsFor("nb2", slot).filter((part) => part.value === "stock")).toHaveLength(1);
+    }
   });
 });

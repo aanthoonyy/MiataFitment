@@ -11,6 +11,7 @@ import type { CarModel } from "@/types/car";
 const GENERATIONS: readonly { value: CarModel; selectable: boolean }[] = [
   { value: "na", selectable: true },
   { value: "nb", selectable: true },
+  { value: "nb2", selectable: true },
   { value: "nc", selectable: false },
   { value: "nd", selectable: true },
 ];

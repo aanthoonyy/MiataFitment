@@ -26,4 +26,8 @@ describe("readFitmentConfig", () => {
   it.each([null, undefined, 7, "text", []])("reads %j as a stock NA", (input) => {
     expect(readFitmentConfig(input)).toMatchObject({ model: "na", settings: DEFAULT_SETTINGS });
   });
+
+  it.each(["nb", "nb2"])("keeps a saved %s, with its stock parts", (model) => {
+    expect(readFitmentConfig({ model })).toMatchObject({ model, appearance: { parts: { bumperFront: "stock" } } });
+  });
 });

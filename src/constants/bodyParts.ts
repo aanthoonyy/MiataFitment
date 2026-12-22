@@ -19,6 +19,8 @@ export const BODY_SLOTS = [
 export const STOCK_BODY_PART = "stock";
 const SPLIT_SHELL: readonly CarModel[] = ["na", "nc"];
 const WHOLE_SHELL: readonly CarModel[] = ["nd"];
+// The NB1 and NB2 differ only in their lamps and front bumper.
+const NB_SHELL: readonly CarModel[] = ["nb", "nb2"];
 
 const stockPart = (fits?: readonly CarModel[]): BodyPart => ({
   value: STOCK_BODY_PART,
@@ -34,12 +36,19 @@ const naStockPart = (slot: string): BodyPart => ({
   fits: SPLIT_SHELL,
 });
 
-const nbStockPart = (slot: string): BodyPart => ({
+const nbStockPart = (slot: string, fits = NB_SHELL): BodyPart => ({
   value: STOCK_BODY_PART,
   label: STRINGS.car.bodyPartNames.stock,
   model: `/body/nb/${slot}/stock.glb`,
-  fits: ["nb"],
+  fits,
 });
+
+const NB2_STOCK_FRONT: BodyPart = {
+  value: STOCK_BODY_PART,
+  label: STRINGS.car.bodyPartNames.stock,
+  model: "/body/nb2/bumper-front/stock.glb",
+  fits: ["nb2"],
+};
 
 const AFTERMARKET_MIRRORS = [
   { value: "vitaloni-california", label: STRINGS.car.bodyPartNames.VitaloniCalifornia },
@@ -54,18 +63,19 @@ const AFTERMARKET_MIRRORS = [
 ];
 
 // The two doors are shaped differently, so each car has its own file with the feet seated on it.
-const aftermarketMirrors = (model: "na" | "nb"): readonly BodyPart[] =>
+const aftermarketMirrors = (model: "na" | "nb", fits: readonly CarModel[]): readonly BodyPart[] =>
   AFTERMARKET_MIRRORS.map(({ value, label }) => ({
     value,
     label,
     model: `/body/${model}/mirrors/${value}.glb`,
-    fits: [model],
+    fits,
   }));
 
 const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   bumperFront: [
     naStockPart("bumper-front"),
-    nbStockPart("bumper-front"),
+    nbStockPart("bumper-front", ["nb"]),
+    NB2_STOCK_FRONT,
     stockPart(WHOLE_SHELL),
     { value: "ak", label: STRINGS.car.bodyPartNames.FrontBarAK, model: "/body/na/bumper-front/ak.glb", fits: ["na"] },
     { value: "bn", label: STRINGS.car.bodyPartNames.FrontBarBN, model: "/body/na/bumper-front/bn.glb", fits: ["na"] },
@@ -398,7 +408,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   ],
   fendersFront: [
     naStockPart("fenders-front"),
-    stockPart([...WHOLE_SHELL, "nb"]),
+    stockPart([...WHOLE_SHELL, ...NB_SHELL]),
     { value: "ak", label: STRINGS.car.bodyPartNames.GuardAK, model: "/body/na/fenders-front/ak.glb", fits: ["na"] },
     {
       value: "lipped",
@@ -626,14 +636,15 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     naStockPart("mirrors"),
     nbStockPart("mirrors"),
     stockPart(WHOLE_SHELL),
-    ...aftermarketMirrors("na"),
-    ...aftermarketMirrors("nb"),
+    ...aftermarketMirrors("na", ["na"]),
+    ...aftermarketMirrors("nb", NB_SHELL),
   ],
 };
 
 const SHELL_MODELS: Record<CarModel, string> = {
   na: "/na_render.glb",
   nb: "/nb_render.glb",
+  nb2: "/nb2_render.glb",
   nc: "/na_render.glb",
   nd: "/nd_render.glb",
 };

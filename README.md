@@ -10,7 +10,7 @@ Live at [miatafitment.com](https://miatafitment.com).
 
 ## What it does
 
-- Three chassis to choose from: NA, NB and ND
+- Four chassis to choose from: NA, NB1, NB2 and ND
 - Wheel diameter, width, offset and spacer thickness, front and rear
 - Tire width and sidewall, with rolling diameter worked out for you
 - Camber, caster, toe and ride height, using measured Miata suspension geometry

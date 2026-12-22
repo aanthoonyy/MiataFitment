@@ -40,7 +40,7 @@ export const isFront = (corner: WheelPosition): boolean => axleOf(corner) === "f
 
 export const isLeft = (corner: WheelPosition): boolean => sideOf(corner) === "left";
 
-export const CAR_MODELS = ["na", "nb", "nc", "nd"] as const;
+export const CAR_MODELS = ["na", "nb", "nb2", "nc", "nd"] as const;
 
 export function isCarModel(value: unknown): value is CarModel {
   return typeof value === "string" && (CAR_MODELS as readonly string[]).includes(value);

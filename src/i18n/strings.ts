@@ -138,7 +138,8 @@ export const STRINGS = {
       "Select your Miata generation to view and customize its fitment settings. Each generation has unique wheel wells and suspension geometry.",
     generations: {
       na: "NA Miata (1989–1997)",
-      nb: "NB Miata (1998–2005)",
+      nb: "NB1 Miata (1998–2000)",
+      nb2: "NB2 Miata (2001–2005)",
       nc: "NC Miata (2006–2015)",
       nd: "ND Miata (2016–Present) (IN TEST)",
     },
