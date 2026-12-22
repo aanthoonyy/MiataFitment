@@ -11,6 +11,7 @@ When a rule below is unclear, go read `makeTires` and do that.
 - [State and data flow](#state-and-data-flow) — §9–12
 - [React](#react) — §13–15
 - [Resources and files](#resources-and-files) — §16–18
+- [Strictness](#strictness) — §19–23
 
 ---
 
@@ -88,7 +89,7 @@ A function earns its name by *removing reading*. If it doesn't, it's a tax.
 - No `data`, `info`, `helper`, `utils`, `handle`, `process`, `manager` as a whole name.
   `wheelPositionCalculator` is a file name; the export inside is `calculateWheelPosition`.
 
-Line length is not a rule here. A 110-character line with clear names beats a wrapped one.
+Prettier decides line breaks, at 120 characters. A long line with clear names beats a wrapped one.
 
 ## §5 — Every quantity carries its unit in its name
 
@@ -342,6 +343,51 @@ targets hold GPU memory until explicitly released.
 
 ---
 
+# Strictness
+
+`npm run check` runs every rule a tool can judge: compiler, lint, formatting, unused code and
+tests. It runs before each push and on every pull request. What it can't judge is for review.
+
+## §19 — Components
+
+- Named function declarations, exported by name. No default exports.
+- Destructure props in the signature, with defaults there too. A union of props that is told
+  apart by one field is the exception: destructuring it loses the link between them.
+- `condition ? <Thing /> : null`, never `condition && <Thing />`: a falsy `0` gets drawn.
+- No nested ternaries. Return early from a small component instead.
+- No component defined inside another; it remounts on every render.
+- More than five props is a prompt to look for a second component, not a limit.
+
+## §20 — Types tell the truth
+
+- No `any`, no `!`. If a value cannot be missing, write it so the compiler can see that.
+- `as` belongs in a reader (§21) that has just checked the value. Anywhere else it hides a bug.
+- A `switch` over a union lists every member, with no `default` to swallow a new one.
+
+## §21 — Outside data is `unknown` until read
+
+Database rows, localStorage and URLs may come from an older version, or from anyone. Each goes
+through a `readX(input: unknown): X` function; `readFitmentConfig` is the model.
+
+- A reader checks the range as well as the type. A new number in `Settings` needs an entry in
+  `SETTING_RANGES`, or it won't compile.
+- A bad record is repaired or dropped. It never throws while rendering.
+
+## §22 — Async work fails out loud and in order
+
+- Every promise is awaited, caught, or marked `void` because the callee handles its own errors.
+- When something the user asked for fails, the user is told. `console.error` alone is not that.
+- A result for an earlier user or an earlier request is thrown away (§17's request token).
+- A write ignores a second press while the first is running.
+- Each part of the screen that can fail alone sits inside an `ErrorBoundary`.
+
+## §23 — Tests
+
+Pure functions, readers and stores get tests, and so does every bug that is fixed there: write
+the failing test first. No snapshot tests. Layout and the 3D scene are checked by looking.
+
+---
+
 # What "done" looks like
 
 1. The central function still reads as a list of named steps.
@@ -350,4 +396,4 @@ targets hold GPU memory until explicitly released.
 4. No comment explaining *what*.
 5. Everything added to the scene is disposed on the path that removes it.
 6. Nothing duplicated that was already solved elsewhere in the repo.
-7. `npm run lint` clean, with no new disables.
+7. `npm run check` clean, with no new disables.
