@@ -1,13 +1,15 @@
 """Render the picture each wheel design shows in the design picker.
 
-blender -b --python scripts/render-wheel-thumbnails.py
+blender -b --python scripts/render-wheel-thumbnails.py [-- Daisy ...]
 
-Writes public/wheel-thumbs/<name>.webp for every models/wheels/<name>.glb,
+Writes public/wheel-thumbs/<name>.webp from public/<name>.glb for every wheel in models/wheels, or just
+the ones named,
 looking at the face from slightly off-axis so the dish reads. The outboard side
 is found the same way the app's fitter finds it: the hub leans towards it.
 """
 import statistics
 import subprocess
+import sys
 from pathlib import Path
 
 import bpy
@@ -63,9 +65,13 @@ def main():
     root = Path(__file__).resolve().parents[1]
     output = root / 'public/wheel-thumbs'
     output.mkdir(exist_ok=True)
+    named = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     for source in sorted((root / 'models/wheels').glob('*.glb')):
+        if named and source.stem not in named:
+            continue
         png = output / f'{source.stem}.png'
-        render(source, png)
+        # The app's own copy, which has had its rims rounded and faces cleaned.
+        render(root / 'public' / source.name, png)
         # A few KB as WebP against ~45 KB as PNG; the picker loads all of them.
         subprocess.run(['magick', png, '-quality', '80', png.with_suffix('.webp')], check=True)
         png.unlink()
