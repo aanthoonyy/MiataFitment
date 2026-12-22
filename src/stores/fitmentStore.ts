@@ -62,10 +62,15 @@ export const useFitmentStore = create<FitmentStore>()(
       wheelDesign: DEFAULT_WHEEL_DESIGN,
       matchWheels: false,
       matchTires: false,
+      partsByModel: {},
 
       setModel: (model) => set((state) => ({
         model,
-        appearance: readCarAppearance(model, state.appearance),
+        partsByModel: { ...state.partsByModel, [state.model]: state.appearance.parts },
+        appearance: readCarAppearance(model, {
+          ...state.appearance,
+          parts: state.partsByModel[model] ?? state.appearance.parts,
+        }),
         settings: followRideHeight(state, { model, settings: state.settings }),
       })),
       setBodyPart: (slot, value) => set((state) => ({

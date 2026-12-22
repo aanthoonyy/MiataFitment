@@ -1,6 +1,6 @@
 import type { BodyLoadStatus } from "./bodyLoad";
 import type { CarAppearance } from "@/utils/carAppearance";
-import type { BodySlot } from "@/constants/bodyParts";
+import type { BodyParts, BodySlot } from "@/constants/bodyParts";
 import type { FocusTarget } from "@/constants/partShots";
 import type { Settings } from "./settings";
 import type { Rake } from "./rake";
@@ -37,6 +37,10 @@ export interface FitmentStore {
     setCarColor: (hex: string) => void;
     setCarMetallic: (metallic: boolean) => void;
     setWheelPartFinish: (part: WheelPartRole, patch: Partial<WheelPartFinish>) => void;
+
+    // Body parts left on each generation, so switching away and back keeps a kit
+    // that the other cars can't wear.
+    partsByModel: Partial<Record<CarModel, BodyParts>>;
 
     // Actions
     setModel: (model: CarModel) => void;
