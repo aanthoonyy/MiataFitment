@@ -43,6 +43,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "pitcrew", label: STRINGS.car.bodyPartNames.FrontBarPitcrew, model: "/body/na/bumper-front/pitcrew.glb", fits: ["na"] },
     { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/bumper-front/wings-west.glb", fits: ["na"] },
     { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/bumper-front/garage-vary-n.glb", fits: ["na"] },
+    { value: "mazdaspeed-type-2", label: STRINGS.car.bodyPartNames.MazdaspeedType2, model: "/body/na/bumper-front/mazdaspeed-type-2.glb", fits: ["na"] },
     { value: "tbo-lip", label: STRINGS.car.bodyPartNames.TBOLip, model: "/body/na/bumper-front/tbo-lip.glb", fits: ["na"] },
   ],
   bumperRear: [
@@ -77,6 +78,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     { value: "fw", label: STRINGS.car.bodyPartNames.SideskirtsFW, model: "/body/na/skirts/fw.glb", fits: ["na"] },
     { value: "wings-west", label: STRINGS.car.bodyPartNames.WingsWest, model: "/body/na/skirts/wings-west.glb", fits: ["na"] },
     { value: "garage-vary-n", label: STRINGS.car.bodyPartNames.GarageVaryN, model: "/body/na/skirts/garage-vary-n.glb", fits: ["na"] },
+    { value: "mazdaspeed-type-2", label: STRINGS.car.bodyPartNames.MazdaspeedType2, model: "/body/na/skirts/mazdaspeed-type-2.glb", fits: ["na"] },
   ],
   roof: [
     naStockPart("roof"), stockPart(WHOLE_SHELL),
@@ -88,6 +90,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     stockPart(),
     { value: "ducktail", label: STRINGS.car.bodyPartNames.SpoilerDuck, model: "/body/na/wing/ducktail.glb", fits: ["na"] },
     { value: "lip-1", label: STRINGS.car.bodyPartNames.SpoilerLip1, model: "/body/na/wing/lip-1.glb", fits: ["na"] },
+    { value: "mazdaspeed-type-2", label: STRINGS.car.bodyPartNames.MazdaspeedType2, model: "/body/na/wing/mazdaspeed-type-2.glb", fits: ["na"] },
   ],
   headlights: [
     stockPart(),

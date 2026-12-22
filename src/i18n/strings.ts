@@ -159,6 +159,7 @@ export const STRINGS = {
     bodyPartNames: {
       WingsWest: "Wings West W-Type Inspired",
       GarageVaryN: "Garage Vary Type-N Inspired",
+      MazdaspeedType2: "Mazdaspeed A-Spec Type II Inspired",
       TBOLip: "TBO Front Lip Inspired",
       "stock": "Stock",
       "FrontBarAK": "AK Style",
