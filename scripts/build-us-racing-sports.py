@@ -21,7 +21,6 @@ from kit_panels import (  # noqa: E402
 )
 
 # Returns run mostly across the car at the wheel arches, which keeps them off the tyres.
-ARCH_EDGE = Edge(level=(1, .3, 0))
 
 # Heights, stations and offsets are measured from two owners' photos, by fitting each camera to the
 # headlights and bumper line. Stations run along the bumper from the centre.
@@ -48,14 +47,20 @@ DUCT_DEPTH, DUCT_PLATE_OFFSET = 1.4, -2.85
 TRAIL_DEPTH = .45
 DUCT_BACKING_DEPTH = .75
 
-REAR_SPACING = (.6, .22)
-REAR_BOTTOM_Z = -20.6
-REAR_RETURN = 3.0
-NOTCH_DEPTH = .9
-RIDGE_Z = -12.7
-SLOT_HALF_WIDTH, SLOT_Z, SLOT_HALF_HEIGHT, SLOT_DEPTH = 17.5, -16.1, .95, 2.4
+REAR_SPACING = (.55, .2)
+REAR_EDGE = Edge(radius=.14, level=(1, .3, 0), clearance=.12)
+# Heights and offsets are measured from the catalogue's rear photo, by fitting its camera to both
+# tail lights and the bumper line. The faces are (z, offset from the stock plan curve).
+REAR_BOTTOM_Z, REAR_END_BOTTOM_Z = -16.75, -17.35
+REAR_RETURN = 2.4
+# Between the wheels the skin turns in under a ridge to hold the slot, then runs out to a thin lip.
+REAR_MIDDLE_FACE = [(-5, .05), (-9.5, .05), (-10.5, -.12), (-11.5, -.95), (-12.7, -1.85), (-13.7, -1.95), (-14.5, -1.5), (-15.3, -1.1), (-15.9, -1.1), (-17, -1.5), (-19, -1.9)]
+# The corners roll under with the stock bumper and carry only the lip's edge.
+REAR_CORNER_FACE = [(-5, .05), (-9, .05), (-11, -.3), (-13, -1.0), (-14.2, -1.6), (-15, -1.75), (-15.9, -1.35), (-16.6, -1.25), (-17.6, -1.5), (-19, -1.9)]
+NOTCH_OFFSET, NOTCH_DEPTH = -1.7, .9
+SLOT_HALF_WIDTH, SLOT_Z, SLOT_HALF_HEIGHT, SLOT_DEPTH = 18.3, -12.75, .85, 1.6
 # The lip stops short on the right to let the tailpipe through.
-EXHAUST_X, EXHAUST_HALF_WIDTH, EXHAUST_TOP_Z = 23.0, 2.6, -16.6
+EXHAUST_X, EXHAUST_HALF_WIDTH, EXHAUST_TOP_Z = 22.0, 2.4, -14.4
 
 # The step's upper edge: along the door's lower cut, dipping under the front fender, and
 # sweeping up behind the door to a broad flat top just below the body crease. As (y, z).
@@ -219,14 +224,21 @@ def mouth_floor(collection, plan, material):
     add_mesh(collection.name + '_MouthFloor', collection, positions, normals, faces, material)
 
 
-def rear_projection(across, facing, z):
-    face = .12 * smoothstep((REAR_TOP_Z - z) / 1.5) - .25 * smoothstep((-9.5 - z) / 3)
-    # Between the wheels the skin turns in under a ridge to hold the slot, then kicks out
-    # as a lip. Both melt into a plain face towards the corners.
-    middle = 1 - smoothstep((across - 16) / 11)
-    undercut = (.2 + 1.1 * middle) * smoothstep((RIDGE_Z - z) / 2.2)
-    lip = (.35 + .3 * facing + 1.3 * middle) * smoothstep((-17.0 - z) / 2.2)
-    return face - undercut + lip
+def rear_projection():
+    middle, corner = front_curve(REAR_MIDDLE_FACE, .25), front_curve(REAR_CORNER_FACE, .3)
+
+    def projection(across, facing, z):
+        share = smoothstep((across - 15) / 10)
+        return middle(z) * (1 - share) + corner(z) * share
+    return projection
+
+
+def rear_lower_edge(plan, notch):
+    """The lower edge from left to right, dropping slightly towards the wheels."""
+    def edge(start, end):
+        return [(s, REAR_BOTTOM_Z + (REAR_END_BOTTOM_Z - REAR_BOTTOM_Z) * smoothstep((abs(s) - 14) / 20)) for s in np.linspace(start, end, 40)]
+    reach = station_at(plan, 1, REAR_ARCH[0][1]) - 1
+    return [*edge(-reach, notch[0][0] - .4), *notch, *edge(notch[-1][0] + .4, reach)]
 
 
 def exhaust_notch(plan):
@@ -246,13 +258,13 @@ def slot_outline():
 def rear_bumper(collection, materials):
     clone_stock('bumper-rear', collection, REAR_TOP_Z)
     plan = bumper_plan('bumper-rear', -7.5, -1, 13.0)
-    surface = lifted(plan, rear_projection, -1)
+    surface = lifted(plan, rear_projection(), -1)
     slot, notch = slot_outline(), exhaust_notch(plan)
-    outline = valance_outline(plan, REAR_TOP_Z, REAR_BOTTOM_Z, REAR_ARCH, notch)
+    outline = valance_outline(plan, REAR_TOP_Z, REAR_END_BOTTOM_Z, REAR_ARCH, rear_lower_edge(plan, notch))
     panel(collection.name + '_Bumper', collection, surface, outline, [slot],
-          materials['paint'], REAR_RETURN, SLOT_DEPTH, REAR_SPACING, ARCH_EDGE)
+          materials['paint'], REAR_RETURN, SLOT_DEPTH, REAR_SPACING, REAR_EDGE)
     backing(collection.name + '_Slot', collection, surface, slot, SLOT_DEPTH - .1, materials)
-    plain_face = lifted(plan, lambda across, facing, z: 0 * z, -1)
+    plain_face = lifted(plan, lambda across, facing, z: 0 * z + NOTCH_OFFSET, -1)
     backing(collection.name + '_Notch', collection, plain_face, rounded_loop(notch, .2), NOTCH_DEPTH, materials)
 
 
@@ -387,7 +399,8 @@ def ducktail_surface():
     def controls(x):
         """Profile control points, from the foot of the tail face over the lip to the lid.
 
-        The real trunk is one piece, so the front edge dips into the stock lid to hide the join.
+        The real trunk is one piece. Here the front edge lies just proud of the stock lid: letting it
+        fade into the lid instead leaves a ragged line where the two nearly flat skins cross.
         """
         rear = tail(x)
         lid = lambda ahead: lid_height(x, np.full_like(x, ahead))
@@ -396,7 +409,7 @@ def ducktail_surface():
         points = [
             (rear - .3, 0 * x + DUCKTAIL_BOTTOM_Z), (rear - .35, 0 * x + DUCKTAIL_BOTTOM_Z + .8), (rear - .6, lid(0) - .5),
             (tip_y + .1, tip_z - .3), (tip_y, tip_z), (tip_y + .35, tip_z + .05), (rear + 1.6, lid(1.6) + .95 * lift + .1),
-            (rear + 4.2, lid(4.2) + .3 * lift + .12), (rear + 7, lid(7) + .07), (rear + DUCKTAIL_REACH, lid(DUCKTAIL_REACH) - .03),
+            (rear + 4.2, lid(4.2) + .3 * lift + .12), (rear + 7, lid(7) + .07), (rear + DUCKTAIL_REACH, lid(DUCKTAIL_REACH) + .05),
         ]
         points = np.stack([np.stack(p, axis=-1) for p in points])
         # Reflected end points make the spline start and finish on the real ones.
