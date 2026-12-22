@@ -113,6 +113,9 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   ],
   mirrors: [
     naStockPart("mirrors"), stockPart(WHOLE_SHELL),
+    { value: "vitaloni-california", label: STRINGS.car.bodyPartNames.VitaloniCalifornia, model: "/body/na/mirrors/vitaloni-california.glb", fits: ["na"] },
+    { value: "vitaloni-california-black", label: STRINGS.car.bodyPartNames.VitaloniCaliforniaBlack, model: "/body/na/mirrors/vitaloni-california-black.glb", fits: ["na"] },
+    { value: "vitaloni-california-chrome", label: STRINGS.car.bodyPartNames.VitaloniCaliforniaChrome, model: "/body/na/mirrors/vitaloni-california-chrome.glb", fits: ["na"] },
   ],
 };
 

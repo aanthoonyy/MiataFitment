@@ -1621,5 +1621,100 @@
       "Miata_Paint_ClassicRed",
       "Miata_Seal_Rubber"
     ]
+  },
+  {
+    "source": "VitaloniCalifornia",
+    "authored": true,
+    "generator": "build-vitaloni-mirrors.py",
+    "slot": "mirrors",
+    "value": "vitaloni-california",
+    "label": "Vitaloni Californian Inspired",
+    "path": "/body/na/mirrors/vitaloni-california.glb",
+    "bounds_inches": [
+      [
+        -36.82447052001953,
+        36.82447052001953
+      ],
+      [
+        69.40372467041016,
+        76.87999725341797
+      ],
+      [
+        3.3749094009399414,
+        8.130182266235352
+      ]
+    ],
+    "vertices": 4722,
+    "faces": 4750,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_Glass",
+      "Miata_Mirror_Screw",
+      "Miata_Paint_ClassicRed",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "VitaloniCaliforniaBlack",
+    "authored": true,
+    "generator": "build-vitaloni-mirrors.py",
+    "slot": "mirrors",
+    "value": "vitaloni-california-black",
+    "label": "Vitaloni Californian Black Inspired",
+    "path": "/body/na/mirrors/vitaloni-california-black.glb",
+    "bounds_inches": [
+      [
+        -36.82447052001953,
+        36.82447052001953
+      ],
+      [
+        69.40372467041016,
+        76.87999725341797
+      ],
+      [
+        3.3749094009399414,
+        8.130182266235352
+      ]
+    ],
+    "vertices": 4722,
+    "faces": 4750,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_Glass",
+      "Miata_Mirror_Screw",
+      "Miata_Seal_Rubber"
+    ]
+  },
+  {
+    "source": "VitaloniCaliforniaChrome",
+    "authored": true,
+    "generator": "build-vitaloni-mirrors.py",
+    "slot": "mirrors",
+    "value": "vitaloni-california-chrome",
+    "label": "Vitaloni Californian Chrome Inspired",
+    "path": "/body/na/mirrors/vitaloni-california-chrome.glb",
+    "bounds_inches": [
+      [
+        -36.82447052001953,
+        36.82447052001953
+      ],
+      [
+        69.40372467041016,
+        76.87999725341797
+      ],
+      [
+        3.3749094009399414,
+        8.130182266235352
+      ]
+    ],
+    "vertices": 4722,
+    "faces": 4750,
+    "materials": [
+      "Miata_Mirror_BlackPlastic",
+      "Miata_Mirror_Chrome",
+      "Miata_Mirror_Glass",
+      "Miata_Mirror_Screw",
+      "Miata_Seal_Rubber"
+    ]
   }
 ]

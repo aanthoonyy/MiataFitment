@@ -190,3 +190,28 @@ The stock mirrors were part of the fixed shell. `scripts/split-na-stock-mirrors.
 them, face for face, into `Stock • mirrors`, so the shell plus `mirrors/stock.glb` is the
 original body. The door skin is whole underneath. The NC, which borrows the NA shell, loads
 the same stock file. The script stops if the mirrors are already out.
+
+`scripts/build-vitaloni-mirrors.py` models the Vitaloni Californian (also sold as the
+California): one form in body colour, matte black as supplied, and chrome. The foot, hole
+spacing, glass and rim follow published sizes; the bowl, arm and hinge are read from product
+photos, and the position and tilt from photos of NA and NB cars wearing them. The chrome
+finish rests on sellers' listings only, as no photo of a chrome one was found.
+
+```powershell
+blender -b --python scripts/split-na-stock-mirrors.py -- build/mirrors
+blender -b --python scripts/build-vitaloni-mirrors.py -- build/mirrors
+```
+
+References:
+- [Four views and foot size](https://shop.arnold-classic.com/en/5997/exterior-mirror-left-original-vitaloni-californian)
+- [Glass size and hole spacing](https://www.pegasusautoracing.com/productdetails.asp?RecID=1550)
+- [Fitted to an NA8C](https://minkara.carview.co.jp/userid/3313789/car/3031656/10930944/parts.aspx)
+
+## Wheel cleanup
+
+The wheels in `public/` are `scripts/split-wheel-parts.py` output with two later passes:
+`scripts/round-wheel-rims.py` rebuilds the 24 and 30-sided lips and barrels as round ones,
+and `scripts/clean-wheel-faces.py` repairs faces, centre caps and over-long hardware.
+Each writes only its own parts, which were then joined into one file per wheel.
+Running the splitter again overwrites that work, so both passes have to follow it.
+The originals in `models/wheels/` are unchanged.
