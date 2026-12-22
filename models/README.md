@@ -525,18 +525,22 @@ References: [blue 2003](https://www.hagerty.com/marketplace/auction/2003-mazda-m
 [green 2001](https://www.hagerty.com/marketplace/auction/2001-mazda-miata/61e9b061-1dfd-4663-8538-e5fb905f9af0),
 [silver 1999 NB1](https://www.hagerty.com/marketplace/auction/1999-mazda-mx-5-miata/3ecfd077-e9e1-4489-a608-89b095694462)
 
-## Racing Beat RB-02, Mazdaspeed MS-01 and Hayashi Street wheels
+## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
-`scripts/build-classic-wheels.py` models three period wheels. Proportions are read from
+`scripts/build-classic-wheels.py` models four period wheels. Proportions are read from
 photos, not measured, and none carry logos. The RB-02 is three-piece, with its bolts and
 dummy centre-lock nut as hardware; its lugs are hidden under the cover, as on the MS-01.
-The Hayashi is the eight-spoke Street, 4x100 with open lugs. It writes `RB02.glb`,
-`MS01.glb` and `Hayashi.glb` to `models/wheels/` and `public/`; run
-`scripts/render-wheel-thumbnails.py -- RB02 MS01 Hayashi` afterwards.
+The Hayashi is the eight-spoke Street, 4x100 with open lugs. The phone dial is the
+three-piece version, with five collared holes, five lugs and forty rim bolts, not
+Porsche's one-piece original. The script writes `RB02.glb`, `MS01.glb`, `Hayashi.glb` and
+`PhoneDial.glb` to `models/wheels/` and `public/`; run
+`scripts/render-wheel-thumbnails.py -- RB02 MS01 Hayashi PhoneDial` afterwards.
 
 References: [RB-02](https://www.instagram.com/p/DB6xYxdylZq/),
 [MS-01 chart](https://www.instagram.com/p/C82IEPnKakF/),
-[Hayashi Street on a Eunos](https://www.instagram.com/p/DLnKNtBJNYv/)
+[Hayashi Street on a Eunos](https://www.instagram.com/p/DLnKNtBJNYv/),
+[phone dials on an NB](https://www.instagram.com/p/DLFf9sZRkAW/),
+[the same design from Autostrada](https://www.vwvortex.com/threads/project-not-touch-tone.4959601/)
 
 ## Wheel cleanup
 

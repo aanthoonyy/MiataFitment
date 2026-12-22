@@ -53,6 +53,7 @@ export const WHEEL_DESIGNS = [
   { value: "orden", label: "Orden", model: "/Orden.glb", threePiece: true },
   { value: "p1", label: "P1", model: "/P1.glb", threePiece: false },
   { value: "phantom", label: "Phantom", model: "/Phantom.glb", threePiece: false },
+  { value: "phonedial", label: "Phone Dial", model: "/PhoneDial.glb", threePiece: true },
   { value: "rb02", label: "RB-02", model: "/RB02.glb", threePiece: true },
   { value: "revo", label: "Revo", model: "/Revo.glb", threePiece: false },
   { value: "rgtsc", label: "RGTSC", model: "/RGTSC.glb", threePiece: false },

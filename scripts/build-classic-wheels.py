@@ -1,6 +1,6 @@
-"""Create the Racing Beat RB-02, Mazdaspeed MS-01 and Hayashi Street wheels.
+"""Create the Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels.
 
-blender -b --python scripts/build-classic-wheels.py [-- RB02 MS01 Hayashi]
+blender -b --python scripts/build-classic-wheels.py [-- RB02 MS01 Hayashi PhoneDial]
 
 Writes models/wheels/<name>.glb and public/<name>.glb. Proportions are read from photos.
 Lengths are inches on a 14 inch wheel: the axle runs along Y with the face towards -Y,
@@ -14,7 +14,7 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kit_panels import ROOT, Edge, panel, rounded_loop  # noqa: E402
+from kit_panels import ROOT, Edge, panel, rounded_loop, smoothstep, triangulate  # noqa: E402
 
 SEGMENTS = 96
 BORE_RADIUS = 1.07
@@ -327,7 +327,143 @@ def build_hayashi(collection, materials):
     shell(collection, materials, HAYASHI_HALF_WIDTH, lip, [(5.9, front - .05), (6.1, front - .5), (6.3, .2), (6.44, -.8)])
 
 
-WHEELS = {'RB02': build_rb02, 'MS01': build_ms01, 'Hayashi': build_hayashi}
+# --- Phone dial: five collared round holes, three piece -----------------------------
+
+DIAL_HALF_WIDTH = 4.0
+DIAL_PAD = .6
+DIAL_RING = 2.2
+DIAL_BOLTS, DIAL_BOLT_RADIUS = 40, 5.9
+DIAL_HOLES, DIAL_HOLE_RADIUS = 5, 3.67
+# How far each hole's collar reaches: its crest, then where it runs out into the face.
+DIAL_CREST, DIAL_TOE = 1.48, 1.72
+DIAL_EDGE = 5.5
+DIAL_CROWN = .42
+DIAL_LUG_HOLE = .5
+DIAL_LUG_SEAT = 1.62
+DIAL_CAP = 1.12
+# (distance in from the crest, depth below it) down a hole's bore.
+DIAL_BORE = [(.05, .008), (.1, .035), (.145, .085), (.18, .15), (.215, .26), (.25, .42), (.28, .65), (.29, .95)]
+
+
+def dial_height(radius):
+    """The face falls gently from its middle to the bolted ring."""
+    return DIAL_RING + DIAL_CROWN * (1 - smoothstep((np.asarray(radius) - 2) / (DIAL_EDGE - 2)))
+
+
+def dial_crest(radius):
+    """The collars stay nearly level, so they stand proudest where the face falls away."""
+    return DIAL_RING + .53 - .055 * (np.asarray(radius) - (DIAL_HOLE_RADIUS - DIAL_CREST))
+
+
+def dial_collar(centre, count):
+    """Rings of (x, z, height) from the collar's toe over its crest and down the bore."""
+    # Starts on the plain face, so the sheet's uneven triangles stay clear of the curve.
+    across = [DIAL_TOE + .07, *np.linspace(DIAL_TOE, DIAL_CREST, 8)]
+    rings = []
+    for reach in across:
+        ring = circle(reach, count, centre)
+        distance = np.hypot(*ring.T)
+        rise = 1 - smoothstep((reach - DIAL_CREST) / (DIAL_TOE - DIAL_CREST))
+        rings.append(np.column_stack([ring, dial_height(distance) * (1 - rise) + dial_crest(distance) * rise]))
+    crest = dial_crest(np.hypot(*circle(DIAL_CREST, count, centre).T))
+    rings += [np.column_stack([circle(DIAL_CREST - inwards, count, centre), crest - depth]) for inwards, depth in DIAL_BORE]
+    return rings
+
+
+def eased_rings(radius, count, centre, inwards, depth):
+    """Rings of (x, z, height) turning a round edge down through a quarter circle, then straight in."""
+    rings = []
+    for angle in np.linspace(0, math.pi / 2, 5):
+        ring = circle(radius + inwards * .045 * math.sin(angle), count, centre)
+        rings.append(np.column_stack([ring, dial_height(np.hypot(*circle(radius, count, centre).T)) - .045 * (1 - math.cos(angle))]))
+    bottom = rings[-1].copy()
+    bottom[:, 2] = DIAL_RING + DIAL_CROWN - depth
+    return [*rings, bottom]
+
+
+def dial_face(collection, material):
+    """The face as one skin: a sheet whose loops carry straight on into the collars and edges."""
+    holes = [turned_to(i * 2 * math.pi / DIAL_HOLES, DIAL_HOLE_RADIUS, 0) for i in range(DIAL_HOLES)]
+    lugs = [turned_to((i + .5) * 2 * math.pi / DIAL_HOLES, STUD_RADIUS, 0) for i in range(DIAL_HOLES)]
+    edges = [
+        eased_rings(DIAL_EDGE, 120, (0, 0), 1, DIAL_CROWN + .12),
+        *(dial_collar(centre, 48) for centre in holes),
+        *(eased_rings(DIAL_LUG_HOLE, 24, centre, -1, .1) for centre in lugs),
+        eased_rings(DIAL_CAP + .03, 48, (0, 0), -1, .1),
+    ]
+    outline, *openings = [rings[0][:, :2] for rings in edges]
+    sheet, triangles = triangulate(outline, openings, (.21, .21), .15)
+    points = [np.column_stack([sheet, dial_height(np.hypot(*sheet.T))])]
+    faces, total, start = triangles.tolist(), len(sheet), 0
+    for index, rings in enumerate(edges):
+        count = len(rings[0])
+        previous = start + np.arange(count)
+        for ring in rings[1:]:
+            points.append(ring)
+            following = total + np.arange(count)
+            total += count
+            for i, j in enumerate(np.roll(np.arange(count), -1)):
+                quad = (previous[i], previous[j], following[j], following[i])
+                faces.append(quad if index else quad[::-1])
+            previous = following
+        start += count
+    x, z, height = np.vstack(points).T
+    data = bpy.data.meshes.new('Dial')
+    data.from_pydata(np.column_stack([x, -height, z]).tolist(), [], [list(map(int, face)) for face in faces])
+    data.materials.append(material)
+    data.polygons.foreach_set('use_smooth', [True] * len(data.polygons))
+    data.update()
+    obj = bpy.data.objects.new('Dial', data)
+    collection.objects.link(obj)
+    return obj
+
+
+def dial_lug(index, collection, material):
+    centre = turned_to((index + .5) * 2 * math.pi / DIAL_HOLES, STUD_RADIUS, 0)
+    seat = DIAL_LUG_SEAT
+    hole = [(DIAL_LUG_HOLE - .045, DIAL_RING + .33), (DIAL_LUG_HOLE - .06, seat + .12), (.36, seat), (.1, seat)]
+    nut = [(.33, seat), (.33, seat + .5), (.24, seat + .6), (.005, seat + .6)]
+    return [
+        turned(f'LugHole{index}', collection, rounded_profile(hole, .02), material, 24, centre),
+        turned(f'LugNut{index}', collection, nut, material, 6, centre, smooth=False),
+    ]
+
+
+def dial_bolt(index, collection, material):
+    angle = 2 * math.pi * (index + .5) / DIAL_BOLTS
+    centre = (DIAL_BOLT_RADIUS * math.cos(angle), DIAL_BOLT_RADIUS * math.sin(angle))
+    ring = DIAL_RING
+    washer = [(.17, ring - .02), (.17, ring + .03), (.12, ring + .04)]
+    head = [(.13, ring + .03), (.13, ring + .14), (.105, ring + .17), (.005, ring + .17)]
+    return [
+        turned(f'Washer{index}', collection, washer, material, 10, centre),
+        turned(f'Bolt{index}', collection, head, material, 6, centre, smooth=False),
+    ]
+
+
+def build_phone_dial(collection, materials):
+    top = DIAL_RING + DIAL_CROWN
+    face = [
+        dial_face(collection, materials['Face']),
+        # The disc's rim, clamped behind the lip's bolted ring.
+        turned('DiscRim', collection, [(5.5, DIAL_RING - .06), (6.12, DIAL_RING - .06), (6.12, DIAL_RING - .5), (5.2, DIAL_RING - .95)], materials['Face']),
+        turned('Cap', collection, rounded_profile([(DIAL_CAP, top - .12), (DIAL_CAP, top + .03), (.6, top + .06), (.005, top + .07)], .03), materials['Face'], 48),
+        # Starts below the widest part of the bores, so it never shows inside one.
+        hub(collection, materials['Face'], DIAL_PAD, top - .6, 2.44),
+    ]
+    for index in range(DIAL_HOLES):
+        face += dial_lug(index, collection, materials['Face'])
+    join_as('Face', face)
+    hardware = []
+    for index in range(DIAL_BOLTS):
+        hardware += dial_bolt(index, collection, materials['Hardware'])
+    join_as('Hardware', hardware)
+    ring = DIAL_RING
+    lip = rounded_profile([(5.57, ring - .05), (5.57, ring), (6.2, ring), (6.32, ring + .1), (6.42, ring + .55), (6.56, ring + .75), (6.64, ring + 1.15)], .05)
+    shell(collection, materials, DIAL_HALF_WIDTH, lip, [(6.2, ring - .05), (6.36, ring - .4), (6.44, 1.0), (6.46, -.6)])
+
+
+WHEELS = {'RB02': build_rb02, 'MS01': build_ms01, 'Hayashi': build_hayashi, 'PhoneDial': build_phone_dial}
 
 
 def main():
