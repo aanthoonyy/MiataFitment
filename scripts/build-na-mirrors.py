@@ -17,7 +17,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit_panels import build_kit, reference  # noqa: E402
-from mirror_parts import DoorMount, add_part, eased, finish, join_parts, loft, mirror_materials, ring  # noqa: E402
+from mirror_parts import DoorMount, NaDoor, add_part, eased, finish, join_parts, loft, mirror_materials, ring  # noqa: E402
 
 AROUND = 48
 SHELL_STEPS = 16
@@ -64,10 +64,10 @@ def lug_plate(lug_at, lug_radius, waist_at, waist_radius):
 class Pair:
     """Collects one mirror's parts in world inches and writes them for both doors."""
 
-    def __init__(self, collection, materials, center_y, head_offset, yaw_deg=HEAD_YAW_DEG):
+    def __init__(self, collection, materials, door, center_y, head_offset, yaw_deg=HEAD_YAW_DEG):
         self.collection = collection
         self.materials = materials
-        self.mount = DoorMount(1, reference(['NA • Fixed shell']), center_y)
+        self.mount = DoorMount(1, door, center_y)
         self.center = self.mount.origin + np.array(head_offset)
         yaw = math.radians(yaw_deg)
         self.axes = np.array([(math.cos(yaw), -math.sin(yaw), 0), (math.sin(yaw), math.cos(yaw), 0), (0, 0, 1)])
@@ -160,11 +160,11 @@ def bullet(pair, outline, depth, power, fullness, start_f=0., drift=(0., 0.)):
     return loft(rings, cap_end=True)
 
 
-def build_m2_1028(collection, materials):
+def build_m2_1028(collection, materials, door):
     """Body colour bullet, its face cut flat along the door, on a flared pedestal."""
     cut, lean = 1.66, 27
     towards = np.array((math.sin(math.radians(lean)), 0, math.cos(math.radians(lean))))
-    pair = Pair(collection, materials, 74.6, towards * (cut + 1.35) + (0, -1.9, 0))
+    pair = Pair(collection, materials, door, 74.6, towards * (cut + 1.35) + (0, -1.9, 0))
     outline = cut_disc(2.45, cut, lean)
     drift = -1.1 * towards
     pair.add('Shell', bullet(pair, outline, 4.8, 1.75, .56, drift=(drift[0], drift[2])), 'paint', pair.axes[1])
@@ -180,9 +180,9 @@ def build_m2_1028(collection, materials):
         pair.screw(f'Screw{u:+.0f}', u, 0, .17, .15)
 
 
-def build_runabout(collection, materials):
+def build_runabout(collection, materials, door):
     """Polished round bullet with blue glass on a cast oval foot."""
-    pair = Pair(collection, materials, 74.8, (1.6, -1.25, 2.8))
+    pair = Pair(collection, materials, door, 74.8, (1.6, -1.25, 2.8))
     outline = disc(2.15)
     pair.add('Shell', bullet(pair, outline, 3.75, 2.25, .55), 'polished', pair.axes[1])
     pair.face(outline, [(0, 0), (.02, -.06), (.07, -.09), (.12, -.06)], [(.12, -.06), (.2, -.03), (.25, .06), (.6, .16)],
@@ -197,9 +197,9 @@ def build_runabout(collection, materials):
         pair.screw(f'Screw{u:+.0f}', u, 0, .2, .17)
 
 
-def build_jass(collection, materials):
+def build_jass(collection, materials, door):
     """Round head with a separate rim band, a deep parabolic shell, a ball neck and a boat plate."""
-    pair = Pair(collection, materials, 74.8, (1.6, -1.15, 3.05))
+    pair = Pair(collection, materials, door, 74.8, (1.6, -1.15, 3.05))
     band = disc(2.12)
     pair.add('Shell', bullet(pair, disc(2.02), 3.35, 1.7, .6, start_f=.62), 'paint', pair.axes[1])
     rows = [(0, 0), (-.02, .06), (-.02, .56), (.02, .62), (.12, .63)]
@@ -222,9 +222,9 @@ def build_jass(collection, materials):
         pair.screw(f'Screw{u:+.0f}', u, 0, .1, .13)
 
 
-def build_corns(collection, materials):
+def build_corns(collection, materials, door):
     """Chrome rounded rectangle with a shallow pyramid back on a long blade arm."""
-    pair = Pair(collection, materials, 75.4, (3.1, -4.6, 2.55))
+    pair = Pair(collection, materials, door, 75.4, (3.1, -4.6, 2.55))
     outline = rounded_box(2.92, 1.92, 3.5)
     # f, half width, half height, power: the rim band, then flat faces running in to the hub.
     back = eased(np.array([
@@ -248,9 +248,9 @@ def build_corns(collection, materials):
     pair.screw('ArmScrew', -1.35, 0, .28, .13)
 
 
-def build_apr(collection, materials):
+def build_apr(collection, materials, door):
     """Body colour box with blue glass on a bent rod, over two stacked diamond plates."""
-    pair = Pair(collection, materials, 75.2, (4.1, -1.7, 4.15))
+    pair = Pair(collection, materials, door, 75.2, (4.1, -1.7, 4.15))
     half_width, half_height, power = 2.95, 1.7, 4.2
     outline = rounded_box(half_width, half_height, power)
     rings = []
@@ -277,9 +277,9 @@ def build_apr(collection, materials):
         pair.screw(f'Screw{u:+.1f}', u, 0, height, .14)
 
 
-def build_baby_turbo(collection, materials):
+def build_baby_turbo(collection, materials, door):
     """Body colour wedge on a ribbed boot; the boot stands on the front of a long slanted base."""
-    pair = Pair(collection, materials, 74.2, (4.05, .15, 2.1), yaw_deg=8)
+    pair = Pair(collection, materials, door, 74.2, (4.05, .15, 2.1), yaw_deg=8)
     outline = rounded_box(2.83, 1.74, 4.6)
     # Inner x, f, then outer x, f, half height and power: deep beside the boot, thin at the tip.
     body = eased(np.array([
@@ -335,9 +335,9 @@ PRODUCTS = [
 ]
 
 
-def product_builder(build):
+def product_builder(build, find_door=lambda: NaDoor(reference(['NA • Fixed shell']))):
     def build_pair(collection, materials):
-        build(collection, na_mirror_materials(materials))
+        build(collection, na_mirror_materials(materials), find_door())
         join_parts(collection)
     return build_pair
 
@@ -347,4 +347,5 @@ def main():
         build_kit({(collection, 'mirrors'): product_builder(build)}, value, label, 'build-na-mirrors.py')
 
 
-main()
+if __name__ == '__main__':
+    main()

@@ -20,7 +20,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit_panels import build_kit, reference  # noqa: E402
 from mirror_parts import (  # noqa: E402
-    AROUND, GASKET_THICKNESS, DoorMount, add_part, eased, join_parts, loft, mirror_materials, ring,
+    AROUND, GASKET_THICKNESS, DoorMount, NaDoor, add_part, eased, join_parts, loft, mirror_materials, ring,
 )
 
 STEPS_PER_STATION = 3
@@ -229,10 +229,10 @@ def build_gasket(name, collection, mount, materials):
              facing=mount.world([0], [0], [1])[0] - mount.world([0], [0], [0])[0])
 
 
-def mirrors_builder(finish_key):
+def mirrors_builder(finish_key, find_door=lambda: NaDoor(reference(['NA • Fixed shell']))):
     def build(collection, materials):
         materials = mirror_materials(materials)
-        door = reference(['NA • Fixed shell'])
+        door = find_door()
         for side, letter in ((-1, 'L'), (1, 'R')):
             name = f'{collection.name}_{letter}'
             mount = VitaloniMount(side, door)
@@ -251,4 +251,5 @@ def main():
         build_kit({(collection, 'mirrors'): mirrors_builder(finish_key)}, value, label, 'build-vitaloni-mirrors.py')
 
 
-main()
+if __name__ == '__main__':
+    main()

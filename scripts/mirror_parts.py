@@ -1,4 +1,4 @@
-"""Shared tools for authoring NA door mirrors in Blender: lofts, finishes and the door mount.
+"""Shared tools for authoring door mirrors in Blender: lofts, finishes and the door mount.
 
 Lengths are inches: X spans the car, +Y is forward, Z is up. A mirror is drawn for the
 +X door and then mirrored to the other side.
@@ -76,6 +76,25 @@ def loft(rings, cap_start=False, cap_end=False):
     return np.vstack(rings), faces
 
 
+class NaDoor:
+    """The NA's rounded door top, with feet over the stock mirror's fixing holes."""
+
+    # How far a foot moves along the car from where it sits on an NA.
+    foot_shift_y = 0
+
+    def __init__(self, skin):
+        self.skin = skin
+
+    def seat(self, y):
+        """The skin point under the middle of a foot, and the direction up the door there."""
+        slope = self._point(y, MOUNT_Z + DOOR_PROBE) - self._point(y, MOUNT_Z - DOOR_PROBE)
+        return np.array(self._point(y, MOUNT_Z)), np.array(slope) / np.linalg.norm(slope)
+
+    def _point(self, y, z):
+        hit, *_ = self.skin.ray_cast(Vector((60, y, z)), Vector((-1, 0, 0)), 60)
+        return hit
+
+
 class DoorMount:
     """Where a foot sits: places its points on the +X door, then mirrors them.
 
@@ -85,17 +104,10 @@ class DoorMount:
     def __init__(self, side, door, center_y, foot_length=0):
         self.side = side
         self.door = door
-        self.center_y = center_y
-        point = self._skin(MOUNT_Z)
-        slope = self._skin(MOUNT_Z + DOOR_PROBE) - self._skin(MOUNT_Z - DOOR_PROBE)
-        self.up = np.array(slope) / np.linalg.norm(slope)
+        point, self.up = door.seat(center_y + door.foot_shift_y)
         self.out = np.cross((0, 1, 0), self.up)
         # A flat foot on a crowned door: its middle clears the skin by the whole gasket.
-        self.origin = np.array(point) + self.out * GASKET_THICKNESS - np.array((0, foot_length / 2, 0))
-
-    def _skin(self, z):
-        hit, *_ = self.door.ray_cast(Vector((60, self.center_y, z)), Vector((-1, 0, 0)), 60)
-        return hit
+        self.origin = point + self.out * GASKET_THICKNESS - np.array((0, foot_length / 2, 0))
 
     def world(self, u, v, w):
         points = self.origin + np.outer(u, (0, 1, 0)) + np.outer(v, self.up) + np.outer(w, self.out)
@@ -105,7 +117,7 @@ class DoorMount:
         """Foot plan points dropped along the foot's normal onto the door."""
         points = self.world(u, v, np.full(len(u), 1.0)) * (self.side, 1, 1)
         inward = Vector(-self.out)
-        dropped = [self.door.ray_cast(Vector(point), inward, 4)[0] for point in points]
+        dropped = [self.door.skin.ray_cast(Vector(point), inward, 4)[0] for point in points]
         return (np.array(dropped) - self.out * GASKET_SINK) * (self.side, 1, 1)
 
 
