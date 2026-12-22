@@ -463,6 +463,20 @@ blender -b --python-exit-code 1 --python scripts/build-dcuatro-nb.py -- public
 References: [full kit](https://www.instagram.com/p/C_qc6yhNf_5/),
 [the maker's car in primer](https://www.instagram.com/p/C-SUtAaiHmt/)
 
+`scripts/build-vary-nb.py` models a Garage Vary Type-N inspired front bumper, side steps and
+rear bumper for the NB1. The front and rear keep the stock bumper down to a level cut just under
+the lamps, so every seam is the stock one, and the new skin carries on from its surface. The
+shape is triangulated from photos of the maker's car and three owners' cars; the undersides, the
+inside of the rear opening and the exhaust tip are estimated.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-vary-nb.py -- public
+```
+
+References: [front](https://vary.co.jp/?pid=101546211), [side steps](https://vary.co.jp/?pid=101546223),
+[rear](https://vary.co.jp/?pid=101546236), [white NB](https://www.instagram.com/p/DDKjjpfSwfp/),
+[silver NB](https://www.instagram.com/p/DDVXPCOyByE/), [green NB](https://www.instagram.com/p/DNJfKImRzJ1/)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01 and Hayashi Street wheels
 
 `scripts/build-classic-wheels.py` models three period wheels. Proportions are read from

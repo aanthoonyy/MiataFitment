@@ -262,6 +262,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/bumper-front/dcuatro-nb.glb",
       fits: ["nb"],
     },
+    {
+      value: "garage-vary-n-nb",
+      label: STRINGS.car.bodyPartNames.GarageVaryN,
+      model: "/body/nb/bumper-front/garage-vary-n-nb.glb",
+      fits: ["nb"],
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -357,6 +363,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       value: "dcuatro-nb",
       label: STRINGS.car.bodyPartNames.DCuatro,
       model: "/body/nb/bumper-rear/dcuatro-nb.glb",
+      fits: ["nb"],
+    },
+    {
+      value: "garage-vary-n-nb",
+      label: STRINGS.car.bodyPartNames.GarageVaryN,
+      model: "/body/nb/bumper-rear/garage-vary-n-nb.glb",
       fits: ["nb"],
     },
   ],
@@ -475,6 +487,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       value: "dcuatro-nb",
       label: STRINGS.car.bodyPartNames.DCuatro,
       model: "/body/nb/skirts/dcuatro-nb.glb",
+      fits: ["nb"],
+    },
+    {
+      value: "garage-vary-n-nb",
+      label: STRINGS.car.bodyPartNames.GarageVaryN,
+      model: "/body/nb/skirts/garage-vary-n-nb.glb",
       fits: ["nb"],
     },
   ],
@@ -621,6 +639,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "trap-lip",
     "charge-speed",
     "dcuatro-nb",
+    "garage-vary-n-nb",
   ],
   bumperRear: [
     "bn",
@@ -637,6 +656,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "rs-active-1",
     "charge-speed",
     "dcuatro-nb",
+    "garage-vary-n-nb",
   ],
   skirts: [
     "bn",
@@ -653,6 +673,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "rs-active",
     "charge-speed",
     "dcuatro-nb",
+    "garage-vary-n-nb",
   ],
   wing: [
     "lip-1",
