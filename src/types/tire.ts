@@ -30,3 +30,27 @@ export interface TreadChain {
   /** Angular extent of the crown arc, measured off the tread centreline. */
   crownAngle: number;
 }
+
+/** The whole cross section as lathe points in scene feet, outboard bead to inboard bead. */
+export interface TireSection {
+  points: THREE.Vector2[];
+  /** Lengths along the rubber: one sidewall, then on to where its shoulder meets the crown. */
+  sidewallFt: number;
+  shoulderFt: number;
+}
+
+/** Where the lettering sits on a sidewall, measured along the rubber from the rim's flange. */
+export interface LetteringBand {
+  centreFt: number;
+  heightFt: number;
+  /** How much of the tire's turn one copy of the lettering takes up. */
+  arcRad: number;
+}
+
+/** One point of the section on the lettering and relief textures. */
+export interface TextureRow {
+  /** How far along the lettering a radian round the tire moves; negative where it runs backwards. */
+  letteringPerRad: number;
+  letteringV: number;
+  reliefV: number;
+}

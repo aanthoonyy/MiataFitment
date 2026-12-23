@@ -10,6 +10,7 @@ export const STRINGS = {
   brand: {
     name: "Miata Fitment",
     logoAlt: "Miata Fitment Logo",
+    tireLettering: "miatafitment.com",
   },
 
   common: {

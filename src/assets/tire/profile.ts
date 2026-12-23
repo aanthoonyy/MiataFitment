@@ -1,10 +1,10 @@
 import * as THREE from "three";
 import { sidewallHalfWidthAt } from "./carcass";
-import type { TreadChain } from "@/types/tire";
+import type { TireSection, TreadChain } from "@/types/tire";
 // Everything upstream is worked in inches; the scene is in feet. Divided across
 // the whole point rather than converted per axis.
 import { RIM_FLANGE_HEIGHT_IN } from "@/constants/rimFlange";
-import { INCHES_PER_FOOT } from "@/utils/unitConversions";
+import { INCHES_PER_FOOT, inchesToFeet } from "@/utils/unitConversions";
 
 // --- turning the solved section into lathe points -------------------------
 
@@ -55,29 +55,47 @@ function sidewallPoints(chain: TreadChain, rimRadius: number): THREE.Vector2[] {
   return points;
 }
 
+/** Distance along the rubber from the first point to each of them. */
+export function distancesAlong(points: THREE.Vector2[]): number[] {
+  let distance = 0;
+  let previous = points[0];
+  return points.map((point) => {
+    distance += previous ? point.distanceTo(previous) : 0;
+    previous = point;
+    return distance;
+  });
+}
+
+const lengthOf = (points: THREE.Vector2[]) => Math.max(...distancesAlong(points));
+
 // Half the cross section, from the outboard bead round to the centre of the
-// tread. Each run shares its first point with the previous run's last, so the
-// joins are dropped as they are concatenated.
-function halfProfile(chain: TreadChain, rimRadius: number): THREE.Vector2[] {
-  const sidewall = sidewallPoints(chain, rimRadius);
-  const shoulder = arcPoints(
-    chain.shoulderCentre,
-    chain.shoulderRadius,
-    [Math.PI / 2 - chain.joinAngle, chain.crownAngle],
-    SHOULDER_SEGMENTS,
-  );
-  const crown = arcPoints(chain.crownCentre, chain.crownRadius, [chain.crownAngle, 0], CROWN_SEGMENTS);
-  return [...sidewall, ...shoulder.slice(1), ...crown.slice(1)];
+// tread, in its three runs. Each starts on the point the one before ended on.
+function halfProfile(chain: TreadChain, rimRadius: number) {
+  return {
+    sidewall: sidewallPoints(chain, rimRadius),
+    shoulder: arcPoints(
+      chain.shoulderCentre,
+      chain.shoulderRadius,
+      [Math.PI / 2 - chain.joinAngle, chain.crownAngle],
+      SHOULDER_SEGMENTS,
+    ),
+    crown: arcPoints(chain.crownCentre, chain.crownRadius, [chain.crownAngle, 0], CROWN_SEGMENTS),
+  };
 }
 
 // The full section for the lathe: half of it mirrored about the tread centre
-// back out to the far bead, then converted to the scene's units.
-export function tireProfile(chain: TreadChain, rimRadius: number): THREE.Vector2[] {
-  const half = halfProfile(chain, rimRadius);
-  const points = half.slice();
-  for (const point of half.slice(0, -1).reverse()) {
-    points.push(new THREE.Vector2(point.x, -point.y));
-  }
-  for (const point of points) point.divideScalar(INCHES_PER_FOOT);
-  return points;
+// back out to the far bead, then converted to the scene's units. The points the
+// runs share are dropped as they are joined.
+export function tireSection(chain: TreadChain, rimRadius: number): TireSection {
+  const { sidewall, shoulder, crown } = halfProfile(chain, rimRadius);
+  const half = [...sidewall, ...shoulder.slice(1), ...crown.slice(1)];
+  const mirrored = half
+    .slice(0, -1)
+    .reverse()
+    .map((point) => new THREE.Vector2(point.x, -point.y));
+  return {
+    points: [...half, ...mirrored].map((point) => point.clone().divideScalar(INCHES_PER_FOOT)),
+    sidewallFt: inchesToFeet(lengthOf(sidewall)),
+    shoulderFt: inchesToFeet(lengthOf(shoulder)),
+  };
 }
