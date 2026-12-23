@@ -7,6 +7,9 @@ import type { ChassisSpecs, ShellFit, ShellMeasurements } from "@/types/chassis"
 // arch lips sit further in from their widest point than the real ones, so matching it made
 // every wheel poke too far. They are forum consensus, good to about 5 mm of offset.
 //
+// Track and flush wheels both belong to a car at the camber its ride height gives. Camber
+// adjusted past that moves the hub further out (camberShiftOutboardFt), so don't add it here.
+//
 // NA: 1990 brochure, 55.5/56.2 in. NB: 1999 on 14in +45 wheels, 55.3/56.3 in; the 2001
 // figures on +40 wheels are 10 mm wider and give the same hub. ND: 1495/1505 mm.
 //
@@ -39,6 +42,8 @@ const NA_SHELL: ShellMeasurements = {
   archLipHeightIn: { front: -2.16, rear: -1.46 },
   archLipFromCentreIn: { front: 33.72, rear: 33.59 },
   // A 1991 on 15x9 +0 at -3.1 degrees, photographed head on, pokes about this much more.
+  // Lowering alone gives -3.1 at 10.6 in hub to fender, so its hub isn't counted as shifted. If
+  // that car sat at stock height instead, this is 6 mm too much.
   frontLipExcessMm: 8,
   rearLipShortfallIn: 0,
 };

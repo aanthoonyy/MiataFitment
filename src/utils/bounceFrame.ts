@@ -11,6 +11,9 @@ import type { CarModel, WheelPosition, WheelRotation } from "@/types/car";
 //
 // Deliberately not routed through calculateWheelPosition, which clamps camberDeg
 // to the slider's range. Mid-bounce camberDeg can legitimately leave that range.
+//
+// The hub stays where it rests. Bouncing swings both arms and leaves the eccentric bolts alone,
+// so the sideways shift from adjusting camber doesn't change.
 export function bounceCornerRotation(
   corner: WheelPosition,
   settings: Settings,

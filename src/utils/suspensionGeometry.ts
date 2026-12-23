@@ -5,7 +5,7 @@
 // FitmentSettings.tsx, with a comment in one file pointing at another.
 
 import { stockHubToFender } from "@/constants/chassisSpecs";
-import { feetToInches, mmToFeet } from "@/utils/unitConversions";
+import { degreesToRadians, feetToInches, mmToFeet } from "@/utils/unitConversions";
 import type { Axle, CarModel } from "@/types/car";
 
 /** Ride-height slider value corresponding to a stock car: hub height in scene feet. */
@@ -70,4 +70,41 @@ export function camberFromRideHeight(model: CarModel, axle: Axle, rideHeightFt: 
   const gainedDeg =
     camberFromHubToFender(axle, hubToFenderIn) - camberFromHubToFender(axle, stockHubToFender(model, axle));
   return clampCamber(Number((STOCK_CAMBER_DEG + gainedDeg).toFixed(1)));
+}
+
+// --- Where the hub goes when camber is set apart from the ride height ---
+//
+// Every Miata sets camber with eccentric bolts at the inner end of a lower arm or link, front
+// and rear (Mazda's ND manual, and owners of the NA and NB). The top of the upright stays where
+// it was and the bottom swings out around it, so the hub, part way down, moves outboard too.
+
+// Height of that upper pivot above the hub.
+// NA and NB front: a builder's measured upright, 123.5 mm; a second set of figures says 121.
+// NA and NB rear: measured with the wheel upright, 16 3/16 in off the ground against a hub at
+// 11 7/16, so 121 mm; a second set says 130. The NB is assumed to match the NA.
+// ND, and the NC it shares its layout with: estimated. A kit builder's NC front model uses 133 mm,
+// and nobody seems to have published the rear, so it is taken to be much the same.
+const NA_UPPER_PIVOT_MM: Record<Axle, number> = { front: 123, rear: 121 };
+const ND_UPPER_PIVOT_MM: Record<Axle, number> = { front: 133, rear: 130 };
+const UPPER_PIVOT_ABOVE_HUB_MM: Record<CarModel, Record<Axle, number>> = {
+  na: NA_UPPER_PIVOT_MM,
+  nb: NA_UPPER_PIVOT_MM,
+  nb2: NA_UPPER_PIVOT_MM,
+  nc: ND_UPPER_PIVOT_MM,
+  nd: ND_UPPER_PIVOT_MM,
+};
+
+/**
+ * How far outboard the hub sits for having its camber adjusted away from what the ride height
+ * gives. Zero on a car nobody adjusted, stock or lowered.
+ *
+ * Lowering swings both arms, which moves the hub sideways as well, but only by millimetres, and
+ * the arm angles anyone has published disagree on how many. So it is left out. The hub also
+ * rises a little as it swings, but ride height is set as the hub's own height, so that is
+ * already in it.
+ */
+export function camberShiftOutboardFt(model: CarModel, axle: Axle, rideHeightFt: number, camberDeg: number): number {
+  const settledRad = degreesToRadians(camberFromRideHeight(model, axle, rideHeightFt));
+  const swing = Math.sin(settledRad) - Math.sin(degreesToRadians(camberDeg));
+  return mmToFeet(UPPER_PIVOT_ABOVE_HUB_MM[model][axle] * swing);
 }

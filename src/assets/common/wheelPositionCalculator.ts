@@ -1,7 +1,7 @@
 import type { Settings } from "@/types/settings";
-import { cornerAnchor, isFront, isLeft as isLeftCorner } from "@/constants/wheelPositions";
+import { axleOf, cornerAnchor, isFront, isLeft as isLeftCorner } from "@/constants/wheelPositions";
 import { axleSettings } from "@/utils/axleSettings";
-import { clampCamber, casterShiftForwardFt } from "@/utils/suspensionGeometry";
+import { camberShiftOutboardFt, clampCamber, casterShiftForwardFt } from "@/utils/suspensionGeometry";
 import { wheelRotation } from "@/utils/wheelRotation";
 import { mmToFeet } from "@/utils/unitConversions";
 import type { WheelPositionData } from "@/types/fitment";
@@ -19,7 +19,10 @@ export function calculateWheelPosition(
   const anchor = cornerAnchor(model, position);
   const casterShiftFt = isFront(position) ? casterShiftForwardFt(settings.frontCasterDeg) : 0;
 
-  const { xRad, zRad } = wheelRotation(position, clampCamber(camberDeg), toeRad);
+  const drawnCamberDeg = clampCamber(camberDeg);
+  const camberShiftFt = camberShiftOutboardFt(model, axleOf(position), rideHeightFt, drawnCamberDeg);
+
+  const { xRad, zRad } = wheelRotation(position, drawnCamberDeg, toeRad);
   const offset = mmToFeet(isLeft ? -wheelOffsetMm : wheelOffsetMm);
   const spacer = mmToFeet(isLeft ? wheelSpacerMm : -wheelSpacerMm);
 
@@ -31,7 +34,7 @@ export function calculateWheelPosition(
     position: {
       x: anchor.x - casterShiftFt,
       y: rideHeightFt,
-      z: anchor.z + offset + spacer,
+      z: anchor.z + offset + spacer + (isLeft ? camberShiftFt : -camberShiftFt),
     },
   };
 }
