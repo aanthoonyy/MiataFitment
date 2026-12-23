@@ -3129,5 +3129,39 @@
     "materials": [
       "Miata_Paint_ClassicRed"
     ]
+  },
+  {
+    "source": "PandemV1Front",
+    "authored": true,
+    "generator": "scripts/build-pandem-lip.py",
+    "slot": "bumper-front",
+    "value": "pandem-v1-lip",
+    "label": "Pandem V1 Inspired",
+    "path": "/body/na/bumper-front/pandem-v1-lip.glb",
+    "bounds_inches": [
+      [
+        -33.110939025878906,
+        33.110939025878906
+      ],
+      [
+        130.14425659179688,
+        151.37994384765625
+      ],
+      [
+        -20.64259910583496,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 21680,
+    "faces": 24747,
+    "materials": [
+      "Miata_Lens_Amber",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Trim_Bolt"
+    ]
   }
 ]

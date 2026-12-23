@@ -347,6 +347,23 @@ References: [option catalogue](https://www.instagram.com/p/DJSM59HBH-D/),
 [R package lip](https://mossmiata.com/1990-1997-mx-5-miata/900-969-r-package-front-air-dam),
 [TRAP wing](https://www.instagram.com/p/DBpBXQ7T2rx/)
 
+## Pandem V1 inspired front lip
+
+`scripts/build-pandem-lip.py` keeps the stock bumper, with its mouth and turn signals, and rivets a lip
+over its lower half. It is measured from the sellers' photos of one car, with a camera fitted to each. The
+lip starts under the mouth, climbs to a pointed strap behind each turn signal and folds out into a thin
+blade that is widest at the wheels. The vents and the black plate on that car are its owner's, so they are
+left out. The sheet and bolt tools it shares with the ducktail are in `scripts/riveted_panels.py`. The
+collection is `PandemV1Front`; the value is `pandem-v1-lip`, because `build_kit` replaces every part that
+shares a value.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-pandem-lip.py -- build/pandem-lip
+```
+
+References: [the seller's page](https://www.rocketbunnypandem.com/products/rocket-bunny-racing-v1-0-mazda-na-mx-5-miata-duck-wing-1989-1997),
+[GReddy's page](https://www.greddy.com/products/17040220).
+
 ## Le Mans kit and 101 Narrow front bumper
 
 `scripts/build-le-mans.py` builds the nose, side sills and rear bumper of the "Finish Line" dealer

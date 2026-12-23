@@ -332,6 +332,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/na/bumper-front/racing-beat-type-1.glb",
       fits: ["na"],
     },
+    {
+      value: "pandem-v1-lip",
+      label: STRINGS.car.bodyPartNames.PandemV1,
+      model: "/body/na/bumper-front/pandem-v1-lip.glb",
+      fits: ["na"],
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -798,6 +804,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "mazdaspeed-nb2",
     "autoexe-nb04",
     "racing-beat-type-1",
+    "pandem-v1-lip",
   ],
   bumperRear: [
     "bn",
