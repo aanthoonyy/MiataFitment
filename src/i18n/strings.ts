@@ -250,6 +250,7 @@ export const STRINGS = {
       HeadlightsPitcrew: "Pitcrew",
       Rack: "Luggage Rack",
       RacingBeatType2: "RB Type II Inspired",
+      RacingBeatType1: "RB Type I Inspired",
     },
     bodySlots: {
       bumperFront: "Front Bumper",

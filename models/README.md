@@ -252,6 +252,21 @@ blender -b --python-exit-code 1 --python scripts/build-racing-beat-type-2-wing.p
 References: [on the NA](https://www.gomiata.com/rabetyiimire.html),
 [on the NB](https://www.gomiata.com/racbeatrearw1.html).
 
+## Racing Beat Type I nose
+
+`scripts/build-racing-beat-type-1.py` builds part 57100, a half shell over the stock nose with a
+round driving lamp in each end of its mouth and a brake slot in each corner. Three of the maker's
+photos of one car were fitted together to the stock lamps, side markers and shared points. It
+keeps the stock turn signals and rebuilds the side markers in its own skin. The lamps are in all
+three photos, so they are part of it here; the badge above the mouth is left out. How deep the
+mouth and slots run behind the skin is an estimate. The collection is `RacingBeatType1Front`.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-racing-beat-type-1.py -- build/racing-beat-type-1
+```
+
+Reference: [Type I nose](https://www.gomiata.com/racbeattypin.html).
+
 ## VeilSide, Goda and RS Aizawa parts
 
 `scripts/crease_panels.py` holds what these three share: skins with real openings, crisp creases, and

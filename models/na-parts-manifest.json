@@ -3065,5 +3065,41 @@
     "materials": [
       "Miata_Paint_ClassicRed"
     ]
+  },
+  {
+    "source": "RacingBeatType1Front",
+    "authored": true,
+    "generator": "scripts/build-racing-beat-type-1.py",
+    "slot": "bumper-front",
+    "value": "racing-beat-type-1",
+    "label": "Racing Beat Type I Inspired",
+    "path": "/body/na/bumper-front/racing-beat-type-1.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.34242248535156
+      ],
+      [
+        -20.79736328125,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 42553,
+    "faces": 51000,
+    "materials": [
+      "Miata_Lens_Amber",
+      "Miata_Lens_Driving",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Reflector_Chrome",
+      "Miata_Seal_Rubber"
+    ]
   }
 ]
