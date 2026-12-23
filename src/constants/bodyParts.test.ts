@@ -83,7 +83,7 @@ describe("wide flares", () => {
 describe("picker pictures", () => {
   // A missing one means scripts/render-body-thumbnails.py has not been run for a new part.
   it("exist for every part on offer", () => {
-    const pictures = (["na", "nb", "nb2"] as const).flatMap((model) =>
+    const pictures = (["na", "nb", "nb2", "nd"] as const).flatMap((model) =>
       slotsWithChoices(model).flatMap((slot) =>
         bodyPartsFor(model, slot).map((part) => bodyPartPicturePath(model, slot, part)),
       ),
@@ -100,5 +100,15 @@ describe("ND", () => {
     );
 
     expect([shellModelPath("nd"), ...panels].filter((path) => !path || !existsSync(`public${path}`))).toEqual([]);
+  });
+
+  it("has a file for every part on offer, and offers none to the other cars", () => {
+    const offered = slotsWithChoices("nd").flatMap((slot) =>
+      bodyPartsFor("nd", slot).filter((part) => part.value !== "stock"),
+    );
+
+    expect(slotsWithChoices("nd")).toEqual(expect.arrayContaining(["bumperFront", "bumperRear", "skirts", "wing"]));
+    expect(offered.filter(({ model }) => !model?.startsWith("/body/nd/") || !existsSync(`public${model}`))).toEqual([]);
+    expect(resolveBodyPart("na", "bumperFront", "ms-aero")).toBe("stock");
   });
 });

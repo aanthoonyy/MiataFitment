@@ -184,8 +184,10 @@ export const STRINGS = {
     bodyPartNames: {
       WingsWest: "WW Inspired",
       GarageVary1: "GV Type I Inspired",
+      GarageVary: "GV Inspired",
       GarageVaryN: "GV Type N Inspired",
       MazdaspeedType2: "MS Type II Inspired",
+      MSAero: "MS Aero Inspired",
       MazdaspeedN2: "MS N2 Inspired",
       USRacingSports: "USRS Inspired",
       Bomex: "BX Inspired",

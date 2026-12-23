@@ -55,6 +55,13 @@ const ndStockPart = (slot: string): BodyPart => ({
   fits: ND_SHELL,
 });
 
+const ndPart = (slot: string, value: string, label: string): BodyPart => ({
+  value,
+  label,
+  model: `/body/nd/${slot}/${value}.glb`,
+  fits: ND_SHELL,
+});
+
 const NB2_STOCK_FRONT: BodyPart = {
   value: STOCK_BODY_PART,
   label: STRINGS.car.bodyPartNames.stock,
@@ -356,6 +363,9 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/bumper-front/carbonmiata.glb",
       fits: NB_SHELL,
     },
+    ndPart("bumper-front", "ms-aero", STRINGS.car.bodyPartNames.MSAero),
+    ndPart("bumper-front", "charge-speed-nd", STRINGS.car.bodyPartNames.ChargeSpeed),
+    ndPart("bumper-front", "garage-vary-nd", STRINGS.car.bodyPartNames.GarageVary),
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -489,6 +499,9 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/bumper-rear/mazdaspeed-nb2.glb",
       fits: NB_SHELL,
     },
+    ndPart("bumper-rear", "ms-aero", STRINGS.car.bodyPartNames.MSAero),
+    ndPart("bumper-rear", "charge-speed-nd", STRINGS.car.bodyPartNames.ChargeSpeed),
+    ndPart("bumper-rear", "garage-vary-nd", STRINGS.car.bodyPartNames.GarageVary),
   ],
   fendersFront: [
     NA_STOCK_FENDERS,
@@ -691,6 +704,9 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/skirts/mazdaspeed-nb2.glb",
       fits: NB_SHELL,
     },
+    ndPart("skirts", "ms-aero", STRINGS.car.bodyPartNames.MSAero),
+    ndPart("skirts", "charge-speed-nd", STRINGS.car.bodyPartNames.ChargeSpeed),
+    ndPart("skirts", "garage-vary-nd", STRINGS.car.bodyPartNames.GarageVary),
   ],
   roof: [
     naStockPart("roof"),
@@ -792,6 +808,8 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/na/wing/pandem-v1-ducktail.glb",
       fits: ["na"],
     },
+    ndPart("wing", "ms-aero", STRINGS.car.bodyPartNames.MSAero),
+    ndPart("wing", "garage-vary-nd", STRINGS.car.bodyPartNames.GarageVary),
   ],
   headlights: [
     stockPart(),
@@ -889,6 +907,9 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "mazdaspeed-nb2",
     "autoexe-nb04",
     "racing-beat-type-1",
+    "ms-aero",
+    "charge-speed-nd",
+    "garage-vary-nd",
   ],
   bumperRear: [
     "bn",
@@ -911,6 +932,9 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "nopro-nb",
     "kg-works",
     "mazdaspeed-nb2",
+    "ms-aero",
+    "charge-speed-nd",
+    "garage-vary-nd",
   ],
   skirts: [
     "bn",
@@ -934,6 +958,9 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "nopro-nb",
     "kg-works",
     "mazdaspeed-nb2",
+    "ms-aero",
+    "charge-speed-nd",
+    "garage-vary-nd",
   ],
   wing: [
     "lip-1",
@@ -949,6 +976,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "tuckin99",
     "racing-beat-type-2",
     "m2-1001-spoiler",
+    "ms-aero",
+    "garage-vary-nd",
   ],
   mirrors: [
     "vitaloni-california",

@@ -54,7 +54,7 @@ VIEWS = {
     'wing': View((-.75, -1, .55), 84, True, centre=(0, 8, 14)),
     'mirrors': View((-.75, 1, .2), 15, False, one_side=True),
 }
-SHELLS = {'na': 'na', 'nb': 'nb', 'nb2': 'nb'}
+SHELLS = {'na': 'na', 'nb': 'nb', 'nb2': 'nb', 'nd': 'nd'}
 
 
 def import_glb(path):
