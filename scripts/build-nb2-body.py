@@ -9,6 +9,7 @@ Inches throughout: x across the car, y forward, z up. The mouth and fog lights a
 from a head-on photo whose camera was fitted to the lamps, hood line and windshield.
 """
 import sys
+from heapq import heappop, heappush
 from pathlib import Path
 
 import numpy as np
@@ -79,7 +80,10 @@ FLOOR_SEAM = ((0, 133.25, -20.14), (21.55, 133.25, -21.09), (28.85, 133.34, -20.
 # Lowest edge of the face as (x, z), from the wheel arch to the centre.
 CHIN = ((26.87, -20.09), (25.14, -20.12), (22.70, -20.20), (16.31, -20.45), (12.14, -20.62), (7.0, -20.72), (0, -20.75))
 
-LAMP_NOTCH = 7
+# Which point of the lamp's edge the notch at its end starts from.
+LAMP_NOTCH = 6
+# How far a listed point may sit from the seam's vertex.
+SEAM_SNAP_IN = .4
 # How the skin rounds over to the edge under the lamp, and settles onto the other seams.
 LAMP_SHOULDER_IN = 1.25
 SEAM_BLEND_IN = 1.6
@@ -293,7 +297,7 @@ def radius_of(points):
 class BumperSkin:
     """The bumper's face as a function of the flat layout, before its openings are cut."""
 
-    def __init__(self, seam):
+    def __init__(self, seam, notch):
         self.seam = {name: resample(line, .25) for name, line in seam.items()}
         ring = np.array(SKIN_POINTS, float)
         places = flatten(ring)
@@ -301,7 +305,7 @@ class BumperSkin:
         self.radius = ThinPlate(np.vstack([places, places[sideways] * (-1, 1)]),
                                 np.concatenate([radius_of(ring), radius_of(ring[sideways])]), stiffness=SKIN_STIFFNESS)
         # The lamp's edge ends in a small notch, which the skin around it ignores.
-        eased = seam | {'lamp': seam['lamp'][[*range(LAMP_NOTCH), -1]]}
+        eased = seam | {'lamp': np.vstack([seam['lamp'][:notch + 1], seam['lamp'][-1:]])}
         self.edges = {name: (flatten(line), radius_of(line)) for name, line in (
             (name, resample(line, .25)) for name, line in eased.items())}
         self.brow = None
@@ -406,47 +410,80 @@ def teardrop():
                                ring(centre, FOG_RADIUS_IN, round_part[:1])]), .3)[:-1]
 
 
-def bumper_seam(document, binary):
-    """The NB1 bumper's own edge vertices, looked up by their rounded positions."""
-    [(_, vertices, _)] = read_surfaces(document, binary)
-    points = np.stack([vertices[:, 0], -vertices[:, 2], vertices[:, 1]], 1).astype(np.float64)
+class BumperEdges:
+    """The outline and sharp edges of the NB1 bumper, to trace the seams between listed points."""
 
-    def exact(line):
-        found = []
-        for point in line:
-            distances = np.linalg.norm(points - point, axis=1)
-            if distances.min() > .06:
-                raise RuntimeError(f'No bumper vertex at {point}')
-            found.append(points[distances.argmin()])
-        return np.array(found)
-    return exact
+    def __init__(self, document, binary):
+        [(_, vertices, triangles)] = read_surfaces(document, binary)
+        points = np.stack([vertices[:, 0], -vertices[:, 2], vertices[:, 1]], 1).astype(np.float64)
+        self.points, welded = np.unique(points, axis=0, return_inverse=True)
+        welded = welded.ravel()
+        uses = {}
+        for corners in triangles.tolist():
+            for start, end in zip(corners, corners[1:] + corners[:1]):
+                uses.setdefault(frozenset((welded[start], welded[end])), set()).add(frozenset((start, end)))
+        counts = {}
+        for start, end in np.sort(welded[triangles][:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1).tolist():
+            counts[start, end] = counts.get((start, end), 0) + 1
+        self.beside = {}
+        for (start, end), count in counts.items():
+            # An edge of one triangle is on the outline; one with two sets of vertices is sharp.
+            if count == 1 or len(uses[frozenset((start, end))]) > 1:
+                self.beside.setdefault(start, []).append(end)
+                self.beside.setdefault(end, []).append(start)
+        self.listed = np.array(sorted(self.beside))
+
+    def nearest(self, point):
+        distances = np.linalg.norm(self.points[self.listed] - point, axis=1)
+        if distances.min() > SEAM_SNAP_IN:
+            raise RuntimeError(f'No bumper edge at {point}')
+        return int(self.listed[distances.argmin()])
+
+    def walk(self, start, end):
+        """The shortest way along the edges."""
+        reached, waiting = {}, [(0., start, start)]
+        while waiting:
+            length, vertex, before = heappop(waiting)
+            if vertex in reached:
+                continue
+            reached[vertex] = before
+            if vertex == end:
+                break
+            for onward in self.beside[vertex]:
+                heappush(waiting, (length + float(np.linalg.norm(self.points[onward] - self.points[vertex])), onward, vertex))
+        way = [end]
+        while way[-1] != start:
+            way.append(reached[way[-1]])
+        return way[::-1]
+
+    def trace(self, line):
+        """The seam through the listed points, and where along it they are."""
+        stops = [self.nearest(point) for point in line]
+        way, marks = stops[:1], [0]
+        for start, end in zip(stops, stops[1:]):
+            way += self.walk(start, end)[1:]
+            marks.append(len(way) - 1)
+        return self.points[way], marks
 
 
 def build_bumper(output):
     document, binary = read_glb(NB1_BUMPER)
-    exact = bumper_seam(document, binary)
-    lines = HOOD_LIP, LAMP_EDGE, FENDER_EDGE, HOOD_GAP_FLOOR, FLOOR_SEAM
-    hood, lamp, fender, gap, floor = map(exact, lines)
-    seams = [(line, exact(np.array(points) * (-1, 1, 1)))
-             for line, points in zip((hood, lamp, fender, gap, floor), lines)]
+    edges = BumperEdges(document, binary)
+    (hood, hood_marks), (lamp, lamp_marks), (fender, _), (gap, gap_marks), (floor, floor_marks) = map(
+        edges.trace, (HOOD_LIP, LAMP_EDGE, FENDER_EDGE, HOOD_GAP_FLOOR, FLOOR_SEAM))
     hood[0, 0] = gap[0, 0] = floor[0, 0] = 0
-    skin = BumperSkin({'hood': hood, 'lamp': lamp, 'fender': fender})
+    skin = BumperSkin({'hood': hood, 'lamp': lamp, 'fender': fender}, lamp_marks[LAMP_NOTCH])
     fog = skin.lay_out(teardrop())
     face, chin = face_surface(skin, fog)
-    parts = [face, *underside(chin, floor), hood_gap(hood, gap), fog_scoop(skin, fog), *fog_lamp(), mouth_roll(skin), *mouth_box(skin)]
+    lip = split_at(hood, hood_marks[:3] + hood_marks[-1:])
+    parts = [face, *underside(chin, floor, floor[floor_marks[1]]), *hood_gap(lip, split_at(gap, gap_marks)),
+             fog_scoop(skin, fog), *fog_lamp(), mouth_roll(skin), *mouth_box(skin)]
     GlbWriter(document, binary, MATERIALS).write(
-        output / 'body/nb2/bumper-front/stock.glb', 'NB2_Stock_bumper-front', merged(settle_left(both_sides(parts), seams)))
+        output / 'body/nb2/bumper-front/stock.glb', 'NB2_Stock_bumper-front', merged(both_sides(parts)))
 
 
-def settle_left(surfaces, seams):
-    """The NB1's sides differ by a few hundredths, so the mirrored edges move onto the left side's own."""
-    for material, vertices, _ in surfaces:
-        points = np.stack([-vertices[:, 0], -vertices[:, 2], vertices[:, 1]], 1)
-        for right, left in seams if material == PAINT else ():
-            distance, place = nearest_on(right, points)
-            touching = (distance < 1e-4) & (vertices[:, 0] < 0)
-            vertices[touching, :3] = along(left, place[touching])[:, [0, 2, 1]] * (1, 1, -1)
-    return surfaces
+def split_at(line, marks):
+    return [line[start:end + 1] for start, end in zip(marks, marks[1:])]
 
 
 def face_surface(skin, fog):
@@ -511,7 +548,7 @@ def fog_offset(ring, distance):
     return ring + distance * away / np.linalg.norm(away, axis=1)[:, None]
 
 
-def underside(chin, floor):
+def underside(chin, floor, corner):
     """The chin curling under to the seam in front of the wheels."""
     inward = np.array([0, AXIS_Y, 0]) - chin * (1, 1, 0)
     inward /= np.linalg.norm(inward, axis=1)[:, None]
@@ -523,16 +560,26 @@ def underside(chin, floor):
     share = np.linspace(0, 1, len(chin))
     spans = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(back, axis=0), axis=1))])
     target = np.stack([np.interp(share, spans / spans[-1], back[:, axis]) for axis in range(3)], 1)
-    corner = np.abs(target[:, 0] - floor[1, 0]).argmin()
-    target[corner] = floor[1]
+    target[np.abs(target[:, 0] - corner[0]).argmin()] = corner
     return [grid_surface(PAINT, curl, towards=(0, .4, -1)),
             grid_surface(PAINT, [curl[-1], target], towards=(0, 0, -1))]
 
 
 def hood_gap(lip, gap_floor):
-    """The near wall of the hood's shut line."""
-    top = np.vstack([lip[:3], lip[4:]])
-    return grid_surface(PAINT, [top, gap_floor], towards=(0, -1, 0), flat=True)
+    """The near wall of the hood's shut line, piece by piece between the corners."""
+    walls = []
+    for top, bottom in zip(lip, gap_floor):
+        places = np.unique(np.concatenate([spread_along(top), spread_along(bottom)]).round(4))
+        rows = [np.stack([np.interp(places, spread_along(line), line[:, axis]) for axis in range(3)], 1)
+                for line in (top, bottom)]
+        walls.append(grid_surface(PAINT, rows, towards=(0, -1, 0), flat=True))
+    return walls
+
+
+def spread_along(line):
+    """How far along the line each point is, from 0 to 1."""
+    distances = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+    return distances / distances[-1]
 
 
 def fog_scoop(skin, fog):

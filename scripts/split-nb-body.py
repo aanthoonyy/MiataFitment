@@ -7,8 +7,11 @@ shell) and body/nb/<slot>/stock.glb into the output folder. Rerunning gives the 
 
 The body is one connected surface whose edges already follow the car's panel lines, so each
 panel is flooded out from a seed up to its seam. Only the front bumper's last inch before the
-wheel arch has no edge to follow; two edges are split there. Vertices are never moved or
-reshaded, so the shell plus every stock part is the original surface.
+wheel arch has no edge to follow; two edges are split there.
+
+The original has few, large triangles. nb_smooth.py rebuilds its +x side as a dense, evenly curved
+surface and the other side is its mirror image. Panels keep the same vertices along their seams,
+so the shell and the stock parts close without gaps. Takes about a minute.
 
 The openings are then closed behind the panels: dark sheets where the bumpers and skirts were,
 door skin where the mirrors stood. The hardtop's opening stays open, as there is no interior.
@@ -20,6 +23,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from glb_mesh import GlbWriter, read_glb, read_surfaces  # noqa: E402
+from nb_smooth import CENTRE_IN, LONGEST_IN, Edges, SmoothHalf  # noqa: E402
 
 ORIGINAL = Path(__file__).resolve().parents[1] / 'models/nb/nb-body-original.glb'
 ORIGINAL_NODE = 'NB_Body'
@@ -29,6 +33,13 @@ PAINT = 'Miata_Paint_ClassicRed'
 BACKING = 'Miata_Underbody_Black'
 BACKING_MATERIAL = {'name': BACKING, 'doubleSided': True, 'pbrMetallicRoughness': {
     'baseColorFactor': [.012, .012, .013, 1], 'metallicFactor': 0, 'roughnessFactor': .9}}
+
+# Lenses with a pattern keep their texture coordinates.
+TEXTURED = ('Miata_Lens_Running', 'Miata_Lens_TailRed')
+# Below this nobody looks, so triangles stay large.
+UNSEEN_Z = -19.5
+# The floor is what faces down below this height; its rim stays sharp.
+FLOOR_RIM_Z = -17.
 
 # Inches: x across the car (+x side given, the other side mirrored), y forward, z up.
 # How far a listed point may sit from its vertex; the two sides differ by up to this.
@@ -44,6 +55,9 @@ ARCH_SPLITS = (
 )
 SEAM_ON_FLARE = (32.576, 130.218, -6.23)
 SEAM_ON_ARCH = (32.75, 129.193, -6.20)
+
+# A stray flap in the middle of the trunk lid's front edge, left out.
+TRUNK_NICK = (.21, 17.69, 7.68)
 
 # Every step of a seam is one edge of the body.
 FRONT_TOP = (
@@ -231,10 +245,70 @@ def label_faces(body):
     return labels
 
 
-def panel_surfaces(body, labels, slot):
-    surface_starts = np.cumsum([len(triangles) for triangles in body.triangles])[:-1]
-    return [(name, vertices, triangles[mask == slot]) for name, vertices, triangles, mask in
-            zip(body.names, body.vertices, body.triangles, np.split(labels, surface_starts))]
+def smooth_body(body, labels):
+    """The +x side of the body, smoothed, with each face tagged by material and panel."""
+    materials = np.repeat(np.arange(len(body.names)), [len(triangles) for triangles in body.triangles])
+    panels = [SHELL, *SEAMS]
+    tags = materials * len(panels) + np.array([panels.index(label) for label in labels])
+    points = body.points.copy()
+    points[np.abs(points[:, 0]) < CENTRE_IN, 0] = 0
+    nicks = [body.vertex(TRUNK_NICK, side) for side in (1, -1)]
+    chosen = (points[body.faces][:, :, 0].mean(1) > 0) & ~np.isin(body.faces, nicks).any(1)
+    used, faces = np.unique(body.faces[chosen], return_inverse=True)
+    points, faces, tags = points[used], faces.reshape(-1, 3), tags[chosen]
+    edges = Edges(faces, len(points))
+    parting = tags[edges.sides] // len(panels)
+    facing = np.cross(points[faces[:, 1]] - points[faces[:, 0]], points[faces[:, 2]] - points[faces[:, 0]])
+    floor = (facing[:, 2] < -.94 * np.linalg.norm(facing, axis=1)) & (points[faces][:, :, 2].mean(1) < FLOOR_RIM_Z)
+    under = floor[edges.sides]
+    kept = edges.ends[(parting[:, 0] != parting[:, 1]) | (under[:, 0] != under[:, 1])]
+    seams = edges.ends[tags[edges.sides[:, 0]] != tags[edges.sides[:, 1]]]
+    half = SmoothHalf(points, faces, tags, kept, seams, unseen_coarser)
+    half.place = {vertex: index for index, vertex in enumerate(used.tolist())}
+    return half
+
+
+def unseen_coarser(points, wanted):
+    return np.where(points[:, 2] < UNSEEN_Z, LONGEST_IN, wanted)
+
+
+def lens_places(body, material, points):
+    """Texture coordinates, read from the nearest place on the original lens."""
+    table, triangles = body.vertices[material], body.triangles[material]
+    corners = table[triangles][:, :, :3].astype(float)[:, :, [0, 2, 1]] * (1, -1, 1)
+    best, result = np.full(len(points), np.inf), np.zeros((len(points), 2))
+    for (a, b, c), uv in zip(corners, table[triangles][:, :, 6:]):
+        sides = np.stack([b - a, c - a], 1)
+        shares = np.linalg.lstsq(sides, (points - a).T, rcond=None)[0].T
+        shares = np.clip(np.hstack([1 - shares.sum(1, keepdims=True), shares]), 0, None)
+        shares /= shares.sum(1, keepdims=True)
+        distance = np.linalg.norm(shares @ np.stack([a, b, c]) - points, axis=1)
+        nearer = distance < best
+        best[nearer], result[nearer] = distance[nearer], shares[nearer] @ uv
+    return result
+
+
+def panel_surfaces(body, half, slot):
+    """One panel's surfaces, both sides of the car, as the GLB stores them."""
+    panels = [SHELL, *SEAMS]
+    surfaces = []
+    for material, name in enumerate(body.names):
+        chosen = half.tags == material * len(panels) + panels.index(slot)
+        if not chosen.any():
+            continue
+        corners, first, faces = np.unique(half.corners[chosen], return_index=True, return_inverse=True)
+        points, normals = half.points[half.faces[chosen].ravel()[first]], half.normals[corners]
+        faces = faces.reshape(-1, 3)
+        for side in (1, -1):
+            mirror = np.array((side, 1, 1))
+            places = lens_places(body, material, points * mirror) if name in TEXTURED else np.zeros((len(points), 2))
+            surfaces.append((name, np.hstack([stored(points * mirror), stored(normals * mirror), places]), faces[:, ::side]))
+    return merged(surfaces)
+
+
+def stored(rows):
+    """Inches here to the GLB's axes: y up, nose towards negative z."""
+    return np.stack([rows[:, 0], rows[:, 2], -rows[:, 1]], 1)
 
 
 def strip(first, second):
@@ -257,35 +331,45 @@ def strip(first, second):
     return [np.array(triangle) for triangle in triangles if len({tuple(point) for point in triangle}) == 3]
 
 
-def shell_normals(body, labels, triangle):
-    """The shading the shell already has at these points, so a patch blends into it."""
-    normals = []
-    for point in triangle:
-        vertex = int(np.linalg.norm(body.points - point, axis=1).argmin())
-        found = [body.vertices[surface][corner, 3:6]
-                 for surface, (triangles, welded, mask) in enumerate(zip(
-                     body.triangles, body.welded, np.split(labels, np.cumsum(list(map(len, body.triangles)))[:-1])))
-                 for corner in triangles[(welded == vertex) & (mask == SHELL)[:, None]]]
-        total = np.sum(found, axis=0)
-        normals.append(total / np.linalg.norm(total))
-    return np.array(normals)
+def seam_line(body, half, chain):
+    """A chain of listed points as the smoothed vertices along it."""
+    vertices = [half.place[body.vertex(point, 1)] for point in chain]
+    line = [vertices[0]]
+    for start, finish in zip(vertices, vertices[1:]):
+        line += half.path(start, finish)[1:]
+    return line
 
 
-def closure_surface(body, labels, material, first, second):
+def shell_normals(half, vertices):
+    """The shading the shell already has at these vertices, so a patch blends into it."""
+    normals = np.zeros((len(half.points), 3))
+    shell = half.tags == 0
+    np.add.at(normals, half.faces[shell].ravel(), half.normals[half.corners[shell].ravel()])
+    return normals[vertices] / np.linalg.norm(normals[vertices], axis=1)[:, None]
+
+
+def closure_surface(body, half, material, first, second):
+    chains, shading = [], {}
+    for chain, inset in (first, second):
+        vertices = seam_line(body, half, chain)
+        # Insets given point by point count from the ends of the chain.
+        inset = np.array(inset, float)
+        if inset.ndim > 1:
+            listed = [vertices.index(half.place[body.vertex(point, 1)]) for point in chain]
+            inset = np.stack([np.interp(np.arange(len(vertices)), listed, column) for column in inset.T], 1)
+        points = half.points[vertices] + inset
+        chains.append(points)
+        if material == PAINT:
+            shading |= dict(zip(map(tuple, points), shell_normals(half, vertices)))
     rows = []
-    for side in (1, -1):
-        chains = [np.array([body.points[body.vertex(point, side)] for point in chain]) + np.array(inset) * (side, 1, 1)
-                  for chain, inset in (first, second)]
-        for triangle in strip(*chains):
-            if material == PAINT:
-                normals = shell_normals(body, labels, triangle)
-            else:
-                across = np.cross(triangle[1] - triangle[0], triangle[2] - triangle[0])
-                normals = np.tile((across / np.linalg.norm(across))[[0, 2, 1]] * (1, 1, -1), (3, 1))
-            facing = np.cross(triangle[1] - triangle[0], triangle[2] - triangle[0])[[0, 2, 1]] * (1, 1, -1)
-            order = [0, 1, 2] if facing @ normals.sum(axis=0) > 0 else [0, 2, 1]
-            positions = triangle[:, [0, 2, 1]] * (1, 1, -1)
-            rows.append(np.hstack([positions, normals, np.zeros((3, 2))])[order])
+    for triangle in strip(*chains):
+        facing = np.cross(triangle[1] - triangle[0], triangle[2] - triangle[0])
+        flat = np.tile(facing / np.linalg.norm(facing), (3, 1))
+        normals = np.array([shading[tuple(point)] for point in triangle]) if material == PAINT else flat
+        order = [0, 1, 2] if facing @ normals.sum(axis=0) > 0 else [0, 2, 1]
+        for side in (1, -1):
+            mirror = np.array((side, 1, 1))
+            rows.append(np.hstack([stored(triangle * mirror), stored(normals * mirror), np.zeros((3, 2))])[order[::side]])
     table = np.vstack(rows)
     return material, table, np.arange(len(table)).reshape(-1, 3)
 
@@ -319,16 +403,18 @@ def main():
         for start, end, height in ARCH_SPLITS:
             body.split_edge(start, end, height, side)
     labels = label_faces(body)
-    closures = [closure_surface(body, labels, *closure) for closure in CLOSURES]
+    half = smooth_body(body, labels)
+    closures = [closure_surface(body, half, *closure) for closure in CLOSURES]
 
-    shell = merged(panel_surfaces(body, labels, SHELL) + closures)
+    shell = merged(panel_surfaces(body, half, SHELL) + closures)
     GlbWriter(document, binary, [BACKING_MATERIAL]).write(output / 'nb_render.glb', 'NB_Body_Shell', shell)
+    counts = {SHELL: sum(len(faces) for _, _, faces in shell)}
     for slot in SEAMS:
         path = output / f'body/nb/{slot}/stock.glb'
-        GlbWriter(document, binary).write(path, f'NB_Stock_{slot}', panel_surfaces(body, labels, slot))
-    counts = {slot: int((labels == slot).sum()) for slot in (SHELL, *SEAMS)}
-    added = sum(len(triangles) for _, _, triangles in closures)
-    print(f'{ORIGINAL_FACES} faces, {len(labels)} after the seam splits: {counts}; {added} closing faces added')
+        surfaces = panel_surfaces(body, half, slot)
+        GlbWriter(document, binary).write(path, f'NB_Stock_{slot}', surfaces)
+        counts[slot] = sum(len(faces) for _, _, faces in surfaces)
+    print(f'{ORIGINAL_FACES} faces became {sum(counts.values())}: {counts}')
 
 
 main()
