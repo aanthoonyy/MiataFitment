@@ -539,8 +539,14 @@ References: [M2 1028](https://rev9autosport.com/rev9-oe-style-1028-mirrors.html)
 
 `models/nb/nb-body-original.glb` is the untouched one-piece NB body. `scripts/split-nb-body.py`
 cuts it into `public/nb_render.glb`, the fixed shell, and a stock part each for the bumpers,
-side skirts, mirrors and hardtop in `public/body/nb/`. No vertex is moved or reshaded, so the
-shell plus every stock part is the original body.
+side skirts, mirrors and hardtop in `public/body/nb/`.
+
+The original has only 4,264 triangles, which showed as facets and kinked reflections.
+`scripts/nb_smooth.py`, which the split runs first, rebuilds it with about ten times as many.
+Panel gaps, lamp surrounds and window frames stay sharp, and arches and outlines become curves.
+The surface stays within .16 in of nine out of ten original vertices and .5 in of all of them;
+between them, where large flat triangles stood for a rounded side, it bulges up to .65 in.
+Both sides are exact mirror images.
 
 - Front bumper: the bottom of the hood's shut line, under the headlight lenses, then level
   along the fender to the wheel arch. The headlights stay on the body.
@@ -549,6 +555,9 @@ shell plus every stock part is the original body.
 - Side skirts: the crease below the door, arch to arch, down to the floor.
 - Hardtop: the windshield header, the door glass and its foot on the rear deck. It is never
   offered as removable, because the car has no interior to show.
+
+Every NB and NB2 part is fitted to this surface, so rebuild them all after changing the split or
+the smoothing: the NB2's front bumper first, then the kits and mirrors below in any order.
 
 Dark sheets close the bumper and skirt openings inside the car, and door skin closes the
 openings under the mirrors. They can't be seen with the stock parts on.
