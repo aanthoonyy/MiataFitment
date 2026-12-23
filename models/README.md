@@ -92,6 +92,17 @@ lower ends and are not cut. A front fender without a `cutArchModel` keeps its ow
 python3 scripts/cut-na-arches.py public
 ```
 
+## Mazdaspeed N2 style flares
+
+`scripts/build-n2-flares.py` draws the NA's bolt-on flares from photos of CarbonMiata's Mazdaspeed N2 style set:
+50 mm wider per side, painted with the body, on the cut arches above. It fits their edges to the shell, stock
+fender, bumpers and skirts in `public`, so run it after `cut-na-arches.py` whenever one of those changes.
+`flare_panels.py` holds the shared shapes for later kits.
+
+```powershell
+python scripts/build-n2-flares.py public
+```
+
 ## BN bumper cleanup
 
 `scripts/clean-bn-kit.py` repairs the fitted BN bumpers without changing their design:

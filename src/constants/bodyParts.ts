@@ -491,6 +491,13 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   flaresFront: [
     stockPart(),
     {
+      value: "n2",
+      label: STRINGS.car.bodyPartNames.MazdaspeedN2,
+      model: "/body/na/flares-front/n2.glb",
+      fits: ["na"],
+      needsCutArch: true,
+    },
+    {
       value: "standard",
       label: STRINGS.car.bodyPartNames.FrontFlare,
       model: "/body/na/flares-front/standard.glb",
@@ -500,6 +507,13 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   ],
   flaresRear: [
     stockPart(),
+    {
+      value: "n2",
+      label: STRINGS.car.bodyPartNames.MazdaspeedN2,
+      model: "/body/na/flares-rear/n2.glb",
+      fits: ["na"],
+      needsCutArch: true,
+    },
     {
       value: "standard",
       label: STRINGS.car.bodyPartNames.RearFlare,
@@ -874,6 +888,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "kg-works",
     "mazdaspeed-nb2",
   ],
+  flaresFront: ["n2"],
+  flaresRear: ["n2"],
   wing: [
     "lip-1",
     "mazdaspeed-type-2",

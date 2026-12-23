@@ -175,6 +175,7 @@ export const STRINGS = {
       GarageVary1: "GV Type I Inspired",
       GarageVaryN: "GV Type N Inspired",
       MazdaspeedType2: "MS Type II Inspired",
+      MazdaspeedN2: "MS N2 Inspired",
       USRacingSports: "USRS Inspired",
       Bomex: "BX Inspired",
       BomexBigMouth: "BX Big Mouth Inspired",

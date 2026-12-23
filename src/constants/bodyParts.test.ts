@@ -65,4 +65,14 @@ describe("NA cut arches", () => {
 
     expect(paths).toEqual([null, null]);
   });
+
+  it("cuts only the arch whose flare asks for it", () => {
+    const paths = AXLES.map((axle) => cutArchModelPath("na", axle, resolveBodyParts("na", { flaresRear: "n2" })));
+
+    expect(paths).toEqual([null, "/body/na/arches/rear-cut.glb"]);
+  });
+
+  it("keeps unreleased flares off saved builds", () => {
+    expect(resolveBodyParts("na", { flaresFront: "ak" }).flaresFront).toBe("stock");
+  });
 });
