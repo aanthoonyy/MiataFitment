@@ -88,8 +88,13 @@ stock arch and loads the panel; otherwise the panels are never downloaded. The c
 `scripts/arch_curves.py`, and a flare's body edge must stay outside it. Bumpers and skirts carry the arch's
 lower ends and are not cut. A front fender without a `cutArchModel` keeps its own arch.
 
+The NB1 and NB2 share a shell that carries its front fenders, so `scripts/cut-nb-arches.py` splits both
+arches off `nb_render.glb` and writes `body/nb/arches/`. Run it whenever `split-nb-body.py` has written the
+shell, or flares will leave the stock arches in place. The work both scripts do is in `scripts/wheel_arches.py`.
+
 ```powershell
 python3 scripts/cut-na-arches.py public
+python3 scripts/cut-nb-arches.py public
 ```
 
 ## Mazdaspeed N2 style flares

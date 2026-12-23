@@ -806,8 +806,15 @@ export const ARCH_MESH_NAMES: Record<Axle, string> = {
   rear: "Miata_Arch_Rear",
 };
 
+const NB_CUT_ARCHES: Record<Axle, string> = {
+  front: "/body/nb/arches/front-cut.glb",
+  rear: "/body/nb/arches/rear-cut.glb",
+};
+
 const SHELL_CUT_ARCHES: Partial<Record<CarModel, Partial<Record<Axle, string>>>> = {
   na: { rear: "/body/na/arches/rear-cut.glb" },
+  nb: NB_CUT_ARCHES,
+  nb2: NB_CUT_ARCHES,
 };
 
 const FLARE_SLOTS: Record<Axle, BodySlot> = { front: "flaresFront", rear: "flaresRear" };

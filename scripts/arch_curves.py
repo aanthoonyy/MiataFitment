@@ -1,4 +1,4 @@
-"""Where the NA's wheel arches are cut, and the tools that cut a body mesh along a curve seen from the side.
+"""Where the wheel arches are cut, and the tools that cut a body mesh along a curve seen from the side.
 
 Curves are (z, y) points in the GLB files' axes: x spans the car, y is up, the nose is towards -z.
 Each cut starts and ends inside the stock wheel opening and crosses its edge just above the bumper or
@@ -12,6 +12,13 @@ FRONT_CUT = [(-125.8, -8.8), (-129.8, -7.5), (-131.2, -6.0), (-131.4, -3.4), (-1
 REAR_CUT = [(-32, -6.8), (-36.6, -5.5), (-38.5, -4.6), (-38.7, -2.8), (-37.1, -.5), (-34, 2.0), (-30.8, 3.2),
             (-27, 3.7), (-24.2, 3.7), (-21, 3.2), (-18, 2.2), (-15.4, .6), (-14.1, -1.4), (-14.6, -3.4),
             (-16.6, -5.0), (-20.6, -6.2)]
+# The NB's, front and rear: rounder openings, whose lower ends belong to the bumpers and skirts too.
+NB_FRONT_CUT = [(-125.8, -8.0), (-129.2, -6.2), (-130.9, -5.2), (-131.2, -3.2), (-130, -.8), (-127.3, .4), (-123.6, 1.3),
+                (-119.8, 1.9), (-116.7, 2.1), (-113.5, 1.6), (-110.8, .3), (-108.2, -1.8), (-106.4, -4.2),
+                (-105.2, -6.8), (-105.2, -8.4), (-107.6, -9.2), (-113, -9)]
+NB_REAR_CUT = [(-32, -8), (-37.5, -7.8), (-39.6, -6.8), (-40, -4.4), (-38.2, -1.6), (-35, 1.2), (-31.2, 2.6), (-27, 3),
+               (-23.5, 2.8), (-20.4, 2.1), (-17.6, .9), (-15.6, -.8), (-14.9, -2.4), (-15.3, -3.6), (-17.5, -4.5),
+               (-21, -6)]
 CURVE_SMOOTHING, CURVE_STEP = 1.1, .55
 DENSE_STEP = .05
 
