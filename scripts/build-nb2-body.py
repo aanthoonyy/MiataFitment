@@ -26,7 +26,7 @@ NB1_BUMPER = PUBLIC / 'body/nb/bumper-front/stock.glb'
 PAINT = 'Miata_Paint_ClassicRed'
 HEADLIGHT, TAIL_LIGHT = 'Miata_Lens_Running', 'Miata_Lens_TailRed'
 RUBBER, CHROME = 'Miata_Seal_Rubber', 'Miata_Reflector_Chrome'
-DARK, GRILLE = 'Miata_Duct_Dark', 'Miata_Grille_Black'
+DARK = 'Miata_Duct_Dark'
 REFLECTOR, PROJECTOR, COVER = 'Miata_Headlight_Reflector', 'Miata_Headlight_Projector', 'Miata_Headlight_Cover'
 SIGNAL, FOG = 'Miata_Lens_Signal', 'Miata_Lens_Fog'
 TAIL_BRAKE, TAIL_SIGNAL, TAIL_REVERSE = 'Miata_Tail_Brake', 'Miata_Tail_Signal', 'Miata_Tail_Reverse'
@@ -49,7 +49,6 @@ def finish(name, colour, metallic=0., roughness=.4, coat=None, glow=None, alpha=
 MATERIALS = (
     finish(RUBBER, (.006, .007, .008), roughness=.65),
     finish(DARK, (.008, .008, .009), roughness=.95, matt=True),
-    finish(GRILLE, (.035, .035, .037), roughness=.8, matt=True),
     finish(CHROME, (.62, .62, .62), metallic=1, roughness=.3),
     finish(REFLECTOR, (.66, .68, .71), metallic=1, roughness=.2, glow=(.02, .021, .022)),
     finish(PROJECTOR, (.05, .055, .065), roughness=.05, coat=.02),
@@ -632,24 +631,12 @@ def mouth_roll(skin):
 
 
 def mouth_box(skin):
-    """The dark duct behind the mouth, with the crossbar and uprights seen through it."""
+    """The dark duct behind the mouth."""
     edge = skin.mouth_lip()[-1]
     back_y = edge[:, 1].min() - MOUTH_DEPTH_IN + 1.2
     back = np.stack([edge[:, 0] * .97, np.full(len(edge), back_y), edge[:, 2] * .96 - .6], 1)
     middle = np.stack([np.zeros(len(edge)), back[:, 1], np.full(len(edge), -15.4)], 1)
     parts = [grid_surface(DARK, [edge, back], towards=(0, 0, 0)), grid_surface(DARK, [back, middle], towards=(0, 1, 0))]
-    across = np.linspace(0, 14.9, 12)
-    upper = slice(0, int(edge[:, 0].argmax()) + 1)
-    front = np.interp(across, edge[upper, 0], edge[upper, 1]) - 1.5
-    bar = [np.stack([across, front + forward, np.full(12, height)], 1)
-           for forward, height in ((-.8, -14.75), (0, -14.85), (0, -15.35), (-.8, -15.45))]
-    parts.append(grid_surface(GRILLE, bar, towards=(0, 1, 0), flat=True))
-    for x in (4.2, 9.6):
-        y = np.interp(x, across, front) - .1
-        lower = edge[:upper.stop - 1:-1]
-        lower_lip = np.interp(x, lower[:, 0], lower[:, 2])
-        parts.append(grid_surface(GRILLE, [[(x - .16, y - .8, z), (x - .16, y, z), (x + .16, y, z), (x + .16, y - .8, z)]
-                                           for z in (-12.7, lower_lip + .3)], towards=(0, 1, 0), flat=True))
     return parts
 
 
