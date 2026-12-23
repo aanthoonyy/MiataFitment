@@ -704,7 +704,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
 const SHELL_MODELS: Record<CarModel, string> = {
   na: "/na_render.glb",
   nb: "/nb_render.glb",
-  nb2: "/nb2_render.glb",
+  nb2: "/nb_render.glb",
   nc: "/na_render.glb",
   nd: "/nd_render.glb",
 };

@@ -503,18 +503,16 @@ References: [A-Spec brochure](https://www.instagram.com/p/DJJ7OeMpzRR/),
 
 ### NB2 body
 
-`scripts/build-nb2-body.py` builds the 2001-2005 NB2 from the NB1's split files. It writes
-`public/nb2_render.glb` and `public/body/nb2/bumper-front/stock.glb`. The NB2 uses the NB1's
-skirts, rear bumper, hardtop and mirrors, so its shell keeps every NB1 vertex except the
-headlight lenses. Run it again after splitting the NB body.
+`scripts/build-nb2-body.py` builds the 2001-2005 NB2's stock front bumper and writes
+`public/body/nb2/bumper-front/stock.glb`. The NB2 shares everything else with the NB1: its shell,
+headlights, tail lights, skirts, rear bumper, hardtop and mirrors. Run it again after splitting
+the NB body.
 
-- Headlights: the same outline as the NB1's, with a black gasket and separate projector, high
-  beam and turn signal behind a clear cover.
-- Tail lights: the NB1's lens with the ringed signal, the reverse light and the brake light laid over it.
-- Front bumper: a new smooth skin on the NB1 bumper's seam, with the smiling mouth, fog lights in
-  scoops and the folds below the lamps. The side markers are left off, as on the NB1.
+The bumper is a new smooth skin on the NB1 bumper's seam, with the smiling mouth, fog lights in
+scoops and the folds below the lamps. The mouth is left open, without the real car's crossbars,
+and the side markers are left off, as on the NB1.
 
-The mouth, fog lights and lamp insides are measured from a head-on photo, with its camera fitted
+The mouth and fog lights are measured from a head-on photo, with its camera fitted
 to the lamps, hood line and windshield. How far the lip and the folds stand out is an estimate.
 
 ```powershell

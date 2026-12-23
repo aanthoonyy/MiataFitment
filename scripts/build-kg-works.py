@@ -100,9 +100,9 @@ WIRE_STEP = 1.2
 # The NB2 scene ------------------------------------------------------------------------------
 
 def open_nb2_scene(public=ROOT / 'public'):
-    """Like open_nb_scene in nb_panels, with the NB2's own shell and front bumper."""
+    """Like open_nb_scene in nb_panels, with the NB2's own front bumper."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    import_part(public / 'nb2_render.glb', NB_SHELL)
+    import_part(public / 'nb_render.glb', NB_SHELL)
     for slot in STOCK_SLOTS:
         car = 'nb2' if slot == 'bumper-front' else 'nb'
         import_part(public / f'body/{car}/{slot}/stock.glb', 'Stock • ' + slot)
@@ -113,7 +113,7 @@ def open_nb2_scene(public=ROOT / 'public'):
 
 def build_nb2_kit(builders):
     output = Path(sys.argv[sys.argv.index('--') + 1]).resolve()
-    materials = open_nb2_scene()
+    materials = open_nb2_scene() | lamp_materials()
     export_collection = load_exporter()
     for (name, slot), build in builders.items():
         collection = fresh_collection(name)
@@ -489,6 +489,25 @@ def front_bumper(collection, materials):
     under_tray(collection, surface(stations, bottom_z(stations)) * (.985, 1, 1) - (0, .5, .02), 133.4, -20.3, materials['backing'])
 
 
+def lamp_material(name, colour, metallic, roughness, **inputs):
+    material = bpy.data.materials.new(name)
+    material.use_nodes = True
+    shader = material.node_tree.nodes['Principled BSDF']
+    values = {'Base Color': (*colour, 1), 'Metallic': metallic, 'Roughness': roughness}
+    for key, value in (values | {key.replace('_', ' '): value for key, value in inputs.items()}).items():
+        shader.inputs[key].default_value = value
+    return material
+
+
+def lamp_materials():
+    """The reflector and clear glass of the two round lamps."""
+    reflector = lamp_material('Miata_Headlight_Reflector', (.66, .68, .71), 1, .2,
+                              Emission_Color=(.02, .021, .022, 1), Emission_Strength=1)
+    glass = lamp_material('Miata_Headlight_Cover', (.9, .93, .96), 0, .03, Alpha=.1, Coat_Weight=1, Coat_Roughness=.02)
+    glass.surface_render_method = 'BLENDED'
+    return {'reflector': reflector, 'glass': glass}
+
+
 def driving_lamp(collection, letter, surface, station, materials):
     """A round lamp upright in its hole: painted sleeve, chrome rim, reflector, bulb cap and clear glass."""
     ring = ellipse((station, LAMP_CENTRE[1]), LAMP_RADIUS, LAMP_RADIUS)
@@ -497,12 +516,11 @@ def driving_lamp(collection, letter, surface, station, materials):
     inner = centre + (rim - rim.mean(axis=0)) * (.985, 0, .985)
     lofted(f'{collection.name}_Lamp{letter}_Sleeve', collection, [rim, inner - (0, .3, 0)], centre + (0, 1, 0), materials['paint'], True)
     part = lambda name, profile, material: lathe(f'{collection.name}_Lamp{letter}_{name}', collection, centre, profile, material)  # noqa: E731
-    find = bpy.data.materials.__getitem__
     part('Gap', [(-.2, 1.6), (-.2, 2.12)], materials['backing'])
     part('Rim', [(-.1, 1.62), (.12, 1.7), (.2, 1.8), (.14, 1.9), (-.2, 1.94)], materials['chrome'])
-    part('Bowl', [(-1.0, .02), (-.92, .5), (-.7, .95), (-.4, 1.35), (0, 1.66)], find('Miata_Headlight_Reflector'))
+    part('Bowl', [(-1.0, .02), (-.92, .5), (-.7, .95), (-.4, 1.35), (0, 1.66)], materials['reflector'])
     part('Cap', [(-.25, .01), (-.28, .25), (-.42, .4), (-.95, .44)], materials['chrome'])
-    part('Glass', [(.3, .01), (.28, .5), (.22, .95), (.12, 1.35), (0, 1.67)], find('Miata_Headlight_Cover'))
+    part('Glass', [(.3, .01), (.28, .5), (.22, .95), (.12, 1.35), (0, 1.67)], materials['glass'])
 
 
 # Rear bumper --------------------------------------------------------------------------------

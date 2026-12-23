@@ -27,8 +27,8 @@ describe("NB body parts", () => {
 });
 
 describe("NB2 body parts", () => {
-  it("has its own shell and front bumper", () => {
-    expect(shellModelPath("nb2")).toBe("/nb2_render.glb");
+  it("has its own front bumper on the NB1's shell", () => {
+    expect(shellModelPath("nb2")).toBe(shellModelPath("nb"));
     expect(bodyPartModelPath("nb2", "bumperFront", "stock")).toBe("/body/nb2/bumper-front/stock.glb");
     expect(bodyPartModelPath("nb", "bumperFront", "stock")).toBe("/body/nb/bumper-front/stock.glb");
   });
