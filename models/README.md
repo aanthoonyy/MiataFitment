@@ -834,6 +834,20 @@ blender -b --python-exit-code 1 --python scripts/restyle-nd-body.py -- public
   by eye. One skin runs from the windshield to the deck, and the side windows, the rear window's notch and
   the seams are cut out of it. The tables at the top of the file hold its lines, in inches.
 
+## ND kits
+
+`scripts/build-nd-kits.py` draws the MS Aero, CS and GV inspired kits and writes them to `public/body/nd/`:
+
+```sh
+blender -b --python-exit-code 1 --python scripts/build-nd-kits.py -- public
+```
+
+Each part is a cross-section swept round the stock bumper, along the sill or across the boot lid, so its
+shape is a few short tables of heights and reaches in inches. `scripts/nd_panels.py` holds the sweeping and
+the export. The parts bolt over the stock panels in `public`, so run it again after `restyle-nd-body.py`.
+They are drawn by eye from shop photos, since none of the makers publishes sizes, and have no exhaust
+cut-outs. Then render their pictures (see "Pictures in the part picker").
+
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
 `scripts/build-classic-wheels.py` models four period wheels. Proportions are read from
