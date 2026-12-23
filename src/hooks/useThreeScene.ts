@@ -32,13 +32,14 @@ export const useThreeScene = () => {
   const settings = useFitmentStore((s) => s.settings);
   const wheelDesign = useFitmentStore((s) => s.wheelDesign);
   const appearance = useFitmentStore((s) => s.appearance);
+  const arms = useFitmentStore((s) => s.arms);
   const bounceRequested = useUIStore((s) => s.bounceRequested);
 
   const replaceFitment = useCallback(() => {
     const fitment = fitmentRef.current;
     if (!fitment) return;
-    const { model, settings, wheelDesign, appearance } = useFitmentStore.getState();
-    fitment.replaceFitment({ model, settings, wheelDesign, appearance });
+    const { model, settings, wheelDesign, appearance, arms } = useFitmentStore.getState();
+    fitment.replaceFitment({ model, settings, wheelDesign, appearance, arms });
   }, []);
 
   const stepBounceFrame = useCallback(() => {
@@ -69,7 +70,7 @@ export const useThreeScene = () => {
   // Setup makes the first fitment; subsequent store changes use this effect.
   useEffect(() => {
     replaceFitment();
-  }, [model, wheelDesign, settings, appearance, replaceFitment]);
+  }, [model, wheelDesign, settings, appearance, arms, replaceFitment]);
 
   useEffect(() => {
     const scene = new THREE.Scene();

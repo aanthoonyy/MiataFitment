@@ -1,4 +1,5 @@
 import { readCarAppearance } from "./carAppearance";
+import { readSuspensionArms } from "./readSuspensionArms";
 import { DEFAULT_SETTINGS } from "@/constants/defaultSettings";
 import type { Settings } from "@/types/settings";
 import type { FitmentConfig } from "@/types/stores";
@@ -36,6 +37,7 @@ export function readFitmentConfig(input: unknown): FitmentConfig {
     model,
     appearance: readCarAppearance(model, payload.appearance),
     settings: completeSettings(payload.settings),
+    arms: readSuspensionArms(payload.arms),
     wheelDesign: WHEEL_DESIGNS.find((design) => design.value === payload.wheelDesign)?.value,
   };
 }

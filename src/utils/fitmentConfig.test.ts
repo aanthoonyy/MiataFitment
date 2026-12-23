@@ -27,6 +27,12 @@ describe("readFitmentConfig", () => {
     expect(readFitmentConfig(input)).toMatchObject({ model: "na", settings: DEFAULT_SETTINGS });
   });
 
+  it("keeps the arms that fit each axle and puts the rest back to stock", () => {
+    const arms = { front: "longBallJoints", rear: "longBallJoints" };
+    expect(readFitmentConfig({ arms }).arms).toEqual({ front: "longBallJoints", rear: "stock" });
+    expect(readFitmentConfig({ arms: "text" }).arms).toEqual({ front: "stock", rear: "stock" });
+  });
+
   it.each(["nb", "nb2"])("keeps a saved %s, with its stock parts", (model) => {
     expect(readFitmentConfig({ model })).toMatchObject({ model, appearance: { parts: { bumperFront: "stock" } } });
   });

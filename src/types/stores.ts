@@ -6,7 +6,8 @@ import type { SavedConfig, SavedConfigPayload } from "./garage";
 import type { CarAppearance, WheelPartFinish, WheelPartRole } from "@/types/appearance";
 import type { BodyParts, BodySlot } from "@/types/bodyParts";
 import type { FocusTarget } from "@/types/partShots";
-import type { CarModel } from "@/types/car";
+import type { Axle, CarModel } from "@/types/car";
+import type { ArmChoice, SuspensionArms } from "@/types/suspension";
 import type { WheelDesign } from "@/types/wheels";
 
 // The complete model, fitment settings, and body appearance saved and shared.
@@ -14,6 +15,7 @@ export interface FitmentConfig {
   model: CarModel;
   settings: Settings;
   appearance: CarAppearance;
+  arms: SuspensionArms;
   // Missing from links and saves made before designs were included; loading
   // one of those leaves the wheels as they are.
   wheelDesign?: WheelDesign;
@@ -24,6 +26,7 @@ export interface FitmentStore {
   model: CarModel;
   settings: Settings;
   appearance: CarAppearance;
+  arms: SuspensionArms;
   // Purely how the wheel is drawn, so it stays out of Settings.
   wheelDesign: WheelDesign;
 
@@ -33,6 +36,7 @@ export interface FitmentStore {
   matchWheels: boolean;
   matchTires: boolean;
 
+  setArms: (axle: Axle, choice: ArmChoice) => void;
   setBodyPart: (slot: BodySlot, value: string) => void;
   setCarColor: (hex: string) => void;
   setCarMetallic: (metallic: boolean) => void;

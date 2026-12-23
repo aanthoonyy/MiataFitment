@@ -6,6 +6,7 @@ import { CORNERS } from "@/constants/wheelPositions";
 import type { Settings } from "@/types/settings";
 import type { CarModel } from "@/types/car";
 import type { WheelDesign } from "@/types/wheels";
+import type { SuspensionArms } from "@/types/suspension";
 import type { Corners } from "@/types/scene";
 
 // A corner is a wheel and the tire around it, built, placed and torn down
@@ -42,9 +43,9 @@ export function buildCorners(settings: Settings, model: CarModel, design: WheelD
 
 // Puts every corner back where the settings say it belongs, undoing whatever
 // the bounce left behind.
-export function placeCorners(corners: Corners, settings: Settings, model: CarModel): void {
+export function placeCorners(corners: Corners, settings: Settings, model: CarModel, arms: SuspensionArms): void {
   CORNERS.forEach((corner, index) => {
-    const { rotation, position } = calculateWheelPosition(corner, settings, model);
+    const { rotation, position } = calculateWheelPosition(corner, settings, model, arms);
     for (const object of [corners.wheels[index], corners.tires[index]]) {
       if (!object) continue;
       object.rotation.set(rotation.x, 0, rotation.z);

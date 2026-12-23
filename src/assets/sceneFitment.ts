@@ -52,7 +52,7 @@ export function createSceneFitment(
     body.showBounce(dropIn);
     if (!currentCorners) return;
 
-    if (dropIn === null) placeCorners(currentCorners, current.settings, current.model);
+    if (dropIn === null) placeCorners(currentCorners, current.settings, current.model, current.arms);
     else
       CORNERS.forEach((corner, index) => {
         const { xRad, zRad } = bounceCornerRotation(corner, current.settings, current.model, dropIn);
@@ -92,7 +92,7 @@ export function createSceneFitment(
         !snapshot ||
         !sameCornerShapes(next.settings, snapshot.settings) ||
         next.wheelDesign !== snapshot.wheelDesign;
-      const cornersMoved = !snapshot || next.settings !== snapshot.settings;
+      const cornersMoved = !snapshot || next.settings !== snapshot.settings || next.arms !== snapshot.arms;
       snapshot = next;
 
       body.replaceAppearance(next.model, next.appearance);
@@ -101,11 +101,13 @@ export function createSceneFitment(
         retireCorners();
         corners = buildCorners(next.settings, next.model, next.wheelDesign);
         for (const object of [...corners.wheels, ...corners.tires]) car.add(object);
+        // Built on stock arms, and a bounce wouldn't correct that.
+        placeCorners(corners, next.settings, next.model, next.arms);
         applyPose();
         installWheels(corners);
       } else if (cornersMoved && corners) {
         // Mid-bounce the pose only turns the wheels, so move them first.
-        placeCorners(corners, next.settings, next.model);
+        placeCorners(corners, next.settings, next.model, next.arms);
         applyPose();
       }
     },

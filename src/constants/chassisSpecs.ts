@@ -8,7 +8,7 @@ import type { ChassisSpecs, ShellFit, ShellMeasurements } from "@/types/chassis"
 // every wheel poke too far. They are forum consensus, good to about 5 mm of offset.
 //
 // Track and flush wheels both belong to a car at the camber its ride height gives. Camber
-// adjusted past that moves the hub further out (camberShiftOutboardFt), so don't add it here.
+// adjusted past that moves the hub further out (armShiftOutboardFt), so don't add it here.
 //
 // NA: 1990 brochure, 55.5/56.2 in. NB: 1999 on 14in +45 wheels, 55.3/56.3 in; the 2001
 // figures on +40 wheels are 10 mm wider and give the same hub. ND: 1495/1505 mm.

@@ -5,6 +5,7 @@ import { persist } from "zustand/middleware";
 import { DEFAULT_SETTINGS } from "@/constants/defaultSettings";
 import type { Settings } from "@/types/settings";
 
+import { STOCK_ARMS } from "@/constants/suspensionArms";
 import { DEFAULT_WHEEL_DESIGN } from "@/constants/wheelDesigns";
 import type { FitmentConfig, FitmentStore } from "@/types/stores";
 import { followRideHeight } from "@/utils/camberFollow";
@@ -48,8 +49,8 @@ function applyMatching(settings: Settings, matchWheels: boolean, matchTires: boo
 
 /** Everything a share link or saved build carries, read when it is needed. */
 export function currentFitment(): FitmentConfig {
-  const { model, settings, appearance, wheelDesign } = useFitmentStore.getState();
-  return { model, settings, appearance, wheelDesign };
+  const { model, settings, appearance, arms, wheelDesign } = useFitmentStore.getState();
+  return { model, settings, appearance, arms, wheelDesign };
 }
 
 export const useFitmentStore = create<FitmentStore>()(
@@ -58,6 +59,7 @@ export const useFitmentStore = create<FitmentStore>()(
       model: "na",
       appearance: readCarAppearance("na", undefined),
       settings: DEFAULT_SETTINGS,
+      arms: STOCK_ARMS,
       wheelDesign: DEFAULT_WHEEL_DESIGN,
       matchWheels: false,
       matchTires: false,
@@ -73,6 +75,7 @@ export const useFitmentStore = create<FitmentStore>()(
           }),
           settings: followRideHeight(state, { model, settings: state.settings }),
         })),
+      setArms: (axle, choice) => set((state) => ({ arms: { ...state.arms, [axle]: choice } })),
       setBodyPart: (slot, value) =>
         set((state) => ({
           appearance: {
@@ -111,13 +114,14 @@ export const useFitmentStore = create<FitmentStore>()(
           ),
         })),
 
-      resetSettings: () => set({ settings: DEFAULT_SETTINGS }),
+      resetSettings: () => set({ settings: DEFAULT_SETTINGS, arms: STOCK_ARMS }),
 
       loadConfig: (config) =>
         set((state) => ({
           model: config.model,
           appearance: readCarAppearance(config.model, config.appearance),
           settings: config.settings,
+          arms: config.arms,
           wheelDesign: config.wheelDesign ?? state.wheelDesign,
           // A staggered build unticks "match front" rather than being flattened by it.
           matchWheels: state.matchWheels && isMatched(config.settings, MATCHED_WHEEL_KEYS),
