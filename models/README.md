@@ -410,6 +410,23 @@ blender -b --python-exit-code 1 --python scripts/build-pandem-ducktail.py -- bui
 References: [the seller's page](https://www.rocketbunnypandem.com/products/rocket-bunny-racing-v1-0-mazda-na-mx-5-miata-duck-wing-1989-1997),
 [GReddy's page](https://www.greddy.com/products/17040220).
 
+## Pandem V1 inspired overfenders
+
+`scripts/build-pandem-flares.py` builds the riveted front and rear overfenders with the tools in
+`scripts/flare_panels.py`, over the arches `scripts/cut-na-arches.py` cuts. The outlines, the seven bolts a
+side and the reach are measured from the sellers' photos of one car, with a camera fitted to each. A round
+bubble rises from the riveted edge to a crisp fold and a flat band along the wheel edge, which stands up to
+36.8 inches from the car's middle at the front and 37.7 at the rear. The rear outline is up to an inch
+higher than the real one, so that it covers the shared cut. The kit has no skirts: the feet are shaped for
+the stock ones, and the others cover the feet's lower ends. The value is `pandem-v1` in both flare slots.
+
+```powershell
+python3 scripts/build-pandem-flares.py public
+```
+
+References: [the seller's page](https://www.rocketbunnypandem.com/products/rocket-bunny-racing-v1-0-mazda-na-mx-5-miata-duck-wing-1989-1997),
+[GReddy's page](https://www.greddy.com/products/17040220).
+
 ## Le Mans kit and 101 Narrow front bumper
 
 `scripts/build-le-mans.py` builds the nose, side sills and rear bumper of the "Finish Line" dealer

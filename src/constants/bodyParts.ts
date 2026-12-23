@@ -504,6 +504,13 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       fits: ["na"],
     },
     { value: "ak", label: STRINGS.car.bodyPartNames.FrontFlareAK, model: "/body/na/flares-front/ak.glb", fits: ["na"] },
+    {
+      value: "pandem-v1",
+      label: STRINGS.car.bodyPartNames.PandemV1,
+      model: "/body/na/flares-front/pandem-v1.glb",
+      fits: ["na"],
+      needsCutArch: true,
+    },
   ],
   flaresRear: [
     stockPart(),
@@ -522,6 +529,13 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     },
     { value: "ak", label: STRINGS.car.bodyPartNames.RearFlareAK, model: "/body/na/flares-rear/ak.glb", fits: ["na"] },
     { value: "bl", label: STRINGS.car.bodyPartNames.RearFlareBL, model: "/body/na/flares-rear/bl.glb", fits: ["na"] },
+    {
+      value: "pandem-v1",
+      label: STRINGS.car.bodyPartNames.PandemV1,
+      model: "/body/na/flares-rear/pandem-v1.glb",
+      fits: ["na"],
+      needsCutArch: true,
+    },
   ],
   skirts: [
     naStockPart("skirts"),
@@ -888,8 +902,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "kg-works",
     "mazdaspeed-nb2",
   ],
-  flaresFront: ["n2"],
-  flaresRear: ["n2"],
+  flaresFront: ["n2", "pandem-v1"],
+  flaresRear: ["n2", "pandem-v1"],
   wing: [
     "lip-1",
     "mazdaspeed-type-2",
