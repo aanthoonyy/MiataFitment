@@ -343,6 +343,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/na/bumper-front/pandem-v1-lip.glb",
       fits: ["na"],
     },
+    {
+      value: "carbonmiata",
+      label: STRINGS.car.bodyPartNames.CarbonMiata,
+      model: "/body/nb/bumper-front/carbonmiata.glb",
+      fits: NB_SHELL,
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -877,6 +883,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "autoexe-nb04",
     "racing-beat-type-1",
     "pandem-v1-lip",
+    "carbonmiata",
   ],
   bumperRear: [
     "bn",

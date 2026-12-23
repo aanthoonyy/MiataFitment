@@ -793,6 +793,15 @@ bumpers and skirts that are wider than stock cover the feet's lower ends.
 python3 scripts/build-carbonmiata-flares.py public
 ```
 
+`scripts/build-carbonmiata-bumper.py` builds the front bumper, one file for both cars. It keeps the stock NB1
+bumper down to the brow under the lamps and around the corners, where the NB2's is the same, and runs a new skin
+between them: the meshed mouth, the crease above the round hole, the scoop below it and a short chin. It is no
+longer than the stock nose.
+
+```powershell
+python3 scripts/build-carbonmiata-bumper.py public
+```
+
 References: [the seller's page](https://www.carbonmiata.com/shop/widebody-kit-overfenders-bumper-for-miata-nb-1576)
 
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
