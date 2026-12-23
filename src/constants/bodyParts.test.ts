@@ -92,3 +92,13 @@ describe("picker pictures", () => {
     expect(pictures.filter((path) => !existsSync(`public${path}`))).toEqual([]);
   });
 });
+
+describe("ND", () => {
+  it("has a file for its shell and each stock panel", () => {
+    const panels = (["bumperFront", "bumperRear", "skirts", "roof", "mirrors"] as const).map((slot) =>
+      bodyPartModelPath("nd", slot, "stock"),
+    );
+
+    expect([shellModelPath("nd"), ...panels].filter((path) => !path || !existsSync(`public${path}`))).toEqual([]);
+  });
+});

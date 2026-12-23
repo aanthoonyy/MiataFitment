@@ -816,6 +816,24 @@ python3 scripts/build-carbonmiata-bumper.py public
 
 References: [the seller's page](https://www.carbonmiata.com/shop/widebody-kit-overfenders-bumper-for-miata-nb-1576)
 
+## ND body
+
+`models/nd/nd-body-original.glb` is the untouched ND model: realistic, with an engine, a cabin and a soft
+top. `scripts/restyle-nd-body.py` brings it down to the plain style of the NA and NB and writes
+`public/nd_render.glb`, the fixed shell, and a stock part each for the bumpers, skirts, mirrors and roof:
+
+```sh
+blender -b --python-exit-code 1 --python scripts/restyle-nd-body.py -- public
+```
+
+- Everything that can't be seen from outside is left out, and so are the splitter, the blades under the
+  skirts, the exhaust, the antenna and the brakes. The grille is one dark sheet.
+- Body panels keep the original's shape. The markers beside the wheel arches and the fender vents are
+  painted over, and the mirrors are painted whole.
+- The roof is the RF's, drawn from scratch in `scripts/rf_roof.py` to photographs, so its proportions are
+  by eye. One skin runs from the windshield to the deck, and the side windows, the rear window's notch and
+  the seams are cut out of it. The tables at the top of the file hold its lines, in inches.
+
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
 `scripts/build-classic-wheels.py` models four period wheels. Proportions are read from

@@ -18,7 +18,7 @@ export const BODY_SLOTS = [
 
 export const STOCK_BODY_PART = "stock";
 const SPLIT_SHELL: readonly CarModel[] = ["na", "nc"];
-const WHOLE_SHELL: readonly CarModel[] = ["nd"];
+const ND_SHELL: readonly CarModel[] = ["nd"];
 // The NB1 and NB2 differ only in their lamps and front bumper.
 const NB_SHELL: readonly CarModel[] = ["nb", "nb2"];
 
@@ -46,6 +46,13 @@ const nbStockPart = (slot: string, fits = NB_SHELL): BodyPart => ({
   label: STRINGS.car.bodyPartNames.stock,
   model: `/body/nb/${slot}/stock.glb`,
   fits,
+});
+
+const ndStockPart = (slot: string): BodyPart => ({
+  value: STOCK_BODY_PART,
+  label: STRINGS.car.bodyPartNames.stock,
+  model: `/body/nd/${slot}/stock.glb`,
+  fits: ND_SHELL,
 });
 
 const NB2_STOCK_FRONT: BodyPart = {
@@ -81,7 +88,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     naStockPart("bumper-front"),
     nbStockPart("bumper-front", ["nb"]),
     NB2_STOCK_FRONT,
-    stockPart(WHOLE_SHELL),
+    ndStockPart("bumper-front"),
     { value: "ak", label: STRINGS.car.bodyPartNames.FrontBarAK, model: "/body/na/bumper-front/ak.glb", fits: ["na"] },
     { value: "bn", label: STRINGS.car.bodyPartNames.FrontBarBN, model: "/body/na/bumper-front/bn.glb", fits: ["na"] },
     { value: "hy", label: STRINGS.car.bodyPartNames.FrontBarHY, model: "/body/na/bumper-front/hy.glb", fits: ["na"] },
@@ -353,7 +360,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   bumperRear: [
     naStockPart("bumper-rear"),
     nbStockPart("bumper-rear"),
-    stockPart(WHOLE_SHELL),
+    ndStockPart("bumper-rear"),
     { value: "bn", label: STRINGS.car.bodyPartNames.RearBarBN, model: "/body/na/bumper-rear/bn.glb", fits: ["na"] },
     { value: "cut", label: STRINGS.car.bodyPartNames.RearBarCut, model: "/body/na/bumper-rear/cut.glb", fits: ["na"] },
     {
@@ -485,7 +492,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   ],
   fendersFront: [
     NA_STOCK_FENDERS,
-    stockPart([...WHOLE_SHELL, ...NB_SHELL]),
+    stockPart([...ND_SHELL, ...NB_SHELL]),
     { value: "ak", label: STRINGS.car.bodyPartNames.GuardAK, model: "/body/na/fenders-front/ak.glb", fits: ["na"] },
     {
       value: "lipped",
@@ -560,7 +567,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   skirts: [
     naStockPart("skirts"),
     nbStockPart("skirts"),
-    stockPart(WHOLE_SHELL),
+    ndStockPart("skirts"),
     { value: "ak", label: STRINGS.car.bodyPartNames.SideskirtsAK, model: "/body/na/skirts/ak.glb", fits: ["na"] },
     { value: "bn", label: STRINGS.car.bodyPartNames.SideskirtsBN, model: "/body/na/skirts/bn.glb", fits: ["na"] },
     { value: "fw", label: STRINGS.car.bodyPartNames.SideskirtsFW, model: "/body/na/skirts/fw.glb", fits: ["na"] },
@@ -688,7 +695,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   roof: [
     naStockPart("roof"),
     nbStockPart("roof"),
-    stockPart(WHOLE_SHELL),
+    ndStockPart("roof"),
     { value: "oem", label: STRINGS.car.bodyPartNames.RoofOEM, model: "/body/na/roof/oem.glb", fits: ["na"] },
     { value: "pc", label: STRINGS.car.bodyPartNames.RoofPC, model: "/body/na/roof/pc.glb", fits: ["na"] },
     {
@@ -802,7 +809,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
   mirrors: [
     naStockPart("mirrors"),
     nbStockPart("mirrors"),
-    stockPart(WHOLE_SHELL),
+    ndStockPart("mirrors"),
     ...aftermarketMirrors("na", ["na"]),
     ...aftermarketMirrors("nb", NB_SHELL),
   ],
