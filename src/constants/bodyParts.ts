@@ -882,8 +882,6 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "mazdaspeed-nb2",
     "autoexe-nb04",
     "racing-beat-type-1",
-    "pandem-v1-lip",
-    "carbonmiata",
   ],
   bumperRear: [
     "bn",
@@ -930,8 +928,6 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "kg-works",
     "mazdaspeed-nb2",
   ],
-  flaresFront: ["n2", "pandem-v1", "carbonmiata"],
-  flaresRear: ["n2", "pandem-v1", "carbonmiata"],
   wing: [
     "lip-1",
     "mazdaspeed-type-2",
@@ -946,7 +942,6 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "tuckin99",
     "racing-beat-type-2",
     "m2-1001-spoiler",
-    "pandem-v1-ducktail",
   ],
   mirrors: [
     "vitaloni-california",

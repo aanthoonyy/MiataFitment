@@ -10,7 +10,6 @@ import {
   slotsWithChoices,
 } from "@/constants/bodyParts";
 import { AXLES } from "@/constants/wheelPositions";
-import type { BodyParts } from "@/types/bodyParts";
 
 describe("NB body parts", () => {
   it("offers the NA's mirrors", () => {
@@ -60,35 +59,21 @@ describe("NB2 body parts", () => {
   });
 });
 
-describe("NA cut arches", () => {
-  it("leaves the stock arches alone without flares", () => {
-    const paths = AXLES.map((axle) => cutArchModelPath("na", axle, resolveBodyParts("na", {})));
+describe("wide flares", () => {
+  // Built and defined, but not released yet. Releasing one should bring back a test of its cut arch.
+  it("stay hidden, off saved builds and off the stock arches", () => {
+    const saved = [
+      ["na", "n2"],
+      ["na", "pandem-v1"],
+      ["nb", "carbonmiata"],
+      ["nb2", "carbonmiata"],
+    ] as const;
+    for (const [model, flares] of saved) {
+      const parts = resolveBodyParts(model, { flaresFront: flares, flaresRear: flares });
 
-    expect(paths).toEqual([null, null]);
-  });
-
-  it("cuts only the arch whose flare asks for it", () => {
-    const paths = AXLES.map((axle) => cutArchModelPath("na", axle, resolveBodyParts("na", { flaresRear: "n2" })));
-
-    expect(paths).toEqual([null, "/body/na/arches/rear-cut.glb"]);
-  });
-
-  it("keeps unreleased flares off saved builds", () => {
-    expect(resolveBodyParts("na", { flaresFront: "ak" }).flaresFront).toBe("stock");
-  });
-});
-
-describe("NB cut arches", () => {
-  it("cuts the shared shell's arches on both NBs, and only under flares", () => {
-    for (const model of ["nb", "nb2"] as const) {
-      const cutBy = (parts: Partial<BodyParts>) =>
-        AXLES.map((axle) => cutArchModelPath(model, axle, resolveBodyParts(model, parts)));
-
-      expect(cutBy({})).toEqual([null, null]);
-      expect(cutBy({ flaresFront: "carbonmiata", flaresRear: "carbonmiata" })).toEqual([
-        "/body/nb/arches/front-cut.glb",
-        "/body/nb/arches/rear-cut.glb",
-      ]);
+      expect([parts.flaresFront, parts.flaresRear]).toEqual(["stock", "stock"]);
+      expect(AXLES.map((axle) => cutArchModelPath(model, axle, parts))).toEqual([null, null]);
+      expect(slotsWithChoices(model)).not.toContain("flaresFront");
     }
   });
 });
