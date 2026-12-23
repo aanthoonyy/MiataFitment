@@ -207,6 +207,7 @@ export const STRINGS = {
       ChargeSpeed: "Charge Speed Inspired",
       MazdaspeedASpec: "MS A-Spec Inspired",
       IntegralKobe: "IK Inspired",
+      KGWorks: "KG Works Inspired",
       VitaloniCalifornia: "Vitaloni Inspired",
       VitaloniCaliforniaBlack: "Vitaloni Black Inspired",
       VitaloniCaliforniaChrome: "Vitaloni Chrome Inspired",

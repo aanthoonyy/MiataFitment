@@ -572,6 +572,28 @@ blender -b --python-exit-code 1 --python scripts/build-tuckin99-nb.py -- public
 
 Reference: [Tuckin99's NB](https://www.instagram.com/p/C99gYu_i9J6/)
 
+### KG Works for the NB2
+
+`scripts/build-kg-works.py` models the KG Works front bumper, side skirts and rear bumper on the
+NB2 body and writes them to `public/body/nb2/`. The front and rear keep the stock bumper down to
+a level cut just under the lamps, so every seam is the stock one. Outlines were measured from the
+maker's photos, with each camera fitted to the lamps and seams.
+
+- Front: a rounded edge under the lamps, two meshed openings with a shelf below them, and a
+  centre panel set off by a groove, with two round lamps.
+- Rear: a plate recess over a slot, two cut-outs with twin tailpipes, and the maker's mesh garnish
+  between the tail lights. The tail lights stay stock, as on the maker's car.
+- Skirts: a meshed scoop at each end and a fold under the door.
+
+No straight side view was usable, so how far the parts stand out is an estimate. The number plate
+and the side markers are left off.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-kg-works.py -- public
+```
+
+References: [KG Works demo car and brochure](https://www.instagram.com/p/C-0TLRNx0FQ/)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
 `scripts/build-classic-wheels.py` models four period wheels. Proportions are read from

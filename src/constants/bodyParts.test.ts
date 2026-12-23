@@ -42,7 +42,7 @@ describe("NB2 body parts", () => {
 
   it("offers the NB1's rears, skirts and wings, but not its fronts", () => {
     for (const slot of ["bumperRear", "skirts", "wing"] as const) {
-      expect(bodyPartsFor("nb2", slot)).toEqual(bodyPartsFor("nb", slot));
+      expect(bodyPartsFor("nb2", slot)).toEqual(expect.arrayContaining([...bodyPartsFor("nb", slot)]));
     }
     expect(bodyPartsFor("nb2", "bumperFront").map((part) => part.model)).not.toContain(
       "/body/nb/bumper-front/charge-speed.glb",
