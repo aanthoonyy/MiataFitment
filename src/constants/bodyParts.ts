@@ -714,6 +714,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/na/wing/racing-beat-type-2.glb",
       fits: ["na"],
     },
+    {
+      value: "m2-1001-spoiler",
+      label: STRINGS.car.bodyPartNames.M21001,
+      model: "/body/na/wing/m2-1001-spoiler.glb",
+      fits: ["na"],
+    },
   ],
   headlights: [
     stockPart(),
@@ -851,6 +857,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "dcuatro-nb",
     "tuckin99",
     "racing-beat-type-2",
+    "m2-1001-spoiler",
   ],
   mirrors: [
     "vitaloni-california",

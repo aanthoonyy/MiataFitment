@@ -3101,5 +3101,33 @@
       "Miata_Reflector_Chrome",
       "Miata_Seal_Rubber"
     ]
+  },
+  {
+    "source": "M21001Spoiler",
+    "authored": true,
+    "generator": "scripts/build-m2-1001-spoiler.py",
+    "slot": "wing",
+    "value": "m2-1001-spoiler",
+    "label": "M2 1001 Inspired",
+    "path": "/body/na/wing/m2-1001-spoiler.glb",
+    "bounds_inches": [
+      [
+        -24.657569885253906,
+        24.657569885253906
+      ],
+      [
+        -4.363291263580322,
+        4.1425251960754395
+      ],
+      [
+        4.410516262054443,
+        7.865241527557373
+      ]
+    ],
+    "vertices": 15122,
+    "faces": 15040,
+    "materials": [
+      "Miata_Paint_ClassicRed"
+    ]
   }
 ]

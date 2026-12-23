@@ -223,6 +223,23 @@ References: [1991 press car](https://web.motormagazine.co.jp/_ct/17354586),
 [S&S Hayashi](https://cars.ss-hayashi.jp/m2/),
 [reprint](https://buypartsfromjapan.com/products/garage-hundred-one-m2-1001-front-bumper-for-mazda-miata-mx5-na)
 
+## M2 1001 inspired trunk spoiler
+
+`scripts/build-m2-1001-spoiler.py` builds the low strip along the 1001's trunk lid, which M2's spec
+sheet lists as Mazda's "B type" spoiler; `oem-spoiler` is the floating one. It is measured from a
+dealer's five photos of one car, with a camera fitted to each. It rises to a crisp lip above the
+stock brake light, and its pointed tips run past the lid's gaps onto the quarter panels. The
+collection is `M21001Spoiler`; the value is `m2-1001-spoiler`, because `build_kit` replaces every
+part that shares a value.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-m2-1001-spoiler.py -- build/m2-1001-spoiler
+```
+
+References: [the car](https://einkraft.co.jp/site/zaiko/?pt=detail&zc=100200000000016),
+[an owner's 1001](https://minkara.carview.co.jp/userid/801187/blog/38436722/),
+[spec sheet](https://cars.ss-hayashi.jp/m2/).
+
 ## Racing Beat Type II kit
 
 `scripts/build-racing-beat.py` builds the nose, rear bumper, lower side skirts and Type I rear
