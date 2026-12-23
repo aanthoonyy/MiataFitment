@@ -314,6 +314,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb2/bumper-front/kg-works.glb",
       fits: ["nb2"],
     },
+    {
+      value: "mazdaspeed-nb2",
+      label: STRINGS.car.bodyPartNames.MazdaspeedNb2,
+      model: "/body/nb2/bumper-front/mazdaspeed-nb2.glb",
+      fits: ["nb2"],
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -440,6 +446,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       label: STRINGS.car.bodyPartNames.KGWorks,
       model: "/body/nb2/bumper-rear/kg-works.glb",
       fits: ["nb2"],
+    },
+    {
+      value: "mazdaspeed-nb2",
+      label: STRINGS.car.bodyPartNames.MazdaspeedNb2,
+      model: "/body/nb/bumper-rear/mazdaspeed-nb2.glb",
+      fits: NB_SHELL,
     },
   ],
   fendersFront: [
@@ -594,6 +606,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       label: STRINGS.car.bodyPartNames.KGWorks,
       model: "/body/nb2/skirts/kg-works.glb",
       fits: ["nb2"],
+    },
+    {
+      value: "mazdaspeed-nb2",
+      label: STRINGS.car.bodyPartNames.MazdaspeedNb2,
+      model: "/body/nb/skirts/mazdaspeed-nb2.glb",
+      fits: NB_SHELL,
     },
   ],
   roof: [
@@ -753,6 +771,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "feed",
     "nopro-nb",
     "kg-works",
+    "mazdaspeed-nb2",
   ],
   bumperRear: [
     "bn",
@@ -774,6 +793,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "integral-kobe-nb",
     "nopro-nb",
     "kg-works",
+    "mazdaspeed-nb2",
   ],
   skirts: [
     "bn",
@@ -796,6 +816,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "autoexe",
     "nopro-nb",
     "kg-works",
+    "mazdaspeed-nb2",
   ],
   wing: [
     "lip-1",

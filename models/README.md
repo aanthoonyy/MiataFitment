@@ -592,6 +592,30 @@ blender -b --python-exit-code 1 --python scripts/build-kg-works.py -- public
 
 References: [KG Works demo car and brochure](https://www.instagram.com/p/C-0TLRNx0FQ/)
 
+### Mazda appearance kit for the NB (`mazdaspeed-nb2`)
+
+`scripts/build-mazdaspeed-nb2.py` models the kit Mazda sold for the 2001-2005 car, which owners call
+the "large tupperware" and replica makers sell as a Mazdaspeed kit. It is not the A-Spec kit, nor the
+lip of the 2004-2005 Mazdaspeed Miata, which runs below the fog lights. The front fits the NB2 only.
+The sills and rear spats fit both NBs and are written to `public/body/nb/`.
+
+- Front: an air dam over the lower half of the stock NB2 bumper, with wings beside the mouth, a
+  hollow around each stock fog light, a fold around the nose and a slot below it on each side.
+- Sills: one piece from arch to arch, hollow at the ends and rounded under the door. Their upper
+  edges follow this body's door, whose lower corners differ from the real one's.
+- Rear: only the spats behind the wheels, on the stock bumper.
+
+Outlines were read from one front, one side and one rear photo, with each camera fitted to the car,
+to about an inch. How far the parts stand out, and their undersides, are estimates. The seam sits
+slightly higher than in the photos, to clear this body's fog lights.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-mazdaspeed-nb2.py -- public
+```
+
+References: [replica kit on three cars](https://sps-motorsportshop.com/en/part-shop/performance-parts/mazda-mx-5-nbfl-2001-2005/exterior/bodykits/2604/sps-motorsport-bodykit-mazdaspeed-mx-5-nbfl),
+[Mazda Motorsports' reissue of the front](https://www.mazdamotorsports.com/?p=18127)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
 `scripts/build-classic-wheels.py` models four period wheels. Proportions are read from
