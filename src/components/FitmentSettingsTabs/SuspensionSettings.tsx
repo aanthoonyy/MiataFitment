@@ -16,6 +16,7 @@ import {
   TOE_RANGE,
   hubToFenderAtRest,
 } from "@/utils/suspensionGeometry";
+import { SuspensionArmPicker } from "./SuspensionArmPicker";
 import type { AlignmentSliderProps, SuspensionSettingsProps } from "@/types/props/settings";
 
 // Matches what the readout used to show before the conversion moved out of a
@@ -88,6 +89,8 @@ export function SuspensionSettings({ title, axle }: SuspensionSettingsProps) {
           range={CAMBER_RANGE}
           onChange={(next) => setCamber(snapToStep(next, CAMBER_RANGE.step))}
         />
+
+        <SuspensionArmPicker axle={axle} />
 
         {axle === "front" ? (
           <AlignmentSlider

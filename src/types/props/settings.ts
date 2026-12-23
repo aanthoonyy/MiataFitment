@@ -51,6 +51,10 @@ export interface SuspensionSettingsProps {
   axle: Axle;
 }
 
+export interface SuspensionArmPickerProps {
+  axle: Axle;
+}
+
 export interface AlignmentSliderProps {
   id: string;
   label: string;

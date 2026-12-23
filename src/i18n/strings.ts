@@ -86,6 +86,17 @@ export const STRINGS = {
     toe: "Toe",
     stockValue: "Stock ({value})",
     simulateBounce: "Simulate Bounce",
+    arms: {
+      label: "Suspension Parts",
+      choices: {
+        stock: "Stock",
+        longBallJoints: "Extended lower ball joints",
+        upperArms: "Adjustable upper arms",
+        nbUprights: "NB uprights",
+      },
+      reach: "Reaches about {value} camber at this height.",
+      pastReach: "This setup only reaches about {value} camber at this height.",
+    },
   },
 
   wheels: {
