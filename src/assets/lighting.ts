@@ -2,13 +2,29 @@ import * as THREE from "three";
 import { createStudioEnvironment } from "./studioEnvironment";
 import { disposeObject } from "./common/disposeObject";
 
-export function setUpLighting(scene: THREE.Scene, renderer: THREE.WebGLRenderer): () => void {
+const REFLECTION_BLUR_RAD = 0.01;
+
+function studioReflections(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const studio = createStudioEnvironment();
-  const envRT = pmrem.fromScene(studio, 0.01);
+  const reflections = pmrem.fromScene(studio, REFLECTION_BLUR_RAD);
   disposeObject(studio);
-  scene.environment = envRT.texture;
   pmrem.dispose();
+  return reflections;
+}
+
+export function setUpLighting(scene: THREE.Scene, renderer: THREE.WebGLRenderer): () => void {
+  let reflections = studioReflections(renderer);
+  scene.environment = reflections.texture;
+
+  // The reflections exist only in GPU memory. three re-uploads everything else after a lost
+  // context, but these come back black and leave the car dark until they are drawn again.
+  // The old ones went with the old context, so there is nothing left to dispose.
+  const redrawReflections = () => {
+    reflections = studioReflections(renderer);
+    scene.environment = reflections.texture;
+  };
+  renderer.domElement.addEventListener("webglcontextrestored", redrawReflections);
 
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
   keyLight.position.set(5, 5, 5);
@@ -24,7 +40,8 @@ export function setUpLighting(scene: THREE.Scene, renderer: THREE.WebGLRenderer)
   scene.add(rimLight);
 
   return () => {
-    envRT.dispose();
+    renderer.domElement.removeEventListener("webglcontextrestored", redrawReflections);
+    reflections.dispose();
     scene.environment = null;
     scene.remove(keyLight, fillLight, rimLight);
   };
