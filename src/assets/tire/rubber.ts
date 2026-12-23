@@ -4,8 +4,8 @@ import { letteringTexture } from "./lettering";
 import { reliefTextures } from "./relief";
 
 const RUBBER_COLOR = "#202227";
-// Only a shade up from the rubber, so it reads as moulded in rather than painted on.
-const LETTERING_COLOR = "#3b3e44";
+// Barely a shade up from the rubber, so it reads as moulded in rather than painted on.
+const LETTERING_COLOR = "#2c2e34";
 const RUBBER_ROUGHNESS = 0.5;
 const RUBBER_METALNESS = 0;
 const RUBBER_SPECULAR_INTENSITY = 0.1;
