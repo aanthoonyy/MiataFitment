@@ -547,6 +547,8 @@ Panel gaps, lamp surrounds and window frames stay sharp, and arches and outlines
 The surface stays within .16 in of nine out of ten original vertices and .5 in of all of them;
 between them, where large flat triangles stood for a rounded side, it bulges up to .65 in.
 Both sides are exact mirror images.
+The split names the creases that must stay sharp although they turn little: the ledge along the
+trunk lid and the line at handle height. It also keeps the licence plate's panel truly flat.
 
 - Front bumper: the bottom of the hood's shut line, under the headlight lenses, then level
   along the fender to the wheel arch. The headlights stay on the body.

@@ -59,6 +59,31 @@ SEAM_ON_ARCH = (32.75, 129.193, -6.20)
 # A stray flap in the middle of the trunk lid's front edge, left out.
 TRUNK_NICK = (.21, 17.69, 7.68)
 
+# Creases too soft to be told from a rounded shoulder, which stay sharp all the same. Every step is
+# one edge of the body.
+CREASES = (
+    # The ledge along the trunk lid's edge, above the plate: its top, then its bottom.
+    ((0, -5.31, 5.29), (5.28, -4.92, 5.14), (12.01, -3.89, 4.32), (18.58, -3.10, 2.56)),
+    ((0, -5.24, 4.02), (12.04, -4.16, 3.53), (18.58, -3.10, 2.56)),
+    # The line at handle height: door, handle, behind the handle, quarter panel.
+    ((33.43, 93.71, .46), (33.19, 58.02, 1.00)),
+    ((33.19, 57.90, .95), (33.15, 51.49, 1.04)),
+    ((33.15, 51.31, 1.09), (33.15, 47.06, 1.13)),
+    ((33.14, 46.65, 1.17), (33.34, 40.54, 1.27), (33.48, 35.60, 1.23)),
+)
+# The licence plate's panel is flat: its corners on the +x side, from the middle of its top edge.
+PLATE = ((0, -3.10, 2.11), (10.86, -3.17, 1.76), (10.80, -4.61, -4.57), (10.54, -4.76, -5.20), (9.88, -4.93, -5.70),
+         (0, -5.07, -6.02))
+
+# The strip above that line is shaded evenly along its length, as the body has no points on it to go
+# by: the line, then the shoulder under the window, from the front of the door to the rear wheel.
+STRIP_LINE = ((33.43, 93.71, .46), (33.14, 46.65, 1.17), (33.48, 35.60, 1.23))
+STRIP_SHOULDER = ((31.67, 91.59, 3.68), (31.73, 48.03, 4.09), (31.79, 36.70, 4.80))
+# How far the shading is averaged along the strip, in inches, and up it, as a share of its height.
+STRIP_REACH_IN, STRIP_REACH_UP = 10., .08
+# Where that fades out: behind the door, and above the shoulder.
+STRIP_FADE_Y, STRIP_FADE_UP = (36., 46.), (1.9, 1.5)
+
 # Every step of a seam is one edge of the body.
 FRONT_TOP = (
     # Bottom of the hood's shut line.
@@ -261,11 +286,62 @@ def smooth_body(body, labels):
     facing = np.cross(points[faces[:, 1]] - points[faces[:, 0]], points[faces[:, 2]] - points[faces[:, 0]])
     floor = (facing[:, 2] < -.94 * np.linalg.norm(facing, axis=1)) & (points[faces][:, :, 2].mean(1) < FLOOR_RIM_Z)
     under = floor[edges.sides]
-    kept = edges.ends[(parting[:, 0] != parting[:, 1]) | (under[:, 0] != under[:, 1])]
+    place = {vertex: index for index, vertex in enumerate(used.tolist())}
+    creases = [[place[body.vertex(point, 1)] for point in chain] for chain in (*CREASES, PLATE)]
+    kept = np.vstack([edges.ends[(parting[:, 0] != parting[:, 1]) | (under[:, 0] != under[:, 1])],
+                      *[np.stack([chain[:-1], chain[1:]], 1) for chain in creases]])
     seams = edges.ends[tags[edges.sides[:, 0]] != tags[edges.sides[:, 1]]]
     half = SmoothHalf(points, faces, tags, kept, seams, unseen_coarser)
-    half.place = {vertex: index for index, vertex in enumerate(used.tolist())}
+    half.place = place
+    flatten(half, [place[body.vertex(point, 1)] for point in PLATE])
+    comb_strip(body, half)
     return half
+
+
+def comb_strip(body, half):
+    """Average the shading above the door's line lengthwise, so reflections run straight along it."""
+    paint = half.tags == body.names.index(PAINT) * (len(SEAMS) + 1)
+    corners, first = np.unique(half.corners[paint], return_index=True)
+    x, y, z = half.points[half.faces[paint].ravel()[first]].T
+    line, shoulder = np.array(STRIP_LINE)[::-1], np.array(STRIP_SHOULDER)[::-1]
+
+    def above(x, y, z):
+        """The way up and inwards from the line."""
+        return np.interp(y, line[:, 1], line[:, 0]) - x + z - np.interp(y, line[:, 1], line[:, 2])
+
+    up = above(x, y, z) / np.interp(y, shoulder[:, 1], above(*shoulder.T))
+    # The gap at the door's front edge leans a little.
+    front = np.interp(z, (line[-1, 2], shoulder[-1, 2]), (line[-1, 1], shoulder[-1, 1])) + SNAP_IN
+    # Neither the door below the line nor the walls of its gaps.
+    _, ahead, upward = half.normals[corners].T
+    strip = (upward > .25) & (np.abs(ahead) < .3) & (up > -.05) & (up < STRIP_FADE_UP[0]) & (y > STRIP_FADE_Y[0]) & (y < front)
+    corners, up, y = corners[strip], up[strip], y[strip]
+    share = np.interp(y, STRIP_FADE_Y, (0, 1)) * np.interp(-up, np.negative(STRIP_FADE_UP), (0, 1))
+    normals = half.normals[corners]
+    result = np.empty_like(normals)
+    for i in range(len(normals)):
+        # A straight fit instead of a mean keeps the bend of the shoulder.
+        terms = np.stack([np.ones(len(up)), (y - y[i]) / STRIP_REACH_IN, (up - up[i]) / STRIP_REACH_UP], 1)
+        weighed = terms * np.exp(-.5 * (terms[:, 1:] ** 2).sum(1))[:, None]
+        result[i] = np.linalg.solve(terms.T @ weighed + 1e-6 * np.eye(3), weighed.T @ normals)[0]
+    result = normals * (1 - share[:, None]) + result * share[:, None]
+    half.normals[corners] = result / np.linalg.norm(result, axis=1)[:, None]
+
+
+def flatten(half, corners):
+    """Make the panel with these corners a true plane, shaded as one."""
+    _, y, z = half.points[corners].T
+    slope, start = np.polyfit(z, y, 1)
+    # Sharp edges surround the panel, so faces that share shading reach all of it and nothing else.
+    panel = np.linalg.norm(half.points[half.faces].mean(1) - half.points[corners].mean(0), axis=1).argmin()
+    shading, count = np.isin(np.arange(len(half.normals)), half.corners[panel]), 0
+    while shading.sum() > count:
+        count = shading.sum()
+        panel = shading[half.corners].any(1)
+        shading[half.corners[panel]] = True
+    vertices = np.unique(half.faces[panel])
+    half.points[vertices, 1] = start + slope * half.points[vertices, 2]
+    half.normals[shading] = np.array((0, -1, slope)) / np.hypot(1, slope)
 
 
 def unseen_coarser(points, wanted):
