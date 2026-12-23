@@ -75,6 +75,16 @@ that same resolved appearance. Old configurations without appearance use stock
 parts and the default paint. Appearance includes body parts and paint; wheel
 design is saved beside it, and older configurations without one keep the current wheels.
 
+## Pictures in the part picker
+
+`scripts/render-body-thumbnails.py` renders the picture of every bumper, skirt, spoiler and mirror from
+its `.glb` into `public/body-thumbs/`. Run it for each new or changed part, or a test will fail for a
+missing one. It needs Blender and ImageMagick.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/render-body-thumbnails.py -- na/bumper-front/bn nb/skirts
+```
+
 ## Cut arches for wide flares
 
 Flares wider than the stock fender need the metal under them cut away, or a low, wide tire goes through
