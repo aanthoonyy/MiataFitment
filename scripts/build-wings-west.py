@@ -4,6 +4,7 @@ blender -b --python scripts/build-wings-west.py -- build/wings-west
 """
 import math
 import sys
+from collections import Counter
 from pathlib import Path
 
 import bpy
@@ -16,7 +17,7 @@ from kit_panels import (  # noqa: E402
     gaussian_smooth, grille, panel, rounded_loop, smoothstep, station_at, sunk, trapezoid,
     valance_outline,
 )
-from skirt_panels import BODY_LINE, DOOR_SILL, SEAT, add_skirts, end_panel, line, ramp, rises_to, scooped, section, upper_of  # noqa: E402
+from skirt_panels import BODY_LINE, DOOR_SILL, SEAT, add_skirts, end_panel, line, lower_of, ramp, rises_to, scooped, section, upper_of  # noqa: E402
 
 # The rear face as (z, offset from the stock plan curve): it rolls under with the stock bumper, then
 # turns out to a thin lip that stays inside the moulding above it.
@@ -42,6 +43,14 @@ DUCT_POCKET = [(15.3, -12.3), (22.0, -12.1), (24.1, -13.2), (23.9, -14.9), (22.4
 DUCT_POCKET_DEPTH = 1.5
 # The mesh opening's inner side leans outwards as it drops, as (z, station), to its lower edge.
 DUCT_MESH_SIDE, DUCT_MESH_LOW_Z = [(-15.2, 19.3), (-12.1, 17.2)], -15.15
+# The crease where the pocket's sides meet, rounded over this share of the depth. The sheet's rows
+# climb with the crease; level rows would cross it and turn it into a row of teeth.
+DUCT_CREASE = .1
+DUCT_CREASE_CLIMB = (DUCT_MESH_SIDE[0][0] - DUCT_POCKET[-1][1]) / (DUCT_MESH_SIDE[0][1] - DUCT_POCKET[-1][0])
+DUCT_POCKET_SPACING = (.2, .12)
+# How far the mesh and its backing carry on behind the pocket's floor and the bumper skin, so
+# there is no looking past them from above or from the side.
+DUCT_MESH_OVERLAP = 1.4
 
 SKIRT_REAR_Y = 42.0
 SKIRT_LENGTH = 60.0
@@ -56,6 +65,9 @@ SKIRT_REAR_X, SKIRT_FRONT_X = 33.6, 33.5
 SLOPE_TIPS = (41.5, 98.8)
 # Beside the front wheel the panel turns in along the arch.
 FOLD_WIDTH, FOLD_DEPTH = 3.0, 1.2
+# The wall behind the skirt's rear end leans out over the stock arch by this much at its hidden edge.
+# Running straight in, it lies within a hair of the stock wall and the two show through each other.
+ARCH_WALL_LEAN = .2
 
 
 def face_curve(knots, softness):
@@ -84,21 +96,29 @@ def pocket_offset(s, z):
     """The pocket's painted sides, sloping in from its inner and lower edges to the mesh."""
     corners = np.array(DUCT_POCKET)
     inner_s = np.interp(z, corners[[5, 0], 1], corners[[5, 0], 0])
-    low_z = np.interp(s, corners[[5, 4, 3], 0], corners[[5, 4, 3], 1])
+    # Level past the lower corner, so the floor meets the opening's end wall at a clear angle.
+    low_z = np.interp(s, corners[[5, 4], 0], corners[[5, 4], 1])
     mesh_s = np.interp(z, *np.array(DUCT_MESH_SIDE).T)
     from_side = (s - inner_s) / (mesh_s - inner_s)
-    from_below = (z - low_z) / np.maximum(DUCT_MESH_LOW_Z - low_z, .3)
-    return front_offset(s, z) - .06 - DUCT_POCKET_DEPTH * np.clip(np.minimum(from_side, from_below), 0, 1.1)
+    from_below = (z - low_z) / (DUCT_MESH_LOW_Z - low_z)
+    return front_offset(s, z) - .06 - DUCT_POCKET_DEPTH * np.clip(lower_of(from_side, from_below, DUCT_CREASE), 0, 1.1)
+
+
+def climbing(surface):
+    """The same surface on a sheet whose rows run level with the pocket's crease."""
+    return lambda s, row: surface(s, row + DUCT_CREASE_CLIMB * np.abs(s))
 
 
 def duct_pocket(name, collection, plan, side, materials):
     (low_z, low_s), (top_z, top_s) = DUCT_MESH_SIDE
     # Its hidden edges run on a little behind the bumper skin.
-    painted = [(15.1, top_z), (top_s, top_z), (low_s, low_z), (23.7, DUCT_MESH_LOW_Z), (22.6, -16.3), (14.2, -17.1)]
-    mesh = [(top_s - .5, top_z + .2), (low_s - .5, low_z - .3), (24, low_z - .3), (24.6, top_z + .2)]
+    painted = [(15.1, top_z), (top_s, top_z), (low_s, low_z), (24.5, DUCT_MESH_LOW_Z), (22.9, -16.6), (14.2, -17.1)]
+    mesh_low_z, mesh_end_s = low_z - DUCT_MESH_OVERLAP, 24.6 + DUCT_MESH_OVERLAP
+    mesh = [(top_s - .5, top_z + .2), (low_s - .5, mesh_low_z), (mesh_end_s, mesh_low_z), (mesh_end_s, top_z + .2)]
     painted, mesh = (rounded_loop([(side * s, z) for s, z in loop], .08) for loop in (painted, mesh))
-    panel(f'{collection.name}_{name}Pocket', collection, bumper_surface(plan, pocket_offset), painted, [],
-          materials['paint'], .3, spacing=(.3, .2), edge=Edge(radius=.05, clearance=.12))
+    painted[:, 1] -= DUCT_CREASE_CLIMB * np.abs(painted[:, 0])
+    panel(f'{collection.name}_{name}Pocket', collection, climbing(bumper_surface(plan, pocket_offset)), painted, [],
+          materials['paint'], .3, spacing=DUCT_POCKET_SPACING, edge=Edge(radius=.05, clearance=.12))
     behind = bumper_surface(plan, lambda s, z: front_offset(s, z) - DUCT_POCKET_DEPTH + .7)
     grille(f'{collection.name}_{name}', collection, behind, mesh, materials)
 
@@ -172,9 +192,24 @@ def skirt_shape(y, z, body, arches):
     return upper_of(skin - fold, body(y, z) + SEAT, .1)
 
 
+def lean_over_arch(skirt):
+    """Tip the wall beside the rear wheel out over the stock arch, so it covers it."""
+    mesh = skirt.data
+    uses = Counter(key for face in mesh.polygons for key in face.edge_keys)
+    hidden_edge = {vertex for key, count in uses.items() if count == 1 for vertex in key}
+    facing_y = {loop.vertex_index: mesh.corner_normals[loop.index].vector.y for loop in mesh.loops}
+    for index in hidden_edge:
+        position = mesh.vertices[index].co
+        # The wall along the door's front shut line faces the same way and has to stay put.
+        if position.y < DOOR_SILL[0][0]:
+            position.y += ARCH_WALL_LEAN * min(facing_y[index], 0)
+
+
 def skirts(collection, materials):
     clone_stock('skirts', collection)
     add_skirts(collection, materials, skirt_shape, skirt_bottom)
+    for side in 'LR':
+        lean_over_arch(bpy.data.objects[f'{collection.name}_Skirt{side}'])
 
 
 def render_previews(output):
