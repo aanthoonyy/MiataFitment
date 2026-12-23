@@ -616,6 +616,26 @@ blender -b --python-exit-code 1 --python scripts/build-mazdaspeed-nb2.py -- publ
 References: [replica kit on three cars](https://sps-motorsportshop.com/en/part-shop/performance-parts/mazda-mx-5-nbfl-2001-2005/exterior/bodykits/2604/sps-motorsport-bodykit-mazdaspeed-mx-5-nbfl),
 [Mazda Motorsports' reissue of the front](https://www.mazdamotorsports.com/?p=18127)
 
+### AutoExe NB-04 for the NB2
+
+`scripts/build-autoexe-nb04.py` models AutoExe's NB-04 front nose on the NB2 body and writes it to
+`public/body/nb2/bumper-front/`. AutoExe lists it for chassis numbers from 200001, the facelift car.
+It keeps the stock bumper down to a level cut just under the lamps, so every seam is the stock one.
+
+It has a stepped line round a wide grille frame, a mouth with a flat top and a smiling lower edge
+over a dished shelf, and fog lamps set back in hollows over a blade with a sharp outer edge.
+Outlines and depths were measured from the maker's two front three-quarter photos, one from each
+side, with each camera fitted to the lamps, hood line, windshield and door handle.
+
+How far the lip under the mouth stands out is an estimate, as no photo shows it from the side. The
+number plate and the maker's lettering are left off. The rest of the maker's car has stock panels.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-autoexe-nb04.py -- public
+```
+
+References: [NB-04 launch article and photos](https://car.watch.impress.co.jp/docs/news/487153.html)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
 `scripts/build-classic-wheels.py` models four period wheels. Proportions are read from

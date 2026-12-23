@@ -320,6 +320,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb2/bumper-front/mazdaspeed-nb2.glb",
       fits: ["nb2"],
     },
+    {
+      value: "autoexe-nb04",
+      label: STRINGS.car.bodyPartNames.AutoExeNb04,
+      model: "/body/nb2/bumper-front/autoexe-nb04.glb",
+      fits: ["nb2"],
+    },
   ],
   bumperRear: [
     naStockPart("bumper-rear"),
@@ -772,6 +778,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "nopro-nb",
     "kg-works",
     "mazdaspeed-nb2",
+    "autoexe-nb04",
   ],
   bumperRear: [
     "bn",

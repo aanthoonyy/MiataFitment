@@ -204,6 +204,7 @@ export const STRINGS = {
       TRAPLip: "TRAP Lip Inspired",
       Feed: "FEED Inspired",
       AutoExe: "AutoExe Inspired",
+      AutoExeNb04: "AutoExe NB-04 Inspired",
       ChargeSpeed: "Charge Speed Inspired",
       MazdaspeedASpec: "MS A-Spec Inspired",
       MazdaspeedNb2: "MS NB2 Kit Inspired",
