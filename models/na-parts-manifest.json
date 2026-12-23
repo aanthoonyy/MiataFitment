@@ -1407,103 +1407,6 @@
     ]
   },
   {
-    "source": "WingsWestFront",
-    "authored": true,
-    "generator": "scripts/build-wings-west.py",
-    "slot": "bumper-front",
-    "value": "wings-west",
-    "label": "Wings West W-Type Inspired",
-    "path": "/body/na/bumper-front/wings-west.glb",
-    "bounds_inches": [
-      [
-        -32.250389099121094,
-        32.250389099121094
-      ],
-      [
-        130.14425659179688,
-        151.38478088378906
-      ],
-      [
-        -19.689472198486328,
-        -0.08519744873046875
-      ]
-    ],
-    "vertices": 25641,
-    "faces": 37594,
-    "materials": [
-      "Miata_Lens_Amber",
-      "Miata_Lens_Running",
-      "Miata_Mirror_Glass.001",
-      "Miata_Paint_ClassicRed",
-      "Miata_Paint_ClassicRed.005",
-      "Miata_Paint_ClassicRed.006",
-      "Miata_Seal_Rubber",
-      "Miata_Trim_Mesh"
-    ]
-  },
-  {
-    "source": "WingsWestRear",
-    "authored": true,
-    "generator": "scripts/build-wings-west.py",
-    "slot": "bumper-rear",
-    "value": "wings-west",
-    "label": "Wings West W-Type Inspired",
-    "path": "/body/na/bumper-rear/wings-west.glb",
-    "bounds_inches": [
-      [
-        -32.44169998168945,
-        32.44169998168945
-      ],
-      [
-        -8.872880935668945,
-        16.272663116455078
-      ],
-      [
-        -18.849843978881836,
-        -4.839515686035156
-      ]
-    ],
-    "vertices": 10814,
-    "faces": 15745,
-    "materials": [
-      "Miata_Lens_TailRed",
-      "Miata_Mirror_Glass.001",
-      "Miata_Paint_ClassicRed",
-      "Miata_Paint_ClassicRed.004",
-      "Miata_Paint_ClassicRed.006"
-    ]
-  },
-  {
-    "source": "WingsWestSkirts",
-    "authored": true,
-    "generator": "scripts/build-wings-west.py",
-    "slot": "skirts",
-    "value": "wings-west",
-    "label": "Wings West W-Type Inspired",
-    "path": "/body/na/skirts/wings-west.glb",
-    "bounds_inches": [
-      [
-        -34.108375549316406,
-        34.108375549316406
-      ],
-      [
-        38.05802917480469,
-        107.71186065673828
-      ],
-      [
-        -21.100000381469727,
-        -6.284537315368652
-      ]
-    ],
-    "vertices": 19840,
-    "faces": 30967,
-    "materials": [
-      "Miata_Mirror_Glass",
-      "Miata_Paint_ClassicRed",
-      "Miata_Seal_Rubber"
-    ]
-  },
-  {
     "source": "USRacingFront",
     "authored": true,
     "generator": "scripts/build-us-racing-sports.py",
@@ -3036,6 +2939,103 @@
       "Miata_Paint_ClassicRed.006",
       "Miata_Seal_Rubber",
       "Miata_Trim_Mesh"
+    ]
+  },
+  {
+    "source": "WingsWestFront",
+    "authored": true,
+    "generator": "scripts/build-wings-west.py",
+    "slot": "bumper-front",
+    "value": "wings-west",
+    "label": "Wings West W-Type Inspired",
+    "path": "/body/na/bumper-front/wings-west.glb",
+    "bounds_inches": [
+      [
+        -32.250389099121094,
+        32.250389099121094
+      ],
+      [
+        130.14425659179688,
+        151.38478088378906
+      ],
+      [
+        -19.689472198486328,
+        -0.08519744873046875
+      ]
+    ],
+    "vertices": 25641,
+    "faces": 37594,
+    "materials": [
+      "Miata_Lens_Amber",
+      "Miata_Lens_Running",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.005",
+      "Miata_Paint_ClassicRed.006",
+      "Miata_Seal_Rubber",
+      "Miata_Trim_Mesh"
+    ]
+  },
+  {
+    "source": "WingsWestRear",
+    "authored": true,
+    "generator": "scripts/build-wings-west.py",
+    "slot": "bumper-rear",
+    "value": "wings-west",
+    "label": "Wings West W-Type Inspired",
+    "path": "/body/na/bumper-rear/wings-west.glb",
+    "bounds_inches": [
+      [
+        -32.44169998168945,
+        32.44169998168945
+      ],
+      [
+        -8.872880935668945,
+        16.272663116455078
+      ],
+      [
+        -18.849843978881836,
+        -4.839515686035156
+      ]
+    ],
+    "vertices": 10814,
+    "faces": 15745,
+    "materials": [
+      "Miata_Lens_TailRed",
+      "Miata_Mirror_Glass.001",
+      "Miata_Paint_ClassicRed",
+      "Miata_Paint_ClassicRed.004",
+      "Miata_Paint_ClassicRed.006"
+    ]
+  },
+  {
+    "source": "WingsWestSkirts",
+    "authored": true,
+    "generator": "scripts/build-wings-west.py",
+    "slot": "skirts",
+    "value": "wings-west",
+    "label": "Wings West W-Type Inspired",
+    "path": "/body/na/skirts/wings-west.glb",
+    "bounds_inches": [
+      [
+        -34.108375549316406,
+        34.108375549316406
+      ],
+      [
+        38.05802917480469,
+        107.71186065673828
+      ],
+      [
+        -21.100000381469727,
+        -6.284537315368652
+      ]
+    ],
+    "vertices": 19840,
+    "faces": 30967,
+    "materials": [
+      "Miata_Mirror_Glass",
+      "Miata_Paint_ClassicRed",
+      "Miata_Seal_Rubber"
     ]
   },
   {
