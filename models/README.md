@@ -553,7 +553,9 @@ The surface stays within .16 in of nine out of ten original vertices and .5 in o
 between them, where large flat triangles stood for a rounded side, it bulges up to .65 in.
 Both sides are exact mirror images.
 The split names the creases that must stay sharp although they turn little: the ledge along the
-trunk lid and the line at handle height. It also keeps the licence plate's panel truly flat.
+trunk lid, the line at handle height, the rim around the hardtop's foot, its lip over the rear
+window and the windshield pillar. It also keeps the licence plate's panel truly flat. The original
+has no seam between the hardtop and the windshield frame, so the split presses a groove in there.
 
 - Front bumper: the bottom of the hood's shut line, under the headlight lenses, then level
   along the fender to the wheel arch. The headlights stay on the body.

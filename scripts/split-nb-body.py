@@ -70,6 +70,14 @@ CREASES = (
     ((33.19, 57.90, .95), (33.15, 51.49, 1.04)),
     ((33.15, 51.31, 1.09), (33.15, 47.06, 1.13)),
     ((33.14, 46.65, 1.17), (33.34, 40.54, 1.27), (33.48, 35.60, 1.23)),
+    # The rim around the hardtop's foot.
+    ((0, 21.64, 8.40), (11.68, 22.72, 8.32), (18.92, 24.78, 8.00), (25.13, 28.45, 7.39), (27.07, 31.23, 7.12),
+     (28.71, 37.25, 6.63), (28.75, 48.51, 5.92)),
+    # The hardtop's lip over and beside the rear window.
+    ((0, 40.13, 21.39), (12.73, 40.58, 21.10), (20.52, 41.53, 19.64), (22.84, 41.47, 17.75), (25.90, 40.85, 12.80),
+     (27.22, 40.50, 10.10), (27.73, 39.80, 8.87)),
+    # The windshield pillar's edge, from the roof down to the cowl.
+    ((22.69, 74.78, 17.06), (25.07, 81.56, 11.95), (27.64, 90.40, 4.92)),
 )
 # The licence plate's panel is flat: its corners on the +x side, from the middle of its top edge.
 PLATE = ((0, -3.10, 2.11), (10.86, -3.17, 1.76), (10.80, -4.61, -4.57), (10.54, -4.76, -5.20), (9.88, -4.93, -5.70),
@@ -137,6 +145,12 @@ ROOF_SEAM = (
     (28.57, 37.11, 6.10), (27.01, 31.25, 6.56), (25.08, 28.51, 6.83), (18.95, 24.82, 7.38), (11.72, 22.73, 7.72),
     (0, 21.63, 7.81),
 )
+# Where the hardtop meets the windshield frame: a groove, seen from above from the centre to the
+# corner of the door glass. The body has no edge there.
+ROOF_GROOVE = ((0, 74.60), (11.32, 74.00), (19.94, 72.20), (23.55, 70.40))
+# Its half width and depth, how far from the glass it starts to run out, and where the roof ends.
+GROOVE_HALF_IN, GROOVE_DEEP_IN, GROOVE_END_IN, GROOVE_LOWEST_Z = .14, .28, .4, 17.9
+SLIVER_IN = .02
 
 SEAMS = {
     'bumper-front': FRONT_TOP + FRONT_ARCH + FRONT_FLOOR,
@@ -295,7 +309,122 @@ def smooth_body(body, labels):
     half.place = place
     flatten(half, [place[body.vertex(point, 1)] for point in PLATE])
     comb_strip(body, half)
+    cut_groove(half)
     return half
+
+
+def cut_groove(half):
+    """Press a V-shaped groove into the roof along ROOF_GROOVE."""
+    x, y, z = half.points.T
+    ahead = y - np.interp(x, *groove_course())
+    ahead[z < GROOVE_LOWEST_Z] = np.inf
+    ahead = cut_along(half, ahead, 0)
+    line = np.flatnonzero(ahead == 0)
+    line = line[np.argsort(half.points[line, 0])]
+    course = half.points[line]
+    away = distances_to(half.points, np.vstack([course[1] * (-1, 1, 1), course]))
+    away[line] = 0
+    away = cut_along(half, away, GROOVE_HALF_IN)
+
+    down = np.zeros_like(half.points)
+    np.add.at(down, half.faces.ravel(), -half.normals[half.corners.ravel()])
+    down = down[line] / np.linalg.norm(down[line], axis=1)[:, None]
+    down[course[:, 0] < CENTRE_IN, 0] = 0
+    left = np.linalg.norm(course - course[-1], axis=1)
+    half.points[line] += down * (GROOVE_DEEP_IN * np.minimum(left / GROOVE_END_IN, 1))[:, None]
+
+    # Each wall gets shading of its own, so the groove's edges stay crisp.
+    walls = np.flatnonzero((away[half.faces] <= GROOVE_HALF_IN).all(1))
+    middles = half.points[half.faces[walls]].mean(1)
+    front = middles[:, 1] > np.interp(middles[:, 0], course[:, 0], course[:, 1])
+    keys, own = np.unique(np.stack([np.repeat(front, 3), half.faces[walls].ravel()], 1), axis=0, return_inverse=True)
+    a, b, c = (half.points[half.faces[walls, i]] for i in range(3))
+    facing = np.zeros((len(keys), 3))
+    np.add.at(facing, own.ravel(), np.repeat(np.cross(b - a, c - a), 3, axis=0))
+    facing[half.points[keys[:, 1], 0] < CENTRE_IN, 0] = 0
+    half.corners[walls] = len(half.normals) + own.reshape(-1, 3)
+    half.normals = np.vstack([half.normals, facing / np.linalg.norm(facing, axis=1)[:, None]])
+
+
+def groove_course():
+    """The groove seen from above, as a curve without corners: x, and y there."""
+    x, y = np.array(ROOF_GROOVE).T
+    # Even in x, so both halves of the car meet without a kink.
+    curve = np.polynomial.Polynomial.fit(x ** 2, y, 2)
+    along = np.linspace(0, x[-1] + 1, 200)
+    return along, curve(along ** 2)
+
+
+def cut_along(half, values, level):
+    """Cut the triangles where a value given at every vertex passes a level; gives the values with the cuts' added."""
+    ends = Edges(half.faces, len(half.points))
+    low, high = values[ends.ends].T
+    size = np.linalg.norm(half.points[ends.ends[:, 0]] - half.points[ends.ends[:, 1]], axis=1)
+    finite = np.isfinite(low) & np.isfinite(high)
+    share = np.full(len(low), .5)
+    sloped = finite & (low != high)
+    share[sloped] = (level - low[sloped]) / (high[sloped] - low[sloped])
+    # A cut next to a vertex would leave slivers: the vertex itself counts as being on the level.
+    crossing = finite & ((low - level) * (high - level) < 0)
+    near = size * np.minimum(share, 1 - share) < SLIVER_IN
+    values = values.copy()
+    values[ends.ends[crossing & near, (share[crossing & near] > .5).astype(int)]] = level
+    low, high = values[ends.ends].T
+    crossing = finite & ((low - level) * (high - level) < 0)
+
+    added = np.full(len(low), -1)
+    added[crossing] = len(half.points) + np.arange(crossing.sum())
+    t = share[crossing][:, None]
+    start, finish = ends.ends[crossing].T
+    points = np.vstack([half.points, half.points[start] * (1 - t) + half.points[finish] * t])
+    normals, shades = list(half.normals), {}
+    faces, corners, tags = [], [], []
+    for face in range(len(half.faces)):
+        vertices, shading = half.faces[face].tolist(), half.corners[face].tolist()
+        # Edge i lies across from corner i.
+        cuts = added[ends.of_face[face]]
+        pieces = [list(zip(vertices, shading))]
+        if (cuts >= 0).any():
+            outline = []
+            for i in range(3):
+                j, edge = (i + 1) % 3, ends.of_face[face][(i + 2) % 3]
+                outline.append((vertices[i], shading[i]))
+                if added[edge] >= 0:
+                    part = share[edge] if vertices[i] < vertices[j] else 1 - share[edge]
+                    key = edge, *sorted((shading[i], shading[j]))
+                    if key not in shades:
+                        blend = half.normals[shading[i]] * (1 - part) + half.normals[shading[j]] * part
+                        shades[key] = len(normals)
+                        normals.append(blend / np.linalg.norm(blend))
+                    outline.append((int(added[edge]), shades[key]))
+            pieces = halves(outline, lambda vertex: vertex >= len(half.points) or values[vertex] == level)
+        for polygon in pieces:
+            for second, third in zip(polygon[1:], polygon[2:]):
+                faces.append([polygon[0][0], second[0], third[0]])
+                corners.append([polygon[0][1], second[1], third[1]])
+                tags.append(half.tags[face])
+    half.points, half.normals = points, np.array(normals)
+    half.faces, half.corners, half.tags = np.array(faces), np.array(corners), np.array(tags)
+    return np.append(values, np.full(crossing.sum(), float(level)))
+
+
+def halves(outline, on_level):
+    """A triangle's outline, with the cuts on it, parted along the line between them."""
+    first, *more = [place for place, (vertex, _) in enumerate(outline) if on_level(vertex)]
+    # At a line's end only one side is cut: that cut joins the corner across.
+    last = more[0] if more else (first + 2) % len(outline)
+    first, last = sorted((first, last))
+    return [outline[first:last + 1], outline[last:] + outline[:first + 1]]
+
+
+def distances_to(points, line):
+    """How far each point is from a line of points."""
+    nearest = np.full(len(points), np.inf)
+    for start, end in zip(line, line[1:]):
+        along = end - start
+        share = np.clip((points - start) @ along / (along @ along), 0, 1)
+        nearest = np.minimum(nearest, np.linalg.norm(points - start - share[:, None] * along, axis=1))
+    return nearest
 
 
 def comb_strip(body, half):
