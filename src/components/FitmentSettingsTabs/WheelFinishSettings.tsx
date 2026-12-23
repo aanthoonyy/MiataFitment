@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { PicturePicker } from "@/components/ui/picture-picker";
 import { SettingsCard } from "@/components/ui/settings-card";
 import { useFitmentStore, useUIStore } from "@/stores";
 import { WHEEL_COLOR_PRESETS, WHEEL_PARTS, WHEEL_SURFACES } from "@/constants/wheelFinish";
@@ -7,7 +8,7 @@ import { isThreePiece, WHEEL_DESIGNS, wheelThumbnailPath } from "@/constants/whe
 import { STRINGS } from "@/i18n/strings";
 import { ColorWheelPicker } from "./ColorWheelPicker";
 import type { WheelPartFinish, WheelPartRole } from "@/types/appearance";
-import type { DesignThumbnailProps, PartRowProps, SegmentedProps } from "@/types/props/settings";
+import type { PartRowProps, SegmentedProps } from "@/types/props/settings";
 
 const PRESETS = WHEEL_COLOR_PRESETS.map((preset) => ({
   ...preset,
@@ -34,73 +35,32 @@ function Segmented<T extends string>({ options, selected, label, onSelect }: Seg
   );
 }
 
-function DesignThumbnail({ design, className }: DesignThumbnailProps) {
-  const src = wheelThumbnailPath(design);
-  return src ? (
-    <img src={src} alt="" loading="lazy" className={className} />
-  ) : (
-    // A design with no model has nothing to render, so it gets a plain disc.
-    <div className={`${className} rounded-full border-4 border-muted-foreground/30`} />
-  );
-}
+const DESIGN_OPTIONS = WHEEL_DESIGNS.map(({ value, label, threePiece }) => ({
+  value,
+  label,
+  picture: wheelThumbnailPath(value),
+  badge: threePiece ? STRINGS.wheels.threePiece : undefined,
+}));
 
-// The current design, with a grid of every design to pick from behind it.
-// Pictures rather than a list, since names like "E05" say nothing on their own.
 function DesignPicker() {
   const wheelDesign = useFitmentStore((state) => state.wheelDesign);
   const setWheelDesign = useFitmentStore((state) => state.setWheelDesign);
   const setFocusedPart = useUIStore((state) => state.setFocusedPart);
   const [open, setOpen] = useState(false);
 
-  const current = WHEEL_DESIGNS.find((design) => design.value === wheelDesign);
-
-  const toggle = (next: boolean) => {
-    setOpen(next);
-    setFocusedPart(next ? "wheels" : null);
-  };
-
   return (
-    <div className="space-y-2">
-      <div className="text-xs font-medium leading-none text-muted-foreground">{STRINGS.wheels.design}</div>
-      <button
-        type="button"
-        onClick={() => toggle(!open)}
-        aria-expanded={open}
-        className="flex w-full items-center gap-3 rounded-md border px-2 py-1.5 text-left hover:bg-muted"
-      >
-        <DesignThumbnail design={wheelDesign} className="h-10 w-10 shrink-0" />
-        <span className="flex-1 text-sm font-medium">{current?.label}</span>
-        <span className="text-xs text-muted-foreground">{STRINGS.wheels.changeDesign}</span>
-      </button>
-
-      {open ? (
-        <div className="grid max-h-72 grid-cols-4 gap-1.5 overflow-y-auto rounded-md border p-1.5">
-          {WHEEL_DESIGNS.map((design) => (
-            <button
-              key={design.value}
-              type="button"
-              title={design.label}
-              onClick={() => {
-                setWheelDesign(design.value);
-                toggle(false);
-              }}
-              className={[
-                "relative flex flex-col items-center gap-0.5 rounded-md p-1 transition",
-                design.value === wheelDesign ? "bg-muted ring-2 ring-foreground" : "hover:bg-muted",
-              ].join(" ")}
-            >
-              <DesignThumbnail design={design.value} className="aspect-square w-full" />
-              <span className="w-full truncate text-center text-[10px]">{design.label}</span>
-              {design.threePiece ? (
-                <span className="absolute right-0.5 top-0.5 rounded bg-foreground/80 px-1 text-[8px] text-background">
-                  {STRINGS.wheels.threePiece}
-                </span>
-              ) : null}
-            </button>
-          ))}
-        </div>
-      ) : null}
-    </div>
+    <PicturePicker
+      label={STRINGS.wheels.design}
+      options={DESIGN_OPTIONS}
+      selected={wheelDesign}
+      shape="square"
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        setFocusedPart(next ? "wheels" : null);
+      }}
+      onSelect={setWheelDesign}
+    />
   );
 }
 

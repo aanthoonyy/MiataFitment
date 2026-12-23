@@ -1,52 +1,49 @@
-import { useId } from "react";
+import { useState } from "react";
 
-import { Label } from "@/components/ui/label";
+import { PicturePicker } from "@/components/ui/picture-picker";
 import { SettingsCard } from "@/components/ui/settings-card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { bodyPartsFor, slotsWithChoices } from "@/constants/bodyParts";
+import { bodyPartPicturePath, bodyPartsFor, slotsWithChoices } from "@/constants/bodyParts";
 import { useFitmentStore, useUIStore } from "@/stores";
 import { STRINGS } from "@/i18n/strings";
 import { CarColorPicker } from "./CarColorPicker";
 import type { BodySlot } from "@/types/bodyParts";
+import type { BodyPartPickerProps } from "@/types/props/settings";
 
-// One slot of bodywork. Which slot is the parent's to say; everything about
-// what is in it comes from the store.
-function BodyPartSelect({ slot }: { slot: BodySlot }) {
-  const id = useId();
+// One slot of bodywork. Which slot, and whether it is the open one, is the
+// parent's to say; everything about what is in it comes from the store.
+function BodyPartPicker({ slot, open, onOpenChange }: BodyPartPickerProps) {
   const model = useFitmentStore((state) => state.model);
   const selected = useFitmentStore((state) => state.appearance.parts[slot]);
   const setBodyPart = useFitmentStore((state) => state.setBodyPart);
-  const setFocusedPart = useUIStore((state) => state.setFocusedPart);
 
-  const parts = bodyPartsFor(model, slot);
+  const options = bodyPartsFor(model, slot).map((part) => ({
+    value: part.value,
+    label: part.label,
+    picture: bodyPartPicturePath(model, slot, part),
+  }));
 
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id} className="text-xs text-muted-foreground">
-        {STRINGS.car.bodySlots[slot]}
-      </Label>
-      <Select
-        value={selected}
-        onValueChange={(value) => setBodyPart(slot, value)}
-        onOpenChange={(open) => setFocusedPart(open ? slot : null)}
-      >
-        <SelectTrigger id={id} className="h-9">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="max-h-72 bg-white text-black border shadow-md">
-          {parts.map((part) => (
-            <SelectItem key={part.value} value={part.value}>
-              {part.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
+    <PicturePicker
+      label={STRINGS.car.bodySlots[slot]}
+      options={options}
+      selected={selected}
+      shape="wide"
+      open={open}
+      onOpenChange={onOpenChange}
+      onSelect={(value) => setBodyPart(slot, value)}
+    />
   );
 }
 
 export function CarCustomizationSettings() {
   const model = useFitmentStore((state) => state.model);
+  const setFocusedPart = useUIStore((state) => state.setFocusedPart);
+  const [openSlot, setOpenSlot] = useState<BodySlot | null>(null);
+
+  const showSlot = (slot: BodySlot | null) => {
+    setOpenSlot(slot);
+    setFocusedPart(slot);
+  };
 
   return (
     <SettingsCard title={STRINGS.car.customizationTitle}>
@@ -54,7 +51,12 @@ export function CarCustomizationSettings() {
         <CarColorPicker />
 
         {slotsWithChoices(model).map((slot) => (
-          <BodyPartSelect key={slot} slot={slot} />
+          <BodyPartPicker
+            key={slot}
+            slot={slot}
+            open={openSlot === slot}
+            onOpenChange={(open) => showSlot(open ? slot : null)}
+          />
         ))}
 
         <p className="text-xs text-muted-foreground">{STRINGS.car.customizationBlurb}</p>

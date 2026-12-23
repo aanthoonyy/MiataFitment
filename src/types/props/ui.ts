@@ -31,3 +31,22 @@ export interface SettingsCardProps {
   className?: string;
   children: React.ReactNode;
 }
+
+export interface PictureOption<T extends string> {
+  value: T;
+  label: string;
+  /** null when there is nothing to picture, which shows a plain disc. */
+  picture: string | null;
+  badge?: string;
+}
+
+export interface PicturePickerProps<T extends string> {
+  label: string;
+  options: readonly PictureOption<T>[];
+  selected: T;
+  /** Wheels are square; body parts are wider than they are tall. */
+  shape: "square" | "wide";
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSelect: (value: T) => void;
+}

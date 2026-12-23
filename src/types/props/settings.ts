@@ -1,8 +1,8 @@
 import type { User } from "@supabase/supabase-js";
 import type { SettingRange, Settings } from "@/types/settings";
 import type { Axle } from "@/types/car";
+import type { BodySlot } from "@/types/bodyParts";
 import type { ColorPreset } from "@/types/color";
-import type { WheelDesign } from "@/types/wheels";
 import type { WheelPartRole } from "@/types/appearance";
 
 export interface AccountSettingsProps {
@@ -68,11 +68,6 @@ export interface SegmentedProps<T extends string> {
   onSelect: (option: T) => void;
 }
 
-export interface DesignThumbnailProps {
-  design: WheelDesign;
-  className: string;
-}
-
 // One colourable part: a summary row, which opens onto presets, the surface,
 // and the colour wheel.
 export interface PartRowProps {
@@ -88,4 +83,10 @@ export interface PreferenceToggleProps {
   checked: boolean;
   disabled?: boolean;
   onChange: (checked: boolean) => void;
+}
+
+export interface BodyPartPickerProps {
+  slot: BodySlot;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }

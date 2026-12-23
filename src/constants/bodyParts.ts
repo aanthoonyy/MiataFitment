@@ -980,6 +980,14 @@ export function bodyPartModelPath(model: CarModel, slot: BodySlot, value: string
   return fittedPart(model, slot, value)?.model ?? null;
 }
 
+// The picker's picture of a part, rendered from the same .glb by scripts/render-body-thumbnails.py.
+// A slot that is empty on the stock car, such as the spoiler, shows the car without one.
+export function bodyPartPicturePath(model: CarModel, slot: BodySlot, part: BodyPart): string {
+  if (part.model) return part.model.replace(/^\/body\/(.+)\.glb$/, "/body-thumbs/$1.webp");
+  const car = NB_SHELL.includes(model) ? "nb" : model;
+  return `/body-thumbs/${car}/${slot}/bare.webp`;
+}
+
 /** The panel for an arch that a flare needs cut, or null while the stock arch stays. */
 export function cutArchModelPath(model: CarModel, axle: Axle, parts: BodyParts): string | null {
   const flareSlot = FLARE_SLOTS[axle];

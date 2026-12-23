@@ -1,7 +1,9 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   BODY_SLOTS,
   bodyPartModelPath,
+  bodyPartPicturePath,
   bodyPartsFor,
   cutArchModelPath,
   resolveBodyPart,
@@ -75,5 +77,18 @@ describe("wide flares", () => {
       expect(AXLES.map((axle) => cutArchModelPath(model, axle, parts))).toEqual([null, null]);
       expect(slotsWithChoices(model)).not.toContain("flaresFront");
     }
+  });
+});
+
+describe("picker pictures", () => {
+  // A missing one means scripts/render-body-thumbnails.py has not been run for a new part.
+  it("exist for every part on offer", () => {
+    const pictures = (["na", "nb", "nb2"] as const).flatMap((model) =>
+      slotsWithChoices(model).flatMap((slot) =>
+        bodyPartsFor(model, slot).map((part) => bodyPartPicturePath(model, slot, part)),
+      ),
+    );
+
+    expect(pictures.filter((path) => !existsSync(`public${path}`))).toEqual([]);
   });
 });
