@@ -10,6 +10,7 @@ import {
   slotsWithChoices,
 } from "@/constants/bodyParts";
 import { AXLES } from "@/constants/wheelPositions";
+import type { BodyParts } from "@/types/bodyParts";
 
 describe("NB body parts", () => {
   it("offers the NA's mirrors", () => {
@@ -74,5 +75,20 @@ describe("NA cut arches", () => {
 
   it("keeps unreleased flares off saved builds", () => {
     expect(resolveBodyParts("na", { flaresFront: "ak" }).flaresFront).toBe("stock");
+  });
+});
+
+describe("NB cut arches", () => {
+  it("cuts the shared shell's arches on both NBs, and only under flares", () => {
+    for (const model of ["nb", "nb2"] as const) {
+      const cutBy = (parts: Partial<BodyParts>) =>
+        AXLES.map((axle) => cutArchModelPath(model, axle, resolveBodyParts(model, parts)));
+
+      expect(cutBy({})).toEqual([null, null]);
+      expect(cutBy({ flaresFront: "carbonmiata", flaresRear: "carbonmiata" })).toEqual([
+        "/body/nb/arches/front-cut.glb",
+        "/body/nb/arches/rear-cut.glb",
+      ]);
+    }
   });
 });

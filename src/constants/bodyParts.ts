@@ -511,6 +511,13 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       fits: ["na"],
       needsCutArch: true,
     },
+    {
+      value: "carbonmiata",
+      label: STRINGS.car.bodyPartNames.CarbonMiata,
+      model: "/body/nb/flares-front/carbonmiata.glb",
+      fits: NB_SHELL,
+      needsCutArch: true,
+    },
   ],
   flaresRear: [
     stockPart(),
@@ -534,6 +541,13 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       label: STRINGS.car.bodyPartNames.PandemV1,
       model: "/body/na/flares-rear/pandem-v1.glb",
       fits: ["na"],
+      needsCutArch: true,
+    },
+    {
+      value: "carbonmiata",
+      label: STRINGS.car.bodyPartNames.CarbonMiata,
+      model: "/body/nb/flares-rear/carbonmiata.glb",
+      fits: NB_SHELL,
       needsCutArch: true,
     },
   ],
@@ -909,8 +923,8 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "kg-works",
     "mazdaspeed-nb2",
   ],
-  flaresFront: ["n2", "pandem-v1"],
-  flaresRear: ["n2", "pandem-v1"],
+  flaresFront: ["n2", "pandem-v1", "carbonmiata"],
+  flaresRear: ["n2", "pandem-v1", "carbonmiata"],
   wing: [
     "lip-1",
     "mazdaspeed-type-2",

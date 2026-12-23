@@ -249,6 +249,21 @@ def hermite(share, start, end, leave, arrive):
             + (3 * square - 2 * cube) * end + (cube - square) * arrive)
 
 
+def monotone(places, knots, values):
+    """A smooth curve through the knots that never overshoots them (Fritsch and Carlson)."""
+    steps, rises = np.diff(knots), np.diff(values) / np.diff(knots)
+    before, after = rises[:-1], rises[1:]
+    weights = 2 * steps[1:] + steps[:-1], steps[1:] + 2 * steps[:-1]
+    same_way = before * after > 0
+    inner = np.zeros(len(before))
+    inner[same_way] = sum(weights)[same_way] / (weights[0][same_way] / before[same_way] + weights[1][same_way] / after[same_way])
+    slopes = np.concatenate([rises[:1], inner, rises[-1:]])
+    index = np.clip(np.searchsorted(knots, places, side='right') - 1, 0, len(steps) - 1)
+    step = steps[index]
+    return hermite((places - knots[index]) / step, values[index], values[index + 1],
+                   slopes[index] * step, slopes[index + 1] * step)
+
+
 def smooth_reach(table, shares):
     """The wheel edge's distance from the centreline, run smoothly through the table's stations."""
     places, reach = np.array(table, float).T

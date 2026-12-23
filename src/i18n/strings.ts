@@ -253,6 +253,7 @@ export const STRINGS = {
       RacingBeatType2: "RB Type II Inspired",
       RacingBeatType1: "RB Type I Inspired",
       PandemV1: "Pandem V1 Inspired",
+      CarbonMiata: "CarbonMiata Inspired",
     },
     bodySlots: {
       bumperFront: "Front Bumper",

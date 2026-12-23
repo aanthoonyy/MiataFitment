@@ -780,6 +780,21 @@ blender -b --python-exit-code 1 --python scripts/build-autoexe-nb04.py -- public
 
 References: [NB-04 launch article and photos](https://car.watch.impress.co.jp/docs/news/487153.html)
 
+### CarbonMiata widebody for both NBs (`carbonmiata`)
+
+`scripts/build-carbonmiata-flares.py` builds the bolted overfenders over the arches `cut-nb-arches.py` cuts.
+The front one covers nearly the whole fender, from the lamp and the bumper's corner to the door gap and the
+sill, with a crease that fades out behind the wheel; the rear one runs from the sill behind the door to a point
+under the tail lamp. The wheel edges stand 36.9 inches from the car's middle at the front and 37.3 at the rear,
+for the seller's 70 and 80 mm. The front foot dips deep under the bumper's corner, so any bumper meets it;
+bumpers and skirts that are wider than stock cover the feet's lower ends.
+
+```powershell
+python3 scripts/build-carbonmiata-flares.py public
+```
+
+References: [the seller's page](https://www.carbonmiata.com/shop/widebody-kit-overfenders-bumper-for-miata-nb-1576)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
 `scripts/build-classic-wheels.py` models four period wheels. Proportions are read from
