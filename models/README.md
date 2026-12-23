@@ -236,6 +236,22 @@ panels and two feet stand on the lid.
 blender -b --python-exit-code 1 --python scripts/build-racing-beat.py -- build/racing-beat
 ```
 
+## Racing Beat Type II rear wing
+
+`scripts/build-racing-beat-type-2-wing.py` builds part 57102, the NB wing adapted to the NA: one
+crescent blade whose ends come down onto the body, on two slim feet. It is measured from the
+maker's one photo of it on an NA; the end's profile also follows a side view on an NB. The ends
+overhang the quarter panels at the back with a gap below them, as in the photo. The blade's top
+and the far side of the feet are not visible there and are estimates. The collection is
+`RacingBeatType2Wing`.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-racing-beat-type-2-wing.py -- build/racing-beat-type-2-wing
+```
+
+References: [on the NA](https://www.gomiata.com/rabetyiimire.html),
+[on the NB](https://www.gomiata.com/racbeatrearw1.html).
+
 ## VeilSide, Goda and RS Aizawa parts
 
 `scripts/crease_panels.py` holds what these three share: skins with real openings, crisp creases, and

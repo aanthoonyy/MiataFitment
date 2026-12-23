@@ -249,6 +249,7 @@ export const STRINGS = {
       SpoilerLip1: "Lip Spoiler",
       HeadlightsPitcrew: "Pitcrew",
       Rack: "Luggage Rack",
+      RacingBeatType2: "RB Type II Inspired",
     },
     bodySlots: {
       bumperFront: "Front Bumper",

@@ -3037,5 +3037,33 @@
       "Miata_Seal_Rubber",
       "Miata_Trim_Mesh"
     ]
+  },
+  {
+    "source": "RacingBeatType2Wing",
+    "authored": true,
+    "generator": "scripts/build-racing-beat-type-2-wing.py",
+    "slot": "wing",
+    "value": "racing-beat-type-2",
+    "label": "Racing Beat Type II Inspired",
+    "path": "/body/na/wing/racing-beat-type-2.glb",
+    "bounds_inches": [
+      [
+        -23.79212760925293,
+        23.79212760925293
+      ],
+      [
+        -5.241603374481201,
+        7.7143378257751465
+      ],
+      [
+        5.485774040222168,
+        10.683573722839355
+      ]
+    ],
+    "vertices": 12434,
+    "faces": 12192,
+    "materials": [
+      "Miata_Paint_ClassicRed"
+    ]
   }
 ]
