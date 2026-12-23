@@ -3163,5 +3163,34 @@
       "Miata_Paint_ClassicRed.006",
       "Miata_Trim_Bolt"
     ]
+  },
+  {
+    "source": "PandemV1Ducktail",
+    "authored": true,
+    "generator": "scripts/build-pandem-ducktail.py",
+    "slot": "wing",
+    "value": "pandem-v1-ducktail",
+    "label": "Pandem V1 Inspired",
+    "path": "/body/na/wing/pandem-v1-ducktail.glb",
+    "bounds_inches": [
+      [
+        -22.251602172851562,
+        22.251602172851562
+      ],
+      [
+        -6.050397872924805,
+        3.0948994159698486
+      ],
+      [
+        2.7799999713897705,
+        8.653172492980957
+      ]
+    ],
+    "vertices": 12410,
+    "faces": 12072,
+    "materials": [
+      "Miata_Paint_ClassicRed",
+      "Miata_Trim_Bolt"
+    ]
   }
 ]

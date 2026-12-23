@@ -364,6 +364,22 @@ blender -b --python-exit-code 1 --python scripts/build-pandem-lip.py -- build/pa
 References: [the seller's page](https://www.rocketbunnypandem.com/products/rocket-bunny-racing-v1-0-mazda-na-mx-5-miata-duck-wing-1989-1997),
 [GReddy's page](https://www.greddy.com/products/17040220).
 
+## Pandem V1 inspired ducktail
+
+`scripts/build-pandem-ducktail.py` builds the tall riveted spoiler on the trunk lid's rear edge. It is
+measured from the sellers' photos of one car, with a camera fitted to each. Its flat ends stand on the
+quarter panels just above the lamps, the rear face is a panel sunk inside a border, and it covers the third
+brake light, as the real one does. The thin black lip above it in some photos is not part of the kit. The
+sheet and bolt tools are in `scripts/riveted_panels.py`. The collection is `PandemV1Ducktail`; the value is
+`pandem-v1-ducktail`, because `build_kit` replaces every part that shares a value.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-pandem-ducktail.py -- build/pandem-ducktail
+```
+
+References: [the seller's page](https://www.rocketbunnypandem.com/products/rocket-bunny-racing-v1-0-mazda-na-mx-5-miata-duck-wing-1989-1997),
+[GReddy's page](https://www.greddy.com/products/17040220).
+
 ## Le Mans kit and 101 Narrow front bumper
 
 `scripts/build-le-mans.py` builds the nose, side sills and rear bumper of the "Finish Line" dealer
