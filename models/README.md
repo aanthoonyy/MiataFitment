@@ -548,6 +548,19 @@ blender -b --python-exit-code 1 --python scripts/build-feed-nb.py -- public
 
 Reference: [FEED's white Type R car](https://www.instagram.com/p/DK8I0IuSoIG/)
 
+`scripts/build-nopro-nb.py` models a NoPro inspired front bumper, side steps and rear bumper for
+the NB. The front and rear keep the stock bumper down to a level cut under the lamps, so those
+seams are the stock ones. The front is triangulated from two cars. The rear and side steps come
+from the black car only and rest on its caption. The step depth, undersides and the inside of
+the openings are estimated, and that owner's canards, lip end plates and ducktail are left out.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-nopro-nb.py -- public
+```
+
+References: [black NB](https://www.instagram.com/p/DIR415MzdkY/),
+[second NB](https://www.instagram.com/p/DP6emUhkWkX/)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
 `scripts/build-classic-wheels.py` models four period wheels. Proportions are read from
