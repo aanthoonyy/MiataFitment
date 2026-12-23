@@ -185,6 +185,7 @@ export const STRINGS = {
       RSAizawa: "Aizawa Inspired",
       NoProSS: "NoPro S/S Inspired",
       NoProGT: "NoPro GT Inspired",
+      Tuckin99: "Tuckin99 Inspired",
       NoPro: "NoPro Inspired",
       LeMans: "Le Mans Inspired",
       HundredOne: "101 Narrow Inspired",

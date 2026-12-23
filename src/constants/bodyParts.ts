@@ -654,6 +654,12 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
       model: "/body/nb/wing/dcuatro-nb.glb",
       fits: NB_SHELL,
     },
+    {
+      value: "tuckin99",
+      label: STRINGS.car.bodyPartNames.Tuckin99,
+      model: "/body/nb/wing/tuckin99.glb",
+      fits: NB_SHELL,
+    },
   ],
   headlights: [
     stockPart(),
@@ -781,6 +787,7 @@ const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
     "oem-spoiler",
     "trap-wing",
     "dcuatro-nb",
+    "tuckin99",
   ],
   mirrors: [
     "vitaloni-california",

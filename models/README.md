@@ -561,6 +561,17 @@ blender -b --python-exit-code 1 --python scripts/build-nopro-nb.py -- public
 References: [black NB](https://www.instagram.com/p/DIR415MzdkY/),
 [second NB](https://www.instagram.com/p/DP6emUhkWkX/)
 
+`scripts/build-tuckin99-nb.py` models the GT wing of Tuckin99's NB1: a painted blade and end
+plates on two silver trussed stands. It is measured from one rear three-quarter photo, so the
+blade's section and underside are estimated, and its maker is unknown. The rest of that car's
+kit is the Charge Speed one, which `charge-speed` already covers.
+
+```powershell
+blender -b --python-exit-code 1 --python scripts/build-tuckin99-nb.py -- public
+```
+
+Reference: [Tuckin99's NB](https://www.instagram.com/p/C99gYu_i9J6/)
+
 ## Racing Beat RB-02, Mazdaspeed MS-01, Hayashi Street and phone dial wheels
 
 `scripts/build-classic-wheels.py` models four period wheels. Proportions are read from
