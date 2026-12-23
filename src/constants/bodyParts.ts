@@ -1,5 +1,5 @@
 import { STRINGS } from "@/i18n/strings";
-import type { CarModel } from "@/types/car";
+import type { Axle, CarModel } from "@/types/car";
 import type { BodyPart, BodyParts, BodySlot } from "@/types/bodyParts";
 
 export const BODY_SLOTS = [
@@ -35,6 +35,11 @@ const naStockPart = (slot: string): BodyPart => ({
   model: `/body/na/${slot}/stock.glb`,
   fits: SPLIT_SHELL,
 });
+
+const NA_STOCK_FENDERS: BodyPart = {
+  ...naStockPart("fenders-front"),
+  cutArchModel: "/body/na/arches/front-cut.glb",
+};
 
 const nbStockPart = (slot: string, fits = NB_SHELL): BodyPart => ({
   value: STOCK_BODY_PART,
@@ -473,7 +478,7 @@ const BODY_PARTS: Record<BodySlot, readonly BodyPart[]> = {
     },
   ],
   fendersFront: [
-    naStockPart("fenders-front"),
+    NA_STOCK_FENDERS,
     stockPart([...WHOLE_SHELL, ...NB_SHELL]),
     { value: "ak", label: STRINGS.car.bodyPartNames.GuardAK, model: "/body/na/fenders-front/ak.glb", fits: ["na"] },
     {
@@ -767,6 +772,18 @@ export function shellModelPath(model: CarModel): string {
   return SHELL_MODELS[model];
 }
 
+// Meshes that hold only the metal a cut arch takes away. Every body file with one uses these names.
+export const ARCH_MESH_NAMES: Record<Axle, string> = {
+  front: "Miata_Arch_Front",
+  rear: "Miata_Arch_Rear",
+};
+
+const SHELL_CUT_ARCHES: Partial<Record<CarModel, Partial<Record<Axle, string>>>> = {
+  na: { rear: "/body/na/arches/rear-cut.glb" },
+};
+
+const FLARE_SLOTS: Record<Axle, BodySlot> = { front: "flaresFront", rear: "flaresRear" };
+
 // Aftermarket parts that are ready to show. Everything else stays defined above but
 // hidden, so turning a part on is a one-line change here. Stock is always available.
 const RELEASED: Partial<Record<BodySlot, readonly string[]>> = {
@@ -901,9 +918,21 @@ export function resolveBodyPart(model: CarModel, slot: BodySlot, value: string):
   return bodyPartsFor(model, slot).some((part) => part.value === value) ? value : STOCK_BODY_PART;
 }
 
-export function bodyPartModelPath(model: CarModel, slot: BodySlot, value: string): string | null {
+function fittedPart(model: CarModel, slot: BodySlot, value: string): BodyPart | undefined {
   const resolved = resolveBodyPart(model, slot, value);
-  return bodyPartsFor(model, slot).find((part) => part.value === resolved)?.model ?? null;
+  return bodyPartsFor(model, slot).find((part) => part.value === resolved);
+}
+
+export function bodyPartModelPath(model: CarModel, slot: BodySlot, value: string): string | null {
+  return fittedPart(model, slot, value)?.model ?? null;
+}
+
+/** The panel for an arch that a flare needs cut, or null while the stock arch stays. */
+export function cutArchModelPath(model: CarModel, axle: Axle, parts: BodyParts): string | null {
+  const flareSlot = FLARE_SLOTS[axle];
+  if (!fittedPart(model, flareSlot, parts[flareSlot])?.needsCutArch) return null;
+  const fenders = axle === "front" ? fittedPart(model, "fendersFront", parts.fendersFront) : undefined;
+  return fenders?.cutArchModel ?? SHELL_CUT_ARCHES[model]?.[axle] ?? null;
 }
 
 export function resolveBodyParts(

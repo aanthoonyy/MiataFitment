@@ -1,16 +1,24 @@
 import type { BodyLoadStatus } from "@/types/bodyLoad";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { BODY_SLOTS, bodyPartModelPath, shellModelPath } from "@/constants/bodyParts";
+import {
+  ARCH_MESH_NAMES,
+  BODY_SLOTS,
+  bodyPartModelPath,
+  cutArchModelPath,
+  shellModelPath,
+} from "@/constants/bodyParts";
 
+import { AXLES } from "@/constants/wheelPositions";
 import { shellFit } from "@/constants/chassisSpecs";
 import { STOCK_RIDE_HEIGHT } from "@/utils/suspensionGeometry";
 import { inchesToFeet } from "@/utils/unitConversions";
 import { disposeObject } from "../common/disposeObject";
-import type { CarModel } from "@/types/car";
+import type { Axle, CarModel } from "@/types/car";
 import type { CarAppearance, CarPaint } from "@/types/appearance";
 import type { LoadedPart } from "@/types/scene";
 
+const CUT_ARCH_KEYS: Record<Axle, string> = { front: "cutArchFront", rear: "cutArchRear" };
 const PAINT_MATERIAL_PREFIX = "Miata_Paint_";
 const CHASSIS_ROTATION_Y_RAD = Math.PI / 2;
 // Approximate metal flake without losing the diffuse base colour.
@@ -36,7 +44,18 @@ function desiredPaths(model: CarModel, appearance: CarAppearance): Map<string, s
       slot,
       bodyPartModelPath(model, slot, appearance.parts[slot]),
     ]),
+    ...AXLES.map((axle): [string, string | null] => [
+      CUT_ARCH_KEYS[axle],
+      cutArchModelPath(model, axle, appearance.parts),
+    ]),
   ]);
+}
+
+function hideCutArches(chassis: THREE.Object3D, loaded: ReadonlyMap<string, LoadedPart>) {
+  for (const axle of AXLES) {
+    const stockArch = chassis.getObjectByName(ARCH_MESH_NAMES[axle]);
+    if (stockArch) stockArch.visible = !loaded.has(CUT_ARCH_KEYS[axle]);
+  }
 }
 
 // Shell files run x across the car, y up and the nose towards negative z.
@@ -126,6 +145,7 @@ export function createCarBody(
         loaded.set(slot, { path, object });
       }
     }
+    hideCutArches(chassis, loaded);
     pendingKey = null;
     reportStatus("ready");
   };

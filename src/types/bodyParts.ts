@@ -10,4 +10,8 @@ export interface BodyPart {
   label: string;
   model: string | null;
   fits?: readonly CarModel[];
+  /** A flare that is wider than the stock arch: the metal under it is cut away. */
+  needsCutArch?: boolean;
+  /** Shown instead of this front fender's own arch once that arch is cut. */
+  cutArchModel?: string;
 }

@@ -18,6 +18,8 @@ From the repository root, with Blender on PATH:
 blender -b models/na/na-body-customization.blend --python scripts/export-na-body-parts.py -- public
 ```
 
+Then run `python3 scripts/cut-na-arches.py public`, which prepares the wheel arches (see below).
+
 The exporter reads `na-parts-manifest.json` and exports every fitted collection,
 the fixed shell, and the stock panels. It accepts fitted objects with unit scale.
 The app catalog is in `src/constants/bodyParts.ts`; labels live in the strings
@@ -72,6 +74,23 @@ store, including saved configurations and share links. The UI and renderer read
 that same resolved appearance. Old configurations without appearance use stock
 parts and the default paint. Appearance includes body parts and paint; wheel
 design is saved beside it, and older configurations without one keep the current wheels.
+
+## Cut arches for wide flares
+
+Flares wider than the stock fender need the metal under them cut away, or a low, wide tire goes through
+it. `scripts/cut-na-arches.py` moves the arch triangles of `fenders-front/stock.glb` and `na_render.glb`
+into meshes named `Miata_Arch_Front` and `Miata_Arch_Rear`, without touching a vertex, and writes
+`body/na/arches/front-cut.glb` and `rear-cut.glb`: the same metal cut open, with a dark wheelhouse behind.
+It is safe to repeat.
+
+A flare asks for them with `needsCutArch: true` in `src/constants/bodyParts.ts`. The app then hides the
+stock arch and loads the panel; otherwise the panels are never downloaded. The cut is in
+`scripts/arch_curves.py`, and a flare's body edge must stay outside it. Bumpers and skirts carry the arch's
+lower ends and are not cut. A front fender without a `cutArchModel` keeps its own arch.
+
+```powershell
+python3 scripts/cut-na-arches.py public
+```
 
 ## BN bumper cleanup
 

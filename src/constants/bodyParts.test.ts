@@ -3,10 +3,13 @@ import {
   BODY_SLOTS,
   bodyPartModelPath,
   bodyPartsFor,
+  cutArchModelPath,
   resolveBodyPart,
+  resolveBodyParts,
   shellModelPath,
   slotsWithChoices,
 } from "@/constants/bodyParts";
+import { AXLES } from "@/constants/wheelPositions";
 
 describe("NB body parts", () => {
   it("offers the NA's mirrors", () => {
@@ -53,5 +56,13 @@ describe("NB2 body parts", () => {
     for (const slot of BODY_SLOTS) {
       expect(bodyPartsFor("nb2", slot).filter((part) => part.value === "stock")).toHaveLength(1);
     }
+  });
+});
+
+describe("NA cut arches", () => {
+  it("leaves the stock arches alone without flares", () => {
+    const paths = AXLES.map((axle) => cutArchModelPath("na", axle, resolveBodyParts("na", {})));
+
+    expect(paths).toEqual([null, null]);
   });
 });
