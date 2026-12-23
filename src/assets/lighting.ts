@@ -1,9 +1,12 @@
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { createStudioEnvironment } from "./studioEnvironment";
+import { disposeObject } from "./common/disposeObject";
 
 export function setUpLighting(scene: THREE.Scene, renderer: THREE.WebGLRenderer): () => void {
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+  const studio = createStudioEnvironment();
+  const envRT = pmrem.fromScene(studio, 0.01);
+  disposeObject(studio);
   scene.environment = envRT.texture;
   pmrem.dispose();
 

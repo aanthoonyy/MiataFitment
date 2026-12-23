@@ -14,21 +14,17 @@ import type { LoadedPart } from "@/types/scene";
 const PAINT_MATERIAL_PREFIX = "Miata_Paint_";
 const CHASSIS_ROTATION_Y_RAD = Math.PI / 2;
 // Approximate metal flake without losing the diffuse base colour.
-const METALLIC_FINISH = { metalness: 0.7, roughness: 0.25 };
-const authoredFinish = new WeakMap<THREE.Material, { metalness: number; roughness: number }>();
+const METALLIC_FINISH = { metalness: 0.7, roughness: 0.15 };
+const SOLID_FINISH = { metalness: 0, roughness: 0.08 };
+const CLEAR_COAT = { clearcoat: 1, clearcoatRoughness: 0 };
 
 function paintModel(object: THREE.Object3D, paint: CarPaint) {
   object.traverse((child) => {
     if (!(child instanceof THREE.Mesh)) return;
     for (const material of Array.isArray(child.material) ? child.material : [child.material]) {
-      if (!(material instanceof THREE.MeshStandardMaterial) || !material.name.startsWith(PAINT_MATERIAL_PREFIX))
+      if (!(material instanceof THREE.MeshPhysicalMaterial) || !material.name.startsWith(PAINT_MATERIAL_PREFIX))
         continue;
-      const authored = authoredFinish.get(material) ?? { metalness: material.metalness, roughness: material.roughness };
-      authoredFinish.set(material, authored);
-      const finish = paint.metallic ? METALLIC_FINISH : authored;
-      material.color.set(paint.hex);
-      material.metalness = finish.metalness;
-      material.roughness = finish.roughness;
+      material.setValues({ ...CLEAR_COAT, ...(paint.metallic ? METALLIC_FINISH : SOLID_FINISH), color: paint.hex });
     }
   });
 }
