@@ -14,7 +14,6 @@ export function buildShareUrl(config: FitmentConfig): string {
   const params = new URLSearchParams();
   params.set("model", config.model);
   params.set("appearance", JSON.stringify(config.appearance));
-  params.set("arms", JSON.stringify(config.arms));
   if (config.wheelDesign) params.set("wheelDesign", config.wheelDesign);
   for (const [key, value] of Object.entries(config.settings)) {
     params.set(key, String(value));
@@ -34,7 +33,6 @@ export function parseShareParams(searchParams: URLSearchParams): FitmentConfig |
     model,
     settings,
     appearance: readJsonParam(searchParams, "appearance"),
-    arms: readJsonParam(searchParams, "arms"),
     wheelDesign: searchParams.get("wheelDesign"),
   });
 }

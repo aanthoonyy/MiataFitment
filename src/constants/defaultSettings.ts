@@ -5,6 +5,8 @@ import type { Settings } from "@/types/settings";
 export const DEFAULT_SETTINGS: Settings = {
   frontCamberDeg: STOCK_CAMBER_DEG,
   rearCamberDeg: STOCK_CAMBER_DEG,
+  frontUpperCamberDeg: 0,
+  rearUpperCamberDeg: 0,
   frontCasterDeg: STOCK_CASTER_DEG,
   frontToeRad: 0,
   rearToeRad: 0,

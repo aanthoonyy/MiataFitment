@@ -1,5 +1,11 @@
 import type { Settings } from "@/types/settings";
-import { CAMBER_RANGE, CASTER_RANGE, RIDE_HEIGHT_RANGE, TOE_RANGE } from "@/utils/suspensionGeometry";
+import {
+  CAMBER_RANGE,
+  CASTER_RANGE,
+  RIDE_HEIGHT_RANGE,
+  TOE_RANGE,
+  UPPER_CAMBER_RANGE,
+} from "@/utils/suspensionGeometry";
 import type { SettingRange } from "@/types/settings";
 
 // The sizes that exist, or nearly do, for a Miata. Wide enough for the silliest
@@ -17,6 +23,8 @@ export const SPRING_RATE_RANGE_LB_IN: SettingRange = { min: 100, max: 20000, ste
 export const SETTING_RANGES: Record<keyof Settings, SettingRange> = {
   frontCamberDeg: CAMBER_RANGE,
   rearCamberDeg: CAMBER_RANGE,
+  frontUpperCamberDeg: UPPER_CAMBER_RANGE,
+  rearUpperCamberDeg: UPPER_CAMBER_RANGE,
   frontCasterDeg: CASTER_RANGE,
   frontToeRad: TOE_RANGE,
   rearToeRad: TOE_RANGE,

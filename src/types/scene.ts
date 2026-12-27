@@ -5,7 +5,6 @@ import type { CarModel } from "@/types/car";
 import type { WheelDesign } from "@/types/wheels";
 import type { Settings } from "@/types/settings";
 import type { CarAppearance } from "@/types/appearance";
-import type { SuspensionArms } from "@/types/suspension";
 
 export interface Bubbles {
   step(elapsedSeconds: number): void;
@@ -63,7 +62,6 @@ export interface FitmentSnapshot {
   model: CarModel;
   wheelDesign: WheelDesign;
   settings: Settings;
-  arms: SuspensionArms;
   appearance: CarAppearance;
 }
 

@@ -1,6 +1,4 @@
-import { Field } from "@/components/ui/field";
 import { SettingsCard } from "@/components/ui/settings-card";
-import { Slider } from "@/components/ui/slider";
 import { useSetting } from "@/hooks/useSetting";
 import { inchesToMm, radiansToDegrees } from "@/utils/unitConversions";
 import { useFitmentStore } from "@/stores";
@@ -9,45 +7,30 @@ import { ALIGNMENT_KEYS } from "@/constants/alignmentKeys";
 
 import { STRINGS, t } from "@/i18n/strings";
 import {
-  CAMBER_RANGE,
   CASTER_RANGE,
   RIDE_HEIGHT_RANGE,
+  STANDARD_CAMBER_RANGE,
   STOCK_RIDE_HEIGHT,
   TOE_RANGE,
   hubToFenderAtRest,
 } from "@/utils/suspensionGeometry";
-import { SuspensionArmPicker } from "./SuspensionArmPicker";
-import type { AlignmentSliderProps, SuspensionSettingsProps } from "@/types/props/settings";
+import { snapToStep } from "@/utils/snapToStep";
+import { withCamber } from "@/utils/camberSplit";
+import { AdvancedSuspension } from "./AdvancedSuspension";
+import { AlignmentSlider } from "./AlignmentSlider";
+import type { SuspensionSettingsProps } from "@/types/props/settings";
 
 // Matches what the readout used to show before the conversion moved out of a
 // helper that rounded on your behalf.
 const MM_DECIMALS = 2;
 const INCH_DECIMALS = 2;
 
-const snapToStep = (value: number, step: number) => Math.round(value / step) * step;
-
-function AlignmentSlider({ id, label, valueText, value, range, onChange }: AlignmentSliderProps) {
-  return (
-    <Field id={id} label={label} valueText={valueText} className="space-y-2">
-      <Slider
-        id={id}
-        aria-label={label}
-        aria-valuetext={valueText}
-        value={[value]}
-        min={range.min}
-        max={range.max}
-        step={range.step}
-        onValueChange={([next = value]) => onChange(next)}
-      />
-    </Field>
-  );
-}
-
 export function SuspensionSettings({ title, axle }: SuspensionSettingsProps) {
   const keys = ALIGNMENT_KEYS[axle];
   const model = useFitmentStore((state) => state.model);
   const [rideHeightFt, setRideHeight] = useSetting(keys.rideHeightFt);
-  const [camberDeg, setCamber] = useSetting(keys.camberDeg);
+  const camberDeg = useFitmentStore((state) => state.settings[keys.camberDeg]);
+  const updateSettings = useFitmentStore((state) => state.updateSettings);
   const [toeRad, setToe] = useSetting(keys.toeRad);
   const [casterDeg, setCaster] = useSetting("frontCasterDeg");
 
@@ -85,12 +68,10 @@ export function SuspensionSettings({ title, axle }: SuspensionSettingsProps) {
           id={`${axle}-camberDeg`}
           label={STRINGS.alignment.camber}
           valueText={t(STRINGS.units.degreeValue, { value: camberDeg.toFixed(1) })}
-          value={camberDeg}
-          range={CAMBER_RANGE}
-          onChange={(next) => setCamber(snapToStep(next, CAMBER_RANGE.step))}
+          value={Math.max(camberDeg, STANDARD_CAMBER_RANGE.min)}
+          range={STANDARD_CAMBER_RANGE}
+          onChange={(next) => updateSettings(withCamber(useFitmentStore.getState(), axle, next))}
         />
-
-        <SuspensionArmPicker axle={axle} />
 
         {axle === "front" ? (
           <AlignmentSlider
@@ -111,6 +92,8 @@ export function SuspensionSettings({ title, axle }: SuspensionSettingsProps) {
           range={TOE_RANGE}
           onChange={(next) => setToe(snapToStep(next, TOE_RANGE.step))}
         />
+
+        <AdvancedSuspension axle={axle} />
       </div>
     </SettingsCard>
   );

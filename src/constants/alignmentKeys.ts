@@ -7,11 +7,13 @@ export const ALIGNMENT_KEYS: Record<Axle, AlignmentKeys> = {
   front: {
     rideHeightFt: "rideHeightFrontFt",
     camberDeg: "frontCamberDeg",
+    upperCamberDeg: "frontUpperCamberDeg",
     toeRad: "frontToeRad",
   },
   rear: {
     rideHeightFt: "rideHeightRearFt",
     camberDeg: "rearCamberDeg",
+    upperCamberDeg: "rearUpperCamberDeg",
     toeRad: "rearToeRad",
   },
 };

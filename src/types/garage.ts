@@ -1,10 +1,8 @@
 import type { CarAppearance } from "@/types/appearance";
-import type { SuspensionArms } from "@/types/suspension";
 
 export type SavedConfigPayload = {
   version?: number;
   appearance?: CarAppearance;
-  arms?: SuspensionArms;
   model?: string;
   wheelDesign?: string;
   settings?: Readonly<Record<string, number | undefined>>;

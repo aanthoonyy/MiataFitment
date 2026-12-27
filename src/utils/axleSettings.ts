@@ -9,6 +9,7 @@ export function axleSettings(position: WheelPosition, settings: Settings): AxleS
   const front = isFront(position);
   return {
     camberDeg: front ? settings.frontCamberDeg : settings.rearCamberDeg,
+    upperCamberDeg: front ? settings.frontUpperCamberDeg : settings.rearUpperCamberDeg,
     toeRad: front ? settings.frontToeRad : settings.rearToeRad,
     rideHeightFt: front ? settings.rideHeightFrontFt : settings.rideHeightRearFt,
     wheelDiameterIn: front ? settings.frontWheelDiameterIn : settings.rearWheelDiameterIn,

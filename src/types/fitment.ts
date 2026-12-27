@@ -6,6 +6,7 @@
 // Caster is deliberately absent: it is a front-only setting with no rear twin.
 export interface AxleSettings {
   camberDeg: number;
+  upperCamberDeg: number;
   toeRad: number;
   rideHeightFt: number;
   wheelDiameterIn: number;

@@ -7,6 +7,9 @@ import type { SPRING_PRESETS } from "@/constants/springPresets";
 export type Settings = {
   frontCamberDeg: number;
   rearCamberDeg: number;
+  /** The part of the camber above that is set at the upper arms. The lower arms make up the rest. */
+  frontUpperCamberDeg: number;
+  rearUpperCamberDeg: number;
   frontCasterDeg: number;
   frontToeRad: number;
   rearToeRad: number;
@@ -30,6 +33,7 @@ export type Settings = {
 export interface AlignmentKeys {
   rideHeightFt: keyof Settings;
   camberDeg: keyof Settings;
+  upperCamberDeg: keyof Settings;
   toeRad: keyof Settings;
 }
 

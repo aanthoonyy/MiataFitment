@@ -51,7 +51,7 @@ export interface SuspensionSettingsProps {
   axle: Axle;
 }
 
-export interface SuspensionArmPickerProps {
+export interface AxleProps {
   axle: Axle;
 }
 

@@ -1,30 +1,32 @@
 import type { Settings } from "@/types/settings";
 import { axleOf, cornerAnchor, isFront, isLeft as isLeftCorner } from "@/constants/wheelPositions";
-import { armSpec, STOCK_ARMS } from "@/constants/suspensionArms";
+import { offersUpperArms } from "@/constants/suspensionArms";
 import { axleSettings } from "@/utils/axleSettings";
 import { armShiftOutboardFt, clampCamber, casterShiftForwardFt } from "@/utils/suspensionGeometry";
 import { wheelRotation } from "@/utils/wheelRotation";
 import { mmToFeet } from "@/utils/unitConversions";
 import type { WheelPositionData } from "@/types/fitment";
 import type { CarModel, WheelPosition } from "@/types/car";
-import type { SuspensionArms } from "@/types/suspension";
 
 export function calculateWheelPosition(
   position: WheelPosition,
   settings: Settings,
   model: CarModel = "na", // Default to NA for backward compatibility
-  arms: SuspensionArms = STOCK_ARMS,
 ): WheelPositionData {
   const isLeft = isLeftCorner(position);
 
-  const { camberDeg, toeRad, rideHeightFt, wheelOffsetMm, wheelSpacerMm } = axleSettings(position, settings);
+  const { camberDeg, upperCamberDeg, toeRad, rideHeightFt, wheelOffsetMm, wheelSpacerMm } = axleSettings(
+    position,
+    settings,
+  );
 
   const anchor = cornerAnchor(model, position);
   const casterShiftFt = isFront(position) ? casterShiftForwardFt(settings.frontCasterDeg) : 0;
 
   const drawnCamberDeg = clampCamber(camberDeg);
   const axle = axleOf(position);
-  const armShiftFt = armShiftOutboardFt({ model, axle, rideHeightFt }, drawnCamberDeg, armSpec(model, axle, arms));
+  const split = { camberDeg: drawnCamberDeg, upperCamberDeg: offersUpperArms(model) ? upperCamberDeg : 0 };
+  const armShiftFt = armShiftOutboardFt({ model, axle, rideHeightFt }, split);
 
   const { xRad, zRad } = wheelRotation(position, drawnCamberDeg, toeRad);
   const offset = mmToFeet(isLeft ? -wheelOffsetMm : wheelOffsetMm);

@@ -7,7 +7,7 @@
 import { stockHubToFender } from "@/constants/chassisSpecs";
 import { degreesToRadians, feetToInches, mmToFeet } from "@/utils/unitConversions";
 import type { Axle, CarModel } from "@/types/car";
-import type { ArmSpec, AxleStance } from "@/types/suspension";
+import type { AxleStance, CamberSplit } from "@/types/suspension";
 
 /** Ride-height slider value corresponding to a stock car: hub height in scene feet. */
 export const STOCK_RIDE_HEIGHT = -2.65;
@@ -22,6 +22,9 @@ export const STOCK_RIDE_HEIGHT = -2.65;
  */
 export const RIDE_HEIGHT_RANGE = { min: -3, max: -2, step: 0.01 } as const;
 export const CAMBER_RANGE = { min: -20, max: 1, step: 0.1 } as const;
+// As far as the everyday slider goes. The rest is for the advanced ones.
+export const STANDARD_CAMBER_RANGE = { ...CAMBER_RANGE, min: -7 } as const;
+export const UPPER_CAMBER_RANGE = { ...CAMBER_RANGE, max: 0 } as const;
 export const CASTER_RANGE = { min: 3, max: 8, step: 0.1 } as const;
 // Per wheel, positive is toe-in. Stored in radians, so a step is about 0.06 degrees.
 export const TOE_RANGE = { min: -0.05, max: 0.05, step: 0.001 } as const;
@@ -79,7 +82,7 @@ export function camberFromRideHeight(model: CarModel, axle: Axle, rideHeightFt: 
 // and rear (Mazda's ND manual, and owners of the NA and NB). The top of the upright stays where
 // it was and the bottom swings out around it, so the hub, part way down, moves outboard too.
 // Adjustable upper arms do the opposite: the bottom stays, the top is pulled in, and the hub
-// comes inboard with it.
+// comes inboard with it. Each end is worked out for the camber it was set to, and the two add up.
 
 // Height of that upper pivot above the hub.
 // NA and NB front: a builder's measured upright, 123.5 mm; a second set of figures says 121.
@@ -103,7 +106,7 @@ const NA_LOWER_PIVOT_BELOW_HUB_MM: Record<Axle, number> = { front: 86, rear: 95 
 
 /**
  * How far outboard the hub sits for having its camber adjusted away from what the ride height
- * gives, plus anything the arms add by themselves. Zero on stock arms nobody adjusted, at any height.
+ * gives. Zero on arms nobody adjusted, at any height.
  *
  * Lowering swings both arms, which moves the hub sideways as well, but only by millimetres, and
  * the arm angles anyone has published disagree on how many. So it is left out. The hub also
@@ -112,21 +115,13 @@ const NA_LOWER_PIVOT_BELOW_HUB_MM: Record<Axle, number> = { front: 86, rear: 95 
  */
 export function armShiftOutboardFt(
   { model, axle, rideHeightFt }: AxleStance,
-  camberDeg: number,
-  { movesEnd, hubOutboardMm }: ArmSpec,
+  { camberDeg, upperCamberDeg }: CamberSplit,
 ): number {
   const settledRad = degreesToRadians(camberFromRideHeight(model, axle, rideHeightFt));
-  const swing = Math.sin(settledRad) - Math.sin(degreesToRadians(camberDeg));
-  const pivotAboveHubMm =
-    movesEnd === "lower" ? UPPER_PIVOT_ABOVE_HUB_MM[model][axle] : -NA_LOWER_PIVOT_BELOW_HUB_MM[axle];
-  return mmToFeet(pivotAboveHubMm * swing + hubOutboardMm);
+  const lowerSetRad = degreesToRadians(camberDeg - upperCamberDeg);
+  const lowerSwing = Math.sin(settledRad) - Math.sin(lowerSetRad);
+  const upperSwing = Math.sin(lowerSetRad) - Math.sin(degreesToRadians(camberDeg));
+  const outboardMm = UPPER_PIVOT_ABOVE_HUB_MM[model][axle] * lowerSwing;
+  const inboardMm = NA_LOWER_PIVOT_BELOW_HUB_MM[axle] * upperSwing;
+  return mmToFeet(outboardMm - inboardMm);
 }
-
-/** The most negative camber a set of arms can be adjusted to. Lower cars start from more. */
-export function mostNegativeCamber({ model, axle, rideHeightFt }: AxleStance, { addedCamberDeg }: ArmSpec): number {
-  return clampCamber(camberFromRideHeight(model, axle, rideHeightFt) - addedCamberDeg);
-}
-
-/** Half a step of slack, so a slider resting on the limit isn't past it. */
-export const isCamberPastReach = (camberDeg: number, reachDeg: number): boolean =>
-  camberDeg < reachDeg - CAMBER_RANGE.step / 2;
